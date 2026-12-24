@@ -36,6 +36,8 @@ DSH 插件：环境变量管理器。合并 `process` / `user`（HKCU）/ `machi
 3. **`dsh.profile.bundles` 是「启用」的唯一权威**：link 投影在 pnpm 重排的瞬时窗口可能读不到，导致「重启后不自动加载」。只用官方 `plugin_manager` 装卸。
 4. **`client.js` 已加 IIFE 隔离**（1.3.0）：整个文件包在 IIFE 内，顶层不再暴露 `build()`；变量行已抽出 `VarRowView` + `React.memo`，`EnvManagerPanel` 其余部分仍较大（看板卡片等仍内联）。
 5. **改完必须完全退出 DSH 再启动**：`link:` 安装下刷新页面、开关插件都不会重读模块。
+6. **macOS 的「进程」来源是登录 shell 环境，不是 `process.env`**（1.3.1）：`readUnixEnv` 用干净环境跑 `zsh -ilc`（带 NUL 哨兵执行 `env -0`，4s 超时、失败降级），以结果替代启动快照；静态 zsh 配置只给实际生效的键补来源，未生效/已 unset 的键不补回。改 macOS 读取时不要合并 `process.env`，否则从配置删除的变量会因快照残留而一直显示（见 DR-20261109-01、PITFALLS 三.3）。
+7. **`buildItems` 合并口径（1.3.2）：权威存储值优先，`process.env` 快照只作补充**。注册表 / 配置里存在的键以它为准（面板编辑的就是这个存储值），快照仅补注册表 / 配置里完全没有的键。不要再让 `process.env` 覆盖注册表值——否则编辑值后列表仍显示启动旧值、刷新也读不到最新值（Windows 主路径 + macOS 降级路径都会中，见 PITFALLS 三.1b）。代价：展开型变量（`Path`/`TEMP`）显示存储原始值。
 
 ## 常用命令
 

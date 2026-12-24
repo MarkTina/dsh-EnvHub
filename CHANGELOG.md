@@ -1,5 +1,52 @@
 # Changelog
 
+## Unreleased
+
+### 界面
+
+- **侧栏图标换为用户手写的线性 SVG**（环境变量管理：数据/变量库 + 时钟）：`SidebarIcon` 由原来的自绘 `rect/circle/path`（24×24、1.8 描边）改为该 SVG（viewBox 48×48、stroke-width 4），描边走 `currentColor` 跟随侧栏主题；与宿主其它线性图标风格一致。
+
+### Fixed
+
+- **编辑值后列表仍显示旧值 / 刷新读不到最新值（Windows 主路径，macOS 降级路径同类）**：
+  - 根因：`buildItems` 合并时把 `process.env`（DSH 启动时的进程快照）当作「进程」来源且值优先级最高——Windows 无登录 shell 环境时无条件用快照覆盖注册表值。于是「面板改值 → 写注册表成功」与「点刷新 → `force` 重读注册表拿到新值」**两条链路**最后都被启动快照盖回旧值；macOS 登录 shell 读取降级为 null 时，也会把已从配置文件删除的变量按快照残留加回。
+  - 修复：统一口径为「**权威存储值优先，进程快照只作补充**」——注册表 / 配置里存在的键以它为准（面板编辑的就是这个存储值），`process.env` 仅当注册表 / 配置里完全没有该键时才用来补值。Windows 与 macOS（含降级路径）口径一致。
+  - 取舍：展开型变量（`Path`、`TEMP` 等）改为显示注册表**存储的原始值**（可能含 `%SystemRoot%` / `%USERPROFILE%` 未展开片段），不再显示 `process.env` 的展开结果——因为面板可原地编辑值，必须显示「被编辑的那个存储值」，否则改完看不到。如需展开效果，可后续单独加只读展示列。
+  - 客观边界不变：当前 DSH 进程的 `process.env` 仍不会实时变化（VETO D-005），新开终端 / 重启后才对子进程生效；本修复只纠正**面板读取显示层**的优先级。
+  - 测试：`test/host-logic.mjs` 更新两条把旧行为固化下来的断言，新增「编辑 process.env 已存在变量后 buildItems 显示注册表新值」回归用例。
+
+### Changed
+
+- **UI 走查 P0 修复（反馈机制 / 安全网 / 信息层级）**：
+  - 删除变量、覆盖变量值改为自定义确认对话框（旧值默认打码、可展开明文；受保护变量红字告警；明示写前已备份、可在「备份与恢复」还原），移除变量删改路径的原生 `window.confirm`。
+  - 行内高频操作：点击变量名复制 Key、点击值或悬停复制图标复制 Key+值；打码状态（未显示值）下点值复制会被阻止并提示「先显示值」，不复制明文（遵守安全默认红线）。行「⋯」菜单精简为「编辑组织 / 编辑值·删除」。
+  - 导出成功回执改为「已导出 {count} 项 · {文件名}」；复制 toast 区分「已复制 Key」/「已复制 Key+值」；批量「复制 Key 和 Value」含明文前增加一次轻量确认。
+  - 已有数据时点刷新不再清空列表闪烁，仅刷新按钮显示旋转/禁用；首次无数据才显示「正在读取…」占位。
+  - `note` 备注新增展示出口：详细列表行、看板卡片、体检行显示备注摘要（截断 + 悬停全文），空备注不占位。
+  - 顶部工具栏重排为两行：首行「标题 + 副标题 / 搜索」，二级行「视图切换 + 排序 + 显示值 + 刷新 + ⋯更多 + 新建（主色）」；导出 / 导入 / 备份收进「⋯更多」溢出菜单（备份显示「备份与恢复」文字，不再是无文字图标），支持点击外部 / Esc 关闭。
+
+## 1.3.1
+
+### Fixed
+
+- **macOS 点击刷新读不到最新环境变量**（增删改都不生效）：
+  - 根因一：`readUnixEnv` 原来只解析 `/etc/environment` 与 `~/.profile`，而 macOS 默认 zsh 用户把 `export` 写在 `~/.zshenv` / `~/.zprofile` / `~/.zshrc`，这些文件根本没被读取。
+  - 根因二：`buildItems` 中 `process.env`（DSH 启动快照）优先级最高，会把刚从配置文件读到的新值覆盖回旧值；从配置删除的变量也会因快照残留而继续显示。
+  - 根因三：`list` 走 `readRegistry(false)` 的 10s TTL 缓存，点刷新也可能直接返回旧结果。
+  - 修复：
+    1. macOS 读取源扩展为 `~/.zshenv`、`~/.zprofile`、`~/.profile`、`~/.zshrc`、`~/.bash_profile`、`~/.bashrc`，以及 `/etc/environment`、`/etc/zshenv`、`/etc/zprofile`、`/etc/zshrc`、`/etc/profile`、`/etc/profile.d/*.sh`；
+    2. macOS 额外用**干净环境**（Node 替换 env，预置 `HOME/USER/PATH/TMPDIR/LANG/TERM`，等价 `env -i`）执行一次登录 shell：优先用户记录里的登录 shell（`os.userInfo().shell`），`SHELL` 仅作备选；命令带 NUL 哨兵并立即关闭 stdin，隔离 `.zshrc` 的欢迎语 / 交互 `read`；4s 超时、失败自动降级静态解析。以实际生效环境作为「进程」来源，不再合并 DSH 的 `process.env` 启动快照——新增、修改、删除都能在刷新后反映；静态配置只给实际生效的键补来源，未生效/已 unset 的键不补回展示；
+    3. macOS 额外只读解析 `launchctl print gui/<uid>` 的 `environment` 块（GUI 会话变量，只补登录 shell 没有的键）；
+    4. `list` 动作支持 `force`，面板刷新按钮（工具栏与错误重试）传 `force: true`，绕过 10s 读取缓存；刷新中禁用刷新按钮，客户端只应用最新一次请求结果；
+    5. Linux 同步扩展读取 `/etc/profile`、`/etc/profile.d/*.sh`、`~/.bash_profile`、`~/.bashrc`（Linux 仍保持进程变量优先，避免未展开的 `$PATH` 等静态值覆盖实际值）；
+    6. macOS / Linux 只读提示改为「显示登录 shell / 配置文件环境」；登录 shell 降级时面板显示明确提示，不再静默回到旧行为。
+  - 边界：登录 shell 执行失败（超时/配置报错）时自动退回静态解析 + 进程快照，删除可能仍受快照残留影响；进程内注入变量（如 DSH 自身变量）不属于登录 shell 配置，不保证展示。
+
+### Tests
+
+- `test/host-logic.mjs` 新增 `parseEnvText` / `stripInlineComment` / `parseNulEnv`（含哨兵隔离噪音）/ `parseLaunchctlEnv` 解析用例，以及 `buildItems` 在 `shellEnv` 下的合并、删除不残留、`launchctl` 补缺与 `authoritative` 覆盖进程快照用例。
+- 新增 darwin 静态读取链路 + `degraded` 标记用例（模拟 platform + 临时 HOME）；CI 增加 `macos-latest` 矩阵，在真实 macOS 上跑读取与解析用例（Windows 仍跑注册表写入回环）。
+
 ## 1.3.0
 
 ### Changed

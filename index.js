@@ -197,7 +197,7 @@ function backupsDir() {
 }
 
 function emptyState() {
-  return { version: 1, groups: [], tags: [], entries: {}, updatedAt: null };
+  return { version: 1, groups: [], tags: [], entries: {}, profiles: [], updatedAt: null };
 }
 
 function normalizeState(raw) {
@@ -233,6 +233,54 @@ function normalizeState(raw) {
         order: typeof val.order === 'number' ? val.order : 0,
       };
     }
+  }
+  if (Array.isArray(raw.profiles)) {
+    const seenProfileNames = new Set();
+    raw.profiles.forEach((p, pi) => {
+      if (!p || typeof p !== 'object') return;
+      const name = typeof p.name === 'string' ? p.name.trim() : '';
+      if (!name) return;
+      const nameKey = name.toUpperCase();
+      if (seenProfileNames.has(nameKey)) return;
+      seenProfileNames.add(nameKey);
+      const vars = [];
+      const seenVars = new Set();
+      if (Array.isArray(p.vars)) {
+        for (const v of p.vars) {
+          if (!v || typeof v.name !== 'string') continue;
+          const vn = v.name.trim();
+          if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(vn)) continue;
+          const vk = vn.toUpperCase();
+          if (seenVars.has(vk)) continue;
+          seenVars.add(vk);
+          vars.push({
+            name: vn,
+            required: v.required === true,
+            purpose: typeof v.purpose === 'string' ? v.purpose : '',
+            group: typeof v.group === 'string' ? v.group.trim().slice(0, 40) : '',
+          });
+        }
+      }
+      const tags = [];
+      const seenTags = new Set();
+      if (Array.isArray(p.tags)) {
+        for (const t of p.tags) {
+          const ts = String(t == null ? '' : t).trim();
+          if (!ts || seenTags.has(ts)) continue;
+          seenTags.add(ts);
+          tags.push(ts);
+        }
+      }
+      out.profiles.push({
+        id: typeof p.id === 'string' && p.id ? p.id : 'p' + String(pi + 1),
+        name,
+        tags,
+        purpose: typeof p.purpose === 'string' ? p.purpose : '',
+        prompt: typeof p.prompt === 'string' ? p.prompt : '',
+        vars,
+        updatedAt: typeof p.updatedAt === 'string' ? p.updatedAt : null,
+      });
+    });
   }
   out.updatedAt = typeof raw.updatedAt === 'string' ? raw.updatedAt : null;
   return out;
@@ -477,29 +525,273 @@ let readCache = { at: 0, value: null };
 let buildCache = { registry: null, items: null };
 const REGISTRY_TTL = 10000;
 
-/* 非 Windows 只读读取：/etc/environment 作为系统级，~/.profile 作为用户级
- * （写操作仍仅支持 Windows，unsupported 标记保留）。 */
+/* 非 Windows 只读读取。
+ *
+ * macOS 默认 zsh：用户通常把 export 写在 ~/.zshenv / ~/.zprofile / ~/.zshrc，
+ * 只解析 ~/.profile 会完全读不到；且 process.env 是 DSH 启动快照，不能反映
+ * 启动之后的增删改。这里的口径是：
+ *   1) 静态解析 shell / 系统配置文件，得到「配置里定义了什么」；
+ *   2) macOS 额外执行一次干净登录 shell（env -i + zsh -ilc 'env -0'），
+ *      得到「配置实际生效后的环境」——用于反映删除与动态展开值；
+ *   3) macOS 额外读取 launchctl gui/<uid> 的 environment（GUI 会话变量）。
+ * 写操作仍仅支持 Windows，unsupported 标记保留。
+ */
+const MAC_MACHINE_ENV_FILES = ['/etc/environment', '/etc/zshenv', '/etc/zprofile', '/etc/zshrc', '/etc/profile'];
+// zsh 配置放在 bash 配置之后解析：降级时 zsh 值优先（macOS 默认 shell）。
+const MAC_USER_ENV_FILES = ['.profile', '.bash_profile', '.bashrc', '.zshenv', '.zprofile', '.zshrc'];
+const LINUX_MACHINE_ENV_FILES = ['/etc/environment', '/etc/profile'];
+const LINUX_USER_ENV_FILES = ['.profile', '.bash_profile', '.bashrc'];
+
+function runCommand(file, args, options) {
+  return new Promise((resolve) => {
+    const child = execFile(file, args, options, (error, stdout, stderr) => {
+      resolve({ error, stdout: String(stdout || ''), stderr: String(stderr || '') });
+    });
+    // execFile 默认 stdin 是打开的 pipe；登录 shell 里的 read / 交互提示会一直等到超时。
+    try {
+      if (child.stdin) child.stdin.end();
+    } catch (ignored) {
+      /* ignore */
+    }
+  });
+}
+
+async function readTextFile(file) {
+  try {
+    return await fs.readFile(file, 'utf8');
+  } catch (ignored) {
+    /* 文件不存在或无权限，忽略 */
+    return '';
+  }
+}
+
+async function listShellProfileFiles(dir) {
+  try {
+    const names = (await fs.readdir(dir)).filter((n) => n.endsWith('.sh')).sort();
+    return names.map((n) => path.join(dir, n));
+  } catch (ignored) {
+    return [];
+  }
+}
+
+async function listDirFiles(dir) {
+  try {
+    return (await fs.readdir(dir))
+      .filter((n) => !n.startsWith('.'))
+      .sort()
+      .map((n) => path.join(dir, n));
+  } catch (ignored) {
+    return [];
+  }
+}
+
+/* 去掉未加引号的 ` # 注释`（引号内的 # 保留）。 */
+function stripInlineComment(raw) {
+  let quote = null;
+  for (let i = 0; i < raw.length; i += 1) {
+    const ch = raw[i];
+    if (quote) {
+      if (ch === '\\' && quote === '"') {
+        i += 1;
+        continue;
+      }
+      if (ch === quote) quote = null;
+      continue;
+    }
+    if (ch === '"' || ch === "'") {
+      quote = ch;
+      continue;
+    }
+    if (ch === '#' && (i === 0 || /\s/.test(raw[i - 1]))) return raw.slice(0, i).trimEnd();
+  }
+  return raw;
+}
+
+/* 静态解析 shell 配置文件中的 `export KEY=value` / `KEY=value`。 */
+function parseEnvText(text) {
+  const out = {};
+  for (const line of String(text || '').split(/\r?\n/)) {
+    if (!line || /^\s*#/.test(line)) continue;
+    const m = /^\s*(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*?)\s*$/.exec(line);
+    if (!m) continue;
+    let value = stripInlineComment(m[2]).trim();
+    if (value.length >= 2) {
+      const quoted = (value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"));
+      if (quoted) value = value.slice(1, -1);
+    }
+    out[m[1]] = value;
+  }
+  return out;
+}
+
+/* 解析 `env -0` 的 NUL 分隔输出。
+ * 登录 shell 可能先输出欢迎语 / 插件提示，所以命令会在 env 输出前打一个哨兵；
+ * 只解析最后一个哨兵之后的内容，避免 stdout 噪音污染第一条变量。 */
+const ENV_BEGIN_MARKER = '__ENVHUB_ENV_BEGIN__';
+function parseNulEnv(text) {
+  const source = String(text || '');
+  const markerAt = source.lastIndexOf(ENV_BEGIN_MARKER);
+  const body = markerAt >= 0 ? source.slice(markerAt + ENV_BEGIN_MARKER.length) : source;
+  const out = {};
+  for (const entry of body.split('\0')) {
+    const eq = entry.indexOf('=');
+    if (eq <= 0) continue;
+    const name = entry.slice(0, eq);
+    if (!NAME_RE.test(name)) continue;
+    out[name] = entry.slice(eq + 1);
+  }
+  return out;
+}
+
+/* 解析 `launchctl print gui/<uid>` 输出中的 environment 块。 */
+function parseLaunchctlEnv(text) {
+  const out = {};
+  const source = String(text || '');
+  const start = source.indexOf('environment = {');
+  if (start < 0) return out;
+  for (const line of source.slice(start).split('\n').slice(1)) {
+    if (/^\s*}\s*$/.test(line)) break;
+    const m = /^\s*"((?:[^"\\]|\\.)*)"\s*=>\s*"(.*)"\s*$/.exec(line);
+    if (!m) continue;
+    out[m[1]] = m[2].replace(/\\(["\\])/g, '$1');
+  }
+  return out;
+}
+
+function shellCandidates(userShell, envShell, preferZsh) {
+  const list = [];
+  const add = (p) => {
+    if (typeof p === 'string' && p.startsWith('/') && list.indexOf(p) === -1) list.push(p);
+  };
+  // 用户记录里的登录 shell 最可靠；SHELL 可能被启动 DSH 的脚本 / IDE 改成 bash。
+  add(userShell);
+  if (preferZsh) add('/bin/zsh');
+  add(envShell);
+  add('/bin/zsh');
+  add('/bin/bash');
+  return list;
+}
+
+/* macOS 登录 shell 的初始 PATH：/etc/paths + /etc/paths.d/*，尽量贴近真实终端。 */
+async function macBasePath() {
+  const parts = [];
+  const addFile = async (file) => {
+    for (const line of String(await readTextFile(file)).split(/\r?\n/)) {
+      const p = line.trim();
+      if (!p || p.startsWith('#')) continue;
+      if (parts.indexOf(p) === -1) parts.push(p);
+    }
+  };
+  await addFile('/etc/paths');
+  for (const file of await listDirFiles('/etc/paths.d')) await addFile(file);
+  return parts.length > 0 ? parts.join(':') : '/usr/bin:/bin:/usr/sbin:/sbin';
+}
+
+/* macOS：用干净环境跑一次登录 shell，拿到「配置文件实际生效后」的环境。
+ * 干净环境（不继承 process.env）是关键——否则 DSH 启动快照里的旧变量 / 已删除
+ * 变量会随着子 shell 继承回来，刷新永远看不到删除。失败则返回 null 走静态降级。 */
+async function readLoginShellEnv() {
+  if (process.platform !== 'darwin') return null;
+  const home = process.env.HOME || os.homedir();
+  let username = '';
+  let userShell = '';
+  try {
+    const info = os.userInfo();
+    username = info.username;
+    userShell = info.shell;
+  } catch (ignored) {
+    /* ignore */
+  }
+  const baseEnv = {
+    HOME: home,
+    USER: username,
+    LOGNAME: username,
+    SHELL: '',
+    TERM: 'xterm-256color',
+    PATH: await macBasePath(),
+    LANG: process.env.LANG || 'en_US.UTF-8',
+    TMPDIR: os.tmpdir(),
+  };
+  // 哨兵用于把 `.zshrc` 的欢迎语 / 插件输出与 env -0 数据隔开；
+  // command + 绝对路径避免 alias / function 覆盖 env。
+  const cmd = "command printf '\\0" + ENV_BEGIN_MARKER + "\\0'; command /usr/bin/env -0";
+  for (const shell of shellCandidates(userShell, process.env.SHELL, true)) {
+    baseEnv.SHELL = shell;
+    const res = await runCommand(shell, ['-ilc', cmd], {
+      timeout: 4000,
+      maxBuffer: 4 * 1024 * 1024,
+      cwd: home,
+      env: baseEnv,
+      windowsHide: true,
+    });
+    const parsed = parseNulEnv(res.stdout || '');
+    if (Object.keys(parsed).length > 0) return parsed;
+    if (res.error) {
+      // 只有「shell 不存在」才换下一个候选；超时/配置报错直接降级，避免连续等 4s。
+      if (res.error.code === 'ENOENT') continue;
+      break;
+    }
+    if (!res.stdout) continue;
+  }
+  return null;
+}
+
+async function readLaunchctlEnv() {
+  if (process.platform !== 'darwin' || typeof process.getuid !== 'function') return null;
+  const res = await runCommand('/bin/launchctl', ['print', 'gui/' + process.getuid()], {
+    timeout: 3000,
+    maxBuffer: 8 * 1024 * 1024,
+    windowsHide: true,
+  });
+  if (res.error || !res.stdout) return null;
+  const parsed = parseLaunchctlEnv(res.stdout);
+  return Object.keys(parsed).length > 0 ? parsed : null;
+}
+
+/* 静态配置写入 bucket 时保持与注册表读取一致的 `{ value, kind }` 形状。 */
+function mergeEnvText(bucket, text) {
+  for (const [name, value] of Object.entries(parseEnvText(text))) {
+    bucket[name] = { value, kind: 'String' };
+  }
+}
+
+let unixReadInflight = null;
+
+/* 并发刷新（用户连点）共享同一次 shell/文件读取，避免同时 spawn 多个 zsh。 */
 async function readUnixEnv() {
+  if (unixReadInflight) return unixReadInflight;
+  unixReadInflight = readUnixEnvInner();
+  try {
+    return await unixReadInflight;
+  } finally {
+    unixReadInflight = null;
+  }
+}
+
+async function readUnixEnvInner() {
+  const isMac = process.platform === 'darwin';
   const user = {};
   const machine = {};
-  async function parseFile(file, bucket) {
-    try {
-      const text = await fs.readFile(file, 'utf8');
-      for (const line of text.split('\n')) {
-        const m = /^\s*(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)\s*$/.exec(line);
-        if (!m) continue;
-        let v = m[2].trim();
-        if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) v = v.slice(1, -1);
-        bucket[m[1]] = { value: v, kind: 'String' };
-      }
-    } catch (ignored) {
-      /* 文件不存在或无权限，忽略 */
+  const home = process.env.HOME || os.homedir();
+
+  for (const file of isMac ? MAC_MACHINE_ENV_FILES : LINUX_MACHINE_ENV_FILES) {
+    mergeEnvText(machine, await readTextFile(file));
+  }
+  for (const file of await listShellProfileFiles('/etc/profile.d')) {
+    mergeEnvText(machine, await readTextFile(file));
+  }
+  if (home) {
+    for (const name of isMac ? MAC_USER_ENV_FILES : LINUX_USER_ENV_FILES) {
+      mergeEnvText(user, await readTextFile(path.join(home, name)));
     }
   }
-  await parseFile('/etc/environment', machine);
-  const home = process.env.HOME || os.homedir();
-  if (home) await parseFile(path.join(home, '.profile'), user);
-  return { user, machine, unsupported: true };
+
+  let shellEnv = null;
+  let launchctl = null;
+  if (isMac) {
+    [shellEnv, launchctl] = await Promise.all([readLoginShellEnv(), readLaunchctlEnv()]);
+  }
+  return { user, machine, shellEnv, launchctl, unsupported: true, authoritative: isMac, degraded: isMac && !shellEnv };
 }
 
 async function readRegistry(force) {
@@ -608,34 +900,93 @@ async function pruneBackups() {
 
 function buildItems(registry) {
   if (registry && registry === buildCache.registry && buildCache.items) return buildCache.items;
+  const reg = registry || {};
   const byKey = new Map();
+  const shellEnv = reg.shellEnv && typeof reg.shellEnv === 'object' ? reg.shellEnv : null;
+  const launchctl = reg.launchctl && typeof reg.launchctl === 'object' ? reg.launchctl : null;
+  // authoritative：配置文件 / 配置为准（macOS 降级路径为 true）。此时仅存在于
+  // process.env 的键视为「已删除残留」，不新建、不展示（与 macOS 登录 shell 成功路径一致）。
+  const authoritative = reg.authoritative === true;
 
-  const add = (name, source, value, kind) => {
-    if (!name) return;
+  const ensure = (name) => {
     const key = name.toUpperCase();
     let item = byKey.get(key);
     if (!item) {
-      item = { name, value: value == null ? '' : String(value), kind: kind || null, sources: [] };
+      item = { name, value: '', kind: null, sources: [] };
       byKey.set(key, item);
     }
+    return item;
+  };
+  const addSource = (item, source) => {
     if (!item.sources.includes(source)) item.sources.push(source);
-    // 值优先级：process(实际生效) > user > machine
+  };
+  const applyValue = (item, value, kind) => {
+    item.value = value == null ? '' : String(value);
+    if (kind) item.kind = kind;
+  };
+
+  const add = (name, source, value, kind) => {
+    if (!name) return;
+    const item = ensure(name);
+    addSource(item, source);
+    // 值优先级（权威存储优先，进程快照只作补充）：
+    //   - 注册表 / 配置里存在的键以它为准（面板编辑的就是这个存储值）；
+    //   - process.env 是 DSH 启动快照，仅当注册表 / 配置里完全没有该键时用来补值。
+    // 旧逻辑让 process 无条件覆盖，导致编辑注册表值后刷新仍显示启动旧值（Windows），
+    // 以及 macOS 登录 shell 降级时从配置删除的变量被快照残留加回。
     if (source === 'process') {
-      item.value = value == null ? '' : String(value);
-      item.kind = 'Process';
+      const fromConfig = item.sources.includes('user') || item.sources.includes('machine');
+      if (!fromConfig) applyValue(item, value, 'Process');
     } else if (source === 'user' && !item.sources.includes('process')) {
-      item.value = value == null ? '' : String(value);
-      item.kind = kind || item.kind;
+      applyValue(item, value, kind || item.kind);
     } else if (source === 'machine' && item.sources.length === 1) {
-      item.value = value == null ? '' : String(value);
-      item.kind = kind || item.kind;
+      applyValue(item, value, kind || item.kind);
     }
   };
 
-  // machine 先、user 次、process 最后，保证更高优先级覆盖值
-  for (const [n, v] of Object.entries(registry.machine || {})) add(n, 'machine', v && v.value, v && v.kind);
-  for (const [n, v] of Object.entries(registry.user || {})) add(n, 'user', v && v.value, v && v.kind);
-  for (const [n, v] of Object.entries(process.env)) add(n, 'process', v, null);
+  if (shellEnv) {
+    // macOS / 有干净登录 shell 环境：以它作为「进程（当前登录环境）」来源，
+    // 不再合并 DSH 的 process.env 启动快照，否则已从配置删除的变量会一直残留。
+    for (const [name, value] of Object.entries(shellEnv)) {
+      const item = ensure(name);
+      addSource(item, 'process');
+      applyValue(item, value, 'Process');
+    }
+    // launchctl 只补 shellEnv 里没有的键；同名时以 shellEnv（配置文件实际值）为准。
+    for (const [name, value] of Object.entries(launchctl || {})) {
+      const item = ensure(name);
+      if (!item.sources.includes('process')) applyValue(item, value, 'String');
+      addSource(item, 'user');
+    }
+    // 静态配置只给「登录 shell 实际环境里已存在」的键补来源；
+    // 不存在于 shellEnv 的静态键视为未生效（可能已被 unset），不补回展示，
+    // 否则从配置删除 / unset 的变量会通过静态解析重新出现。
+    for (const name of Object.keys(reg.machine || {})) {
+      const item = byKey.get(name.toUpperCase());
+      if (item) addSource(item, 'machine');
+    }
+    for (const name of Object.keys(reg.user || {})) {
+      const item = byKey.get(name.toUpperCase());
+      if (item) addSource(item, 'user');
+    }
+  } else {
+    // machine 先、user 次、process 最后，保证更高优先级覆盖值
+    for (const [n, v] of Object.entries(reg.machine || {})) add(n, 'machine', v && v.value, v && v.kind);
+    for (const [n, v] of Object.entries(reg.user || {})) add(n, 'user', v && v.value, v && v.kind);
+    // 登录 shell 执行失败时，launchctl 仍是可用的「用户级」来源。
+    for (const [n, v] of Object.entries(launchctl || {})) add(n, 'user', v, 'String');
+    // 仅存在于 process.env 的键：
+    //   - authoritative（macOS 降级，配置文件为准）时视为已删除残留，只给已存在的键补来源，不新建；
+    //   - 非 authoritative（Windows / Linux）时进程仍是有效来源，补全新键（很多变量只由启动脚本注入）。
+    for (const [n, v] of Object.entries(process.env)) {
+      if (authoritative) {
+        const item = byKey.get(n.toUpperCase());
+        if (item) addSource(item, 'process');
+      } else {
+        add(n, 'process', v, null);
+      }
+    }
+  }
 
   const items = Array.from(byKey.values()).map((it) => ({
     name: it.name,
@@ -722,6 +1073,7 @@ function mergeMeta(base, incoming, mode) {
       groups: incoming.groups || [],
       tags: incoming.tags || [],
       entries: incoming.entries || {},
+      profiles: incoming.profiles || [],
     });
   }
   const out = normalizeState({
@@ -729,6 +1081,7 @@ function mergeMeta(base, incoming, mode) {
     groups: base.groups || [],
     tags: base.tags || [],
     entries: { ...(base.entries || {}) },
+    profiles: base.profiles || [],
   });
   const groupById = new Map(out.groups.map((g) => [g.id, g]));
   for (const g of incoming.groups || []) {
@@ -778,6 +1131,39 @@ function mergeMeta(base, incoming, mode) {
       pinned: val.pinned === true ? true : existing.pinned,
       order: typeof val.order === 'number' ? val.order : existing.order,
     };
+  }
+  /* 配置单合并：按 id 或名称匹配，标签/变量取并集，非空字段以导入方为准。 */
+  const profileByKey = new Map();
+  for (const p of out.profiles || []) {
+    profileByKey.set(String(p.id), p);
+    profileByKey.set(String(p.name).toUpperCase(), p);
+  }
+  for (const p of normalizeState({ profiles: incoming.profiles || [] }).profiles) {
+    const hit = profileByKey.get(String(p.id)) || profileByKey.get(String(p.name).toUpperCase());
+    if (!hit) {
+      out.profiles.push(p);
+      profileByKey.set(String(p.id), p);
+      profileByKey.set(String(p.name).toUpperCase(), p);
+      continue;
+    }
+    if (p.name) hit.name = p.name;
+    if (p.purpose) hit.purpose = p.purpose;
+    if (p.prompt) hit.prompt = p.prompt;
+    hit.tags = Array.from(new Set([...(hit.tags || []), ...(p.tags || [])]));
+    const varByKey = new Map((hit.vars || []).map((v) => [String(v.name).toUpperCase(), v]));
+    for (const v of p.vars || []) {
+      const vk = String(v.name).toUpperCase();
+      const cur = varByKey.get(vk);
+      if (!cur) {
+        hit.vars.push(v);
+        varByKey.set(vk, v);
+      } else {
+        cur.required = v.required === true;
+        if (v.purpose) cur.purpose = v.purpose;
+        if (v.group) cur.group = v.group;
+      }
+    }
+    hit.updatedAt = p.updatedAt || hit.updatedAt;
   }
   return out;
 }
@@ -962,12 +1348,20 @@ async function dispatch(action, body) {
     case 'list': {
       let registry;
       try {
-        registry = await readRegistry(false);
+        // force：用户主动刷新时绕过 10s 读取缓存，确保拿到最新配置。
+        registry = await readRegistry(body && body.force === true);
       } catch (error) {
         return { ok: false, code: 'read-failed', message: error && error.message };
       }
       const meta = await readState();
-      return { ok: true, items: buildItems(registry), meta, platform: process.platform, unsupported: registry.unsupported === true };
+      return {
+        ok: true,
+        items: buildItems(registry),
+        meta,
+        platform: process.platform,
+        unsupported: registry.unsupported === true,
+        degraded: registry.degraded === true,
+      };
     }
     case 'saveMeta': {
       if (!body.meta || typeof body.meta !== 'object') return { ok: false, code: 'invalid-meta', message: 'meta 非法' };
@@ -1000,6 +1394,8 @@ const PROMPT_SECTION_TEXT = [
   '- 按分组 / 标签 / 关键字查变量键名：调用 `envhub_keys`（返回 KEY、所属组、标签、来源、是否敏感，不含 value）。',
   '- 查单个 KEY 的组织信息（分组 / 标签 / 备注）：调用 `envhub_get_meta`（不含 value）。',
   '- 使用变量：拿到 KEY 后，在命令中通过环境变量引用（PowerShell `$env:KEY`、bash `$KEY`）。不要 echo / 打印 / 导出变量值，也不要用其它 shell 命令读取值。',
+  '- 查看配置单清单（名称/标签/用途/变量名与每变量用途）：调用 `envhub_profiles`。',
+  '- 取某份配置单的绑定提示词与清单全文：调用 `envhub_profile_prompt`（仅名称与用途说明，不含值）。用户说「用 X 这份配置」时先调它，再按清单引用环境变量。',
   '- 若确实需要值本身或需要修改环境变量，请让用户在 dsh-EnvHub 面板中操作。',
 ].join('\n');
 
@@ -1205,6 +1601,94 @@ async function toolGetMeta(args) {
   };
 }
 
+function defaultProfilePrompt(profile) {
+  const lines = [
+    '以下变量已注入本机环境变量，直接通过环境变量引用使用；禁止打印/回显值，缺失只报告变量名并提醒用户在面板注入或新开终端。不要把值写入代码、日志或提交。',
+  ];
+  if (profile.purpose) lines.push('用途：' + profile.purpose);
+  return lines.join('\n');
+}
+
+function profileVarsView(profile, itemByUpper) {
+  return (profile.vars || []).map((v) => {
+    const it = itemByUpper.get(String(v.name).toUpperCase());
+    return {
+      name: v.name,
+      required: v.required === true,
+      purpose: v.purpose || '',
+      group: v.group || '',
+      present: !!it,
+      sensitive: it ? it.sensitive === true : isSensitiveName(v.name),
+    };
+  });
+}
+
+function buildProfileAgentText(profile, varsView) {
+  const head = [
+    '【配置单：' + profile.name + '】' + (profile.tags && profile.tags.length ? ' 标签：' + profile.tags.join(', ') : ''),
+    profile.purpose ? '用途：' + profile.purpose : '',
+    (profile.prompt && profile.prompt.trim()) || defaultProfilePrompt(profile),
+    '变量清单：',
+  ].filter(Boolean);
+  const groups = new Map();
+  for (const v of varsView || []) {
+    const g = (v.group && String(v.group).trim()) || '未分组';
+    if (!groups.has(g)) groups.set(g, []);
+    groups.get(g).push(v);
+  }
+  const lines = [];
+  for (const [g, rows] of groups) {
+    lines.push('子组「' + g + '」：');
+    for (const v of rows) {
+      lines.push(
+        '- ' + v.name + (v.required ? '（必填）' : '（可选）') + (v.purpose ? '：' + v.purpose : '') + (v.present ? '' : ' [本机未注入]'),
+      );
+    }
+  }
+  return head.concat(lines).join('\n');
+}
+
+async function toolProfiles(args) {
+  const search = String((args && args.search) || '')
+    .trim()
+    .toLowerCase();
+  const snap = await buildAgentSnapshot();
+  const itemByUpper = new Map(snap.items.map((it) => [String(it.name).toUpperCase(), it]));
+  const profiles = (snap.meta.profiles || [])
+    .filter((p) => {
+      if (!search) return true;
+      const hay = [p.name, p.purpose, (p.tags || []).join(' '), (p.vars || []).map((v) => v.name + ' ' + (v.purpose || '')).join(' ')]
+        .join('\n')
+        .toLowerCase();
+      return hay.indexOf(search) !== -1;
+    })
+    .map((p) => ({
+      id: p.id,
+      name: p.name,
+      tags: p.tags || [],
+      purpose: p.purpose || '',
+      vars: profileVarsView(p, itemByUpper),
+    }));
+  return { ok: true, profiles, count: profiles.length };
+}
+
+async function toolProfilePrompt(args) {
+  const ref = String((args && (args.name || args.id)) || '').trim();
+  if (!ref) return { ok: false, code: 'missing-ref', message: '缺少配置单名称或 id' };
+  const snap = await buildAgentSnapshot();
+  const found = (snap.meta.profiles || []).find((p) => String(p.id) === ref || String(p.name).toUpperCase() === ref.toUpperCase());
+  if (!found)
+    return { ok: false, code: 'not-found', message: '找不到配置单：' + ref, valid: (snap.meta.profiles || []).map((p) => p.name) };
+  const itemByUpper = new Map(snap.items.map((it) => [String(it.name).toUpperCase(), it]));
+  const vars = profileVarsView(found, itemByUpper);
+  return {
+    ok: true,
+    profile: { id: found.id, name: found.name, tags: found.tags || [], purpose: found.purpose || '' },
+    vars,
+    text: buildProfileAgentText(found, vars),
+  };
+}
+
 const AGENT_TOOLS = [
   {
     name: 'envhub_catalog',
@@ -1252,6 +1736,39 @@ const AGENT_TOOLS = [
       return toolGetMeta(args || {});
     },
   },
+  {
+    name: 'envhub_profiles',
+    description:
+      '列出配置单（名称/标签/用途/变量清单：变量名、必填、每变量用途、本机是否已注入、是否敏感）。绝不返回变量值。用户提到某份配置或询问有哪些配置单时调用。',
+    parameters: {
+      type: 'object',
+      properties: {
+        search: { type: 'string', description: '对配置单名称/标签/用途/变量名做不区分大小写的子串匹配。' },
+      },
+      additionalProperties: false,
+    },
+    output: AGENT_TOOL_OUTPUT,
+    execute: function (args) {
+      return toolProfiles(args || {});
+    },
+  },
+  {
+    name: 'envhub_profile_prompt',
+    description:
+      '按名称或 id 取一份配置单的绑定提示词与变量清单全文（仅变量名与用途，不含值）。用户说「用某份配置」时调用，拿到清单后在命令中通过环境变量引用，不要打印值。',
+    parameters: {
+      type: 'object',
+      properties: {
+        name: { type: 'string', description: '配置单名称（大小写不敏感）。' },
+        id: { type: 'string', description: '配置单 id。' },
+      },
+      additionalProperties: false,
+    },
+    output: AGENT_TOOL_OUTPUT,
+    execute: function (args) {
+      return toolProfilePrompt(args || {});
+    },
+  },
 ];
 
 function registerAgentFeatures(ctx) {
@@ -1277,7 +1794,9 @@ function registerAgentFeatures(ctx) {
       if (typeof ctx.effect === 'function') ctx.effect(install, 'envhub: agent tools');
       else install();
       try {
-        console.log('[envhub] agent tools registered: envhub_catalog, envhub_keys, envhub_get_meta');
+        console.log(
+          '[envhub] agent tools registered: envhub_catalog, envhub_keys, envhub_get_meta, envhub_profiles, envhub_profile_prompt',
+        );
       } catch (ignored) {
         /* ignore */
       }
@@ -1405,6 +1924,11 @@ export const __test__ = {
   mergeMeta,
   validateName,
   readRegistry,
+  readUnixEnv,
+  parseEnvText,
+  stripInlineComment,
+  parseNulEnv,
+  parseLaunchctlEnv,
   doSetVar,
   doUnsetVar,
   doImportApply,
@@ -1415,6 +1939,9 @@ export const __test__ = {
   toolCatalog,
   toolKeys,
   toolGetMeta,
+  toolProfiles,
+  toolProfilePrompt,
+  buildProfileAgentText,
   isProtectedName,
   isSensitiveName,
 };
