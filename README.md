@@ -33,7 +33,7 @@ Agent 被要求在命令中使用 `$env:KEY` / `$KEY` 引用变量，而不是�
 
 - DeepSeek Harness `>= 0.2.0-rc.2`
 - Node.js `>= 18`
-- 系统级环境变量的读取与写入依赖 Windows 注册表；其他平台仅提供进程内变量
+- 系统级环境变量的**写入**依赖 Windows 注册表；macOS / Linux 提供只读解析（shell 配置文件 + macOS `launchctl`）
 
 ## 安装
 
@@ -67,7 +67,7 @@ dsh-EnvHub/
 ├─ index.js            # Host 半侧：/envhub/api 路由、注册表读写、状态与备份
 ├─ client.js           # Client 半侧：侧栏图标 + 面板 UI
 ├─ locale/             # zh.json / en.json（meta.title / description）
-├─ icon.svg            # 插件图标（原创，<256KiB）
+├─ icon.png            # 插件图标（256×256 PNG，<256KiB）
 ├─ test/               # 自测脚本（真实注册表读写）
 ├─ README.md
 ├─ CHANGELOG.md
@@ -83,9 +83,14 @@ dsh-EnvHub/
 
 ## 平台与限制
 
-- Windows 支持三来源与写入；非 Windows 显示进程内变量，并**只读**解析 `/etc/environment`（系统级）与 `~/.profile`（用户级），写操作返回「仅支持 Windows」。
+- Windows 支持三来源与写入。
+- macOS / Linux **只读**：
+  - macOS 解析 `~/.zshenv`、`~/.zprofile`、`~/.profile`、`~/.zshrc`、`~/.bash_profile`、`~/.bashrc` 与 `/etc/{environment,zshenv,zprofile,zshrc,profile}`、`/etc/profile.d/*.sh`，并用干净环境执行登录 shell（`zsh -ilc` + NUL 哨兵 + `env -0`）读取实际生效环境，另读取 `launchctl print gui/<uid>` 的 GUI 会话变量（登录 shell 只读取其 `env` 输出，不落盘）；
+  - Linux 解析 `/etc/environment`、`/etc/profile`、`/etc/profile.d/*.sh` 与 `~/.profile`、`~/.bash_profile`、`~/.bashrc`；
+  - 修改 shell 配置文件后，点面板「刷新」即可看到增删改（`force` 绕过 10s 缓存）；写操作仍返回「仅支持 Windows」；
+  - 刷新会在本地执行一次登录 shell（会运行 `.zshrc` 中的命令，慢配置 / 交互提示会在 4s 后超时降级，面板显示降级提示）。
 - 写入系统级（HKLM）需要管理员权限。
-- 修改后当前 DSH 进程的 `process.env` 不会即时变化，需重启 DSH 或新开终端才生效。
+- Windows 下修改后当前 DSH 进程的 `process.env` 不会即时变化，需重启 DSH 或新开终端才生效；macOS 通过重读登录 shell 配置反映增删改，不依赖 `process.env` 快照。
 - 变量值通过本地同源路由传输，并由 DSH 的 `connection.requestRejection` 信任栅栏保护；请勿在不可信环境暴露该 Web 服务。
 
 ## 开发

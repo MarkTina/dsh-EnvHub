@@ -6,7 +6,11 @@ on:
 
 jobs:
   check:
-    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -24,5 +28,5 @@ jobs:
         run: pnpm run lint
       - name: Format check
         run: pnpm run format:check
-      - name: Host self-test (real registry round-trip, temp var auto-cleaned)
+      - name: Host self-test (Windows registry round-trip / macOS read path)
         run: pnpm test
