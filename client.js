@@ -870,7 +870,29 @@
       '.em-seg-btn{border:0;background:transparent;color:var(--dsw-alias-label-secondary);font-size:12px;padding:4px 12px;cursor:pointer;}' +
       '.em-seg-btn.on{background:var(--dsw-alias-brand-primary);color:#fff;}' +
       '.em-board{display:flex;gap:12px;align-items:flex-start;padding-bottom:8px;}' +
-      '.em-kcol{flex:0 0 264px;max-width:264px;border:1px solid var(--dsw-alias-border-l1);border-radius:12px;background:var(--dsw-alias-bg-layer-1);display:flex;flex-direction:column;}' +
+      '.em-kcol{flex:0 0 264px;max-width:264px;}' +
+      '.em-book{position:relative;perspective:1100px;perspective-origin:30% 50%;transform-style:preserve-3d;}' +
+      '.em-book:hover,.em-book:focus-within,.em-book:active{z-index:2;}' +
+      '.em-kcol-cover{position:relative;display:flex;flex-direction:column;border:1px solid var(--dsw-alias-border-l1);border-radius:12px;background:var(--dsw-alias-bg-layer-1);overflow:hidden;pointer-events:none;}' +
+      '.em-kcol-cover button,.em-kcol-cover .em-kcard{pointer-events:auto;}' +
+      '.em-book-layer{transform-origin:0 50%;backface-visibility:hidden;transform:translateZ(var(--em-z,0px)) rotateY(0deg);transition:transform 420ms cubic-bezier(0.3,1.2,0.5,1);transition-delay:var(--em-d-rest,0ms);}' +
+      '.em-book:hover .em-book-layer,.em-book:focus-within .em-book-layer,.em-book:active .em-book-layer{transform:translateZ(var(--em-z,0px)) rotateY(var(--em-angle,0deg));transition-delay:var(--em-d-open,0ms);}' +
+      '.em-book-back{position:absolute;inset:6px;border-radius:6px;background:var(--dsw-alias-bg-layer-2);border:1px solid var(--dsw-alias-border-l1);pointer-events:none;}' +
+      '.em-book-page{position:absolute;top:8px;bottom:8px;left:4px;right:8px;border-radius:4px;background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l1);overflow:hidden;pointer-events:none;}' +
+      '.em-book-pcontent{padding:12px 14px 12px 18px;}' +
+      '.em-book-phead{height:9px;width:52%;border-radius:3px;background:var(--dsw-alias-label-secondary);opacity:.65;margin-bottom:14px;}' +
+      '.em-book-pline{height:6px;border-radius:3px;background:var(--dsw-alias-border-l2);opacity:.55;margin-bottom:9px;}' +
+      '.em-book-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.32),rgba(0,0,0,.08) 55%,transparent 85%);opacity:0;transition:opacity 420ms ease;transition-delay:var(--em-d-rest,0ms);}' +
+      '.em-book:hover .em-book-shade,.em-book:focus-within .em-book-shade,.em-book:active .em-book-shade{opacity:var(--em-shade-open,0);transition-delay:var(--em-d-open,0ms);}' +
+      '.em-book-shadow{position:absolute;border-radius:12px;background:#23272e;pointer-events:none;transform-origin:50% 0;transition:opacity 420ms ease,transform 420ms cubic-bezier(0.3,1.2,0.5,1);}' +
+      '.em-book-sh-rc{left:4px;right:4px;top:4px;bottom:0;filter:blur(4px);opacity:.11;transform:translateY(2px);}' +
+      '.em-book-sh-ra{inset:0;filter:blur(14px);opacity:.06;transform:translateY(6px);}' +
+      '.em-book-sh-oc{left:4px;right:4px;top:4px;bottom:0;filter:blur(12px);opacity:0;transform:translateY(14px) scaleX(1.04);}' +
+      '.em-book-sh-oa{inset:0;filter:blur(38px);opacity:0;transform:translateY(20px) scaleX(1.04);}' +
+      '.em-book:hover .em-book-sh-rc,.em-book:focus-within .em-book-sh-rc,.em-book:active .em-book-sh-rc,.em-book:hover .em-book-sh-ra,.em-book:focus-within .em-book-sh-ra,.em-book:active .em-book-sh-ra{opacity:0;}' +
+      '.em-book:hover .em-book-sh-oc,.em-book:focus-within .em-book-sh-oc,.em-book:active .em-book-sh-oc{opacity:.11;}' +
+      '.em-book:hover .em-book-sh-oa,.em-book:focus-within .em-book-sh-oa,.em-book:active .em-book-sh-oa{opacity:.06;}' +
+      '@media (prefers-reduced-motion:reduce){.em-book:hover .em-book-layer,.em-book:focus-within .em-book-layer,.em-book:active .em-book-layer{transform:translateZ(var(--em-z,0px)) rotateY(0deg) translateY(-2px);}.em-book:hover .em-book-shade,.em-book:focus-within .em-book-shade,.em-book:active .em-book-shade{opacity:0;}}' +
       '.em-kcol-head{display:flex;align-items:center;gap:6px;padding:8px 12px;border-bottom:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-layer-2);border-radius:12px 12px 0 0;}' +
       '.em-kcol-name{font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}' +
       '.em-kcol-count{color:var(--dsw-alias-label-secondary);font-size:12px;margin-left:auto;}' +
@@ -2084,9 +2106,53 @@
               c.items.every(function (it) {
                 return selected[it.name] === true;
               });
+            /* 书本层叠（装饰，aria-hidden）：影 x2 对（静止/展开预模糊交叉淡化）+ 背板 + 4 页；角度 A*0.7^n、延迟 28ms*n 开 / 28ms*(N-n) 关，页阴影按 gap 公式在展开态取值随过渡插值。 */
+            var bookPages = [];
+            for (var bn = 1; bn <= 4; bn++) {
+              var bAng = 42 * Math.pow(0.7, bn);
+              var bGap = 42 * Math.pow(0.7, bn - 1) - bAng;
+              var bWidths = bn === 1 ? [92, 78, 85, 64, 80] : [88, 95, 70, 90, 76, 84];
+              var bLines = bWidths.map(function (w, i) {
+                return h('div', { key: i, className: 'em-book-pline', style: { width: w + '%' } });
+              });
+              if (bn === 1) bLines.unshift(h('div', { key: 'hd', className: 'em-book-phead' }));
+              bookPages.push(
+                h(
+                  'div',
+                  {
+                    key: 'p' + bn,
+                    'aria-hidden': true,
+                    className: 'em-book-page em-book-layer',
+                    style: {
+                      '--em-angle': -bAng + 'deg',
+                      '--em-z': (5 - bn) * 0.6 + 'px',
+                      '--em-d-open': 28 * bn + 'ms',
+                      '--em-d-rest': 28 * (4 - bn) + 'ms',
+                      '--em-shade-open': String(Math.min(1, bGap / 6) * Math.max(0, 1 - bGap / 30)),
+                    },
+                  },
+                  h('div', { className: 'em-book-pcontent' }, bLines),
+                  h('div', { className: 'em-book-shade' }),
+                ),
+              );
+            }
+            var bookLayers = [
+              h('div', { key: 'sh-rc', 'aria-hidden': true, className: 'em-book-shadow em-book-sh-rc' }),
+              h('div', { key: 'sh-ra', 'aria-hidden': true, className: 'em-book-shadow em-book-sh-ra' }),
+              h('div', { key: 'sh-oc', 'aria-hidden': true, className: 'em-book-shadow em-book-sh-oc' }),
+              h('div', { key: 'sh-oa', 'aria-hidden': true, className: 'em-book-shadow em-book-sh-oa' }),
+              h('div', { key: 'back', 'aria-hidden': true, className: 'em-book-back' }),
+            ].concat(bookPages);
             return h(
               'div',
-              { key: c.id === null ? '__none__' : c.id, className: 'em-kcol' },
+              { key: c.id === null ? '__none__' : c.id, className: 'em-kcol em-book' },
+              bookLayers,
+              h(
+                'div',
+                {
+                  className: 'em-kcol-cover em-book-layer',
+                  style: { '--em-angle': '-42deg', '--em-z': '3px', '--em-d-open': '0ms', '--em-d-rest': '112ms' },
+                },
               h(
                 'div',
                 { className: 'em-kcol-head' },
@@ -2134,10 +2200,11 @@
                   ),
                 ),
               ),
-              h(
-                'div',
-                { className: 'em-kcol-body' },
-                c.items.length ? c.items.map(renderKCard) : h('div', { className: 'em-kcol-empty' }, tt('empty.title')),
+                h(
+                  'div',
+                  { className: 'em-kcol-body' },
+                  c.items.length ? c.items.map(renderKCard) : h('div', { className: 'em-kcol-empty' }, tt('empty.title')),
+                ),
               ),
             );
           }),
