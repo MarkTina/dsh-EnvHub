@@ -47,8 +47,9 @@
     var ZH = {
       nav: '环境变量管理器',
       'panel.title': '环境变量管理器',
-      'panel.subtitle': '共 {count} 个变量 · {groups} 个组 · {tags} 个标签',
-      'toolbar.search': '搜索变量名或值…',
+      'panel.subtitle': '共 {count} 个变量 · {groups} 个组 · {tags} 个标签 · {profiles} 个配置单',
+      'panel.profileSubtitle': '共 {profiles} 个配置单',
+      'toolbar.search': '搜索配置单、标签、变量名…',
       'toolbar.source': '来源',
       'toolbar.allSources': '全部来源',
       'toolbar.showValues': '显示值',
@@ -58,12 +59,87 @@
       'toolbar.export': '导出',
       'toolbar.import': '导入',
       'toolbar.backups': '备份',
+      'toolbar.backupsFull': '备份与恢复',
+      'toolbar.more': '更多',
       'view.vars': '变量',
       'view.groups': '分组',
       'view.tags': '标签',
       'view.detail': '详细',
       'view.board': '看板',
       'view.health': '体检',
+      'view.profiles': '配置单',
+      'profiles.title': '配置单',
+      'profiles.empty': '还没有配置单。点「新建配置单」，或用一句话描述需要的配置生成草案。',
+      'profiles.new': '新建配置单',
+      'profiles.edit': '编辑配置单',
+      'profiles.delete': '删除配置单',
+      'profiles.deleteConfirm': '删除配置单「{name}」？只是删除引用清单，本机环境变量本身不会被删除。',
+      'profiles.name': '名称',
+      'profiles.tags': '标签（逗号分隔，便于检索）',
+      'profiles.purpose': '用途说明（给 Agent 看）',
+      'profiles.prompt': '绑定提示词（留空自动生成）',
+      'profiles.vars': '变量清单',
+      'profiles.varName': '变量名',
+      'profiles.varPurpose': '用途',
+      'profiles.subgroup': '子组',
+      'profiles.ungroup': '解散子组',
+      'profiles.newSubgroup': '新建子组',
+      'profiles.flat': '平铺',
+      'profiles.board': '看板',
+      'profiles.open': '打开维护',
+      'profiles.editInfo': '编辑信息',
+      'profiles.editSubgroup': '编辑子组',
+      'profiles.viewSubgroup': '查看子组',
+      'profiles.modeView': '查看',
+      'profiles.modeEdit': '编辑',
+      'profiles.showAllVals': '显示全部值',
+      'profiles.hideAllVals': '隐藏全部值',
+      'profiles.moveSubgroup': '移至其他配置单',
+      'profiles.moveTarget': '目标配置单',
+      'profiles.moveTargetSg': '目标子组名（留空则未分组）',
+      'profiles.moveConfirm': '确认移动',
+      'profiles.moveNoTarget': '没有其他配置单可移动，请先新建一个配置单。',
+      'profiles.moveHint': '仅移动配置单内的引用清单，不会改动本机环境变量；目标配置单已有同名变量时会保留原有定义。',
+      'profiles.moved': '已将子组「{sg}」移至「{target}」（{count} 项）',
+      'profiles.moveSkipped': '已移动 {count} 项，跳过 {skipped} 个目标已存在的同名变量',
+      'profiles.moreVars': '还有 {count} 项',
+      'profiles.colName': '变量名',
+      'profiles.colPurpose': '用途',
+      'profiles.colReq': '必填',
+      'profiles.colNewValue': '新值（可选，写入本机）',
+      'profiles.curVal': '当前值',
+      'profiles.kanban': '配置单看板',
+      'profiles.back': '返回看板',
+      'profiles.saveHint': '先点「保存」再复制，复制用的是已保存的清单。',
+      'profiles.required': '必填',
+      'profiles.optional': '可选',
+      'profiles.valueHint': '值（可选，填了会写入本机环境变量；不保存到插件库）',
+      'profiles.addVar': '添加变量',
+      'profiles.addExisting': '从已有变量添加…',
+      'profiles.removeVar': '移除',
+      'profiles.save': '保存',
+      'profiles.cancel': '取消',
+      'profiles.copyAgent': '复制给 Agent',
+      'profiles.copyEnv': '复制 .env',
+      'profiles.inject': '注入本机',
+      'profiles.injected': '已注入本机 {count} 个变量',
+      'profiles.missing': '{count} 个未注入',
+      'profiles.present': '已注入',
+      'profiles.absent': '未注入',
+      'profiles.fromGroups': '由分组生成配置单',
+      'profiles.groupsGenerated': '已由分组生成 {count} 份配置单',
+      'profiles.copiedAgent': '已复制配置单「{name}」给 Agent',
+      'profiles.nlPlaceholder': '一句话描述你需要的配置，如：给我一套 Supabase 开发的，需要数据库地址和服务端密钥',
+      'profiles.nlDraft': '生成草案',
+      'quickadd.title': '快速添加变量',
+      'quickadd.hint': '粘贴多行 KEY=value（.env 内容也可以），写入本机用户级环境变量，写前自动备份。',
+      'quickadd.placeholder': 'OPENAI_API_KEY=sk-...\nDATABASE_URL=postgres://...',
+      'quickadd.target': '加入配置单',
+      'quickadd.none': '（不加入）',
+      'quickadd.apply': '写入本机',
+      'quickadd.done': '已写入 {count} 个变量',
+      'quickadd.invalid': '有 {count} 行无法识别，已跳过',
+      'quickadd.empty': '没有可写入的行',
       'health.title': '体检摘要',
       'health.all': '全部',
       'health.empty': '空值',
@@ -100,6 +176,15 @@
       'card.copyTag': '复制本标签',
       'card.addGroup': '新建组',
       'card.renameGroup': '重命名组',
+      'card.detail': '详情',
+      'card.edit': '编辑',
+      'card.flip': '翻面',
+      'card.unflip': '翻回正面',
+      'card.allVars': '全部变量',
+      'card.moreVars': '还有 {count} 个…',
+      'card.sensitiveCount': '疑似敏感 {count}',
+      'card.emptyCount': '空值 {count}',
+      'profiles.holoView': '全息卡片',
       'card.detail': '详情',
       'card.edit': '编辑',
       'card.flip': '翻面',
@@ -148,9 +233,14 @@
       'empty.body': '换个关键词，或切换「全部来源」再试。',
       loading: '正在读取环境变量…',
       'error.load': '读取环境变量失败：{msg}',
-      unsupported: '当前平台不支持读写系统级环境变量，仅显示进程内变量。',
+      unsupported: '当前平台为只读：显示本机环境变量；写操作仅支持 Windows。',
+      degraded: '登录 shell 读取失败，已降级为静态解析；从配置删除的变量可能仍显示启动快照残留。',
       'toast.copied': '已复制 {count} 项到剪贴板',
+      'toast.copiedKey': '已复制 Key',
+      'toast.copiedKeyValue': '已复制 Key+值',
       'toast.copyFailed': '复制失败',
+      'toast.showFirst': '先显示值再复制',
+      'toast.exported': '已导出 {count} 项 · {file}',
       'toast.saved': '已保存',
       'toast.saveFailed': '保存失败：{msg}',
       'toast.written': '已写入系统环境变量（需重启 DSH 或新开终端才生效）',
@@ -183,8 +273,8 @@
       'row.more': '更多操作',
       'row.copyKey': '复制 Key',
       'row.copyKV': '复制 Key 和 Value',
-      'row.editMeta': '编辑组织信息',
-      'row.editValue': '编辑值 / 删除',
+      'row.editMeta': '编辑组织',
+      'row.editValue': '编辑值·删除',
       'row.delete': '删除变量',
       'vars.empty': '没有匹配的变量',
       'groups.empty': '还没有分组，点右上角「新建分组」。',
@@ -208,6 +298,17 @@
       'edit.save': '写入系统',
       'edit.delete': '删除变量',
       'edit.deleteConfirm': '确定删除 {name}？写前会备份，可在「备份」中恢复。',
+      'edit.overwriteTitle': '确认覆盖变量',
+      'edit.deleteTitle': '确认删除变量',
+      'edit.oldValue': '旧值',
+      'edit.newValue': '新值',
+      'edit.beforeAfter': '写入后：旧值 → 新值',
+      'edit.reveal': '显示',
+      'edit.mask': '隐藏',
+      'edit.backupHint': '写前会自动备份，可在「备份与恢复」中还原。',
+      'edit.alreadyBacked': '写前已自动备份，可在「备份与恢复」中还原。',
+      'edit.confirmWrite': '确认写入',
+      'common.confirm': '确定',
       'edit.cancel': '取消',
       'export.title': '导出环境变量',
       'export.scope': '导出范围',
@@ -248,8 +349,9 @@
     var EN = {
       nav: 'Environment Variable Manager',
       'panel.title': 'Environment Variable Manager',
-      'panel.subtitle': '{count} variables · {groups} groups · {tags} tags',
-      'toolbar.search': 'Search name or value…',
+      'panel.subtitle': '{count} variables · {groups} groups · {tags} tags · {profiles} profiles',
+      'panel.profileSubtitle': '{profiles} profiles',
+      'toolbar.search': 'Search profiles, tags, variable names…',
       'toolbar.source': 'Source',
       'toolbar.allSources': 'All sources',
       'toolbar.showValues': 'Show values',
@@ -259,12 +361,88 @@
       'toolbar.export': 'Export',
       'toolbar.import': 'Import',
       'toolbar.backups': 'Backups',
+      'toolbar.backupsFull': 'Backup & restore',
+      'toolbar.more': 'More',
       'view.vars': 'Variables',
       'view.groups': 'Groups',
       'view.tags': 'Tags',
       'view.detail': 'Detail',
       'view.board': 'Board',
       'view.health': 'Health',
+      'view.profiles': 'Profiles',
+      'profiles.title': 'Config profiles',
+      'profiles.empty': 'No profiles yet.',
+      'profiles.new': 'New profile',
+      'profiles.edit': 'Edit profile',
+      'profiles.delete': 'Delete profile',
+      'profiles.deleteConfirm': 'Delete profile "{name}"? Only the reference list is removed; OS variables stay.',
+      'profiles.name': 'Name',
+      'profiles.tags': 'Tags (comma separated)',
+      'profiles.purpose': 'Purpose (for the agent)',
+      'profiles.prompt': 'Bound prompt (auto-generated if empty)',
+      'profiles.vars': 'Variables',
+      'profiles.varName': 'Name',
+      'profiles.varPurpose': 'Purpose',
+      'profiles.subgroup': 'Subgroup',
+      'profiles.ungroup': 'Dissolve subgroup',
+      'profiles.newSubgroup': 'New subgroup',
+      'profiles.flat': 'Flat',
+      'profiles.board': 'Board',
+      'profiles.open': 'Open & maintain',
+      'profiles.editInfo': 'Edit info',
+      'profiles.editSubgroup': 'Edit subgroup',
+      'profiles.viewSubgroup': 'View subgroup',
+      'profiles.modeView': 'View',
+      'profiles.modeEdit': 'Edit',
+      'profiles.showAllVals': 'Show all values',
+      'profiles.hideAllVals': 'Hide all values',
+      'profiles.moveSubgroup': 'Move to profile',
+      'profiles.moveTarget': 'Target profile',
+      'profiles.moveTargetSg': 'Target subgroup (empty = ungrouped)',
+      'profiles.moveConfirm': 'Move',
+      'profiles.moveNoTarget': 'No other profiles available. Create one first.',
+      'profiles.moveHint':
+        'Moves references only; OS environment variables stay untouched. Existing duplicate names in the target are kept.',
+      'profiles.moved': 'Moved subgroup "{sg}" to "{target}" ({count} items)',
+      'profiles.moveSkipped': 'Moved {count} items ({skipped} duplicates kept in target)',
+      'profiles.moreVars': '{count} more',
+      'profiles.colName': 'Name',
+      'profiles.colPurpose': 'Purpose',
+      'profiles.colReq': 'Required',
+      'profiles.colNewValue': 'New value (optional, writes OS env)',
+      'profiles.curVal': 'Current',
+      'profiles.kanban': 'Profile board',
+      'profiles.back': 'Back to board',
+      'profiles.saveHint': 'Save first, then copy — copying uses the saved profile.',
+      'profiles.required': 'Required',
+      'profiles.optional': 'Optional',
+      'profiles.valueHint': 'Value (optional; writes to this machine OS env, not stored in the plugin db)',
+      'profiles.addVar': 'Add variable',
+      'profiles.addExisting': 'Add existing variable…',
+      'profiles.removeVar': 'Remove',
+      'profiles.save': 'Save',
+      'profiles.cancel': 'Cancel',
+      'profiles.copyAgent': 'Copy for agent',
+      'profiles.copyEnv': 'Copy .env',
+      'profiles.inject': 'Inject locally',
+      'profiles.injected': 'Injected {count} variables locally',
+      'profiles.missing': '{count} not injected',
+      'profiles.present': 'Injected',
+      'profiles.absent': 'Missing',
+      'profiles.fromGroups': 'Generate from groups',
+      'profiles.groupsGenerated': 'Generated {count} profiles from groups',
+      'profiles.copiedAgent': 'Copied profile "{name}" for agent',
+      'profiles.nlPlaceholder': 'Describe the config you need in one sentence…',
+      'profiles.nlDraft': 'Draft',
+      'quickadd.title': 'Quick add variables',
+      'quickadd.hint': 'Paste KEY=value lines; written to user-level OS env with backup.',
+      'quickadd.placeholder': 'KEY=value',
+      'quickadd.target': 'Add to profile',
+      'quickadd.none': '(none)',
+      'quickadd.apply': 'Write locally',
+      'quickadd.done': 'Wrote {count} variables',
+      'quickadd.invalid': '{count} lines skipped',
+      'quickadd.empty': 'Nothing to write',
       'health.title': 'Health summary',
       'health.all': 'All',
       'health.empty': 'Empty',
@@ -283,7 +461,8 @@
       'change.banner': 'This refresh: {added} added · {updated} updated · {removed} removed',
       'change.added': 'added',
       'change.updated': 'updated',
-      'board.hint': 'Board shows current filtered results; click a card to flip it and see all variables; buttons on both faces open details or edit.',
+      'board.hint':
+        'Board shows current filtered results; click a card to flip it and see all variables; buttons on both faces open details or edit.',
       'board.copyKey': 'Copy column Keys',
       'board.copyKV': 'Copy column Keys + Values',
       'board.select': 'Select column',
@@ -301,6 +480,15 @@
       'card.copyTag': 'Copy tag',
       'card.addGroup': 'New group',
       'card.renameGroup': 'Rename group',
+      'card.detail': 'Details',
+      'card.edit': 'Edit',
+      'card.flip': 'Flip',
+      'card.unflip': 'Flip back',
+      'card.allVars': 'All variables',
+      'card.moreVars': '{count} more…',
+      'card.sensitiveCount': '{count} sensitive',
+      'card.emptyCount': '{count} empty',
+      'profiles.holoView': 'Holo cards',
       'card.detail': 'Details',
       'card.edit': 'Edit',
       'card.flip': 'Flip',
@@ -349,9 +537,14 @@
       'empty.body': 'Try another keyword, or switch to "All sources".',
       loading: 'Reading environment variables…',
       'error.load': 'Failed to read environment variables: {msg}',
-      unsupported: 'This platform does not support system-level read/write; showing process variables only.',
+      unsupported: 'Read-only platform: showing local environment variables; writes require Windows.',
+      degraded: 'Login shell read failed; using static fallback. Deleted variables may still appear from the startup snapshot.',
       'toast.copied': 'Copied {count} item(s) to clipboard',
+      'toast.copiedKey': 'Key copied',
+      'toast.copiedKeyValue': 'Key + value copied',
       'toast.copyFailed': 'Copy failed',
+      'toast.showFirst': 'Show values before copying',
+      'toast.exported': 'Exported {count} item(s) · {file}',
       'toast.saved': 'Saved',
       'toast.saveFailed': 'Save failed: {msg}',
       'toast.written': 'Written to system environment (restart DSH or open a new terminal to take effect)',
@@ -385,7 +578,7 @@
       'row.copyKey': 'Copy Key',
       'row.copyKV': 'Copy Key and Value',
       'row.editMeta': 'Edit organization',
-      'row.editValue': 'Edit value / delete',
+      'row.editValue': 'Edit value · delete',
       'row.delete': 'Delete variable',
       'vars.empty': 'No matching variables',
       'groups.empty': 'No groups yet. Click "New group" at top right.',
@@ -409,6 +602,17 @@
       'edit.save': 'Write',
       'edit.delete': 'Delete variable',
       'edit.deleteConfirm': 'Delete {name}? A backup is made first and can be restored from "Backups".',
+      'edit.overwriteTitle': 'Confirm overwrite',
+      'edit.deleteTitle': 'Confirm delete',
+      'edit.oldValue': 'Old value',
+      'edit.newValue': 'New value',
+      'edit.beforeAfter': 'After write: old value → new value',
+      'edit.reveal': 'Show',
+      'edit.mask': 'Hide',
+      'edit.backupHint': 'A backup is made automatically before writing; restore it from "Backups & restore".',
+      'edit.alreadyBacked': 'A backup was made before writing; restore it from "Backups & restore".',
+      'edit.confirmWrite': 'Confirm write',
+      'common.confirm': 'Confirm',
       'edit.cancel': 'Cancel',
       'export.title': 'Export environment variables',
       'export.scope': 'Scope',
@@ -623,6 +827,7 @@
       up: ['M6 15l6-6 6 6'],
       down: ['M6 9l6 6 6-6'],
       folder: ['M4 6h6l2 2h8v10H4z'],
+      move: ['M4 12h12', 'M12 7l5 5-5 5', 'M20 5v14'],
       tag: ['M3 12l8-8h9v9l-8 8z', 'M8 8h.01'],
       history: ['M12 8v5l3 2', 'M3 12a9 9 0 1 0 9-9 9 9 0 0 0-9 9z'],
       more: ['M6 12h.01', 'M12 12h.01', 'M18 12h.01'],
@@ -672,6 +877,31 @@
       );
     }
 
+    function renderCollapsedChips(list, maxVisible, keyPrefix) {
+      var arr = list || [];
+      var shown = arr.slice(0, maxVisible);
+      var rest = arr.slice(maxVisible);
+      var els = shown.map(function (item, idx) {
+        return h('span', { key: keyPrefix + ':' + idx, className: 'em-tagplain' }, item);
+      });
+      if (rest.length) {
+        els.push(
+          h(
+            'span',
+            {
+              key: keyPrefix + ':more',
+              className: 'em-tagplain em-num',
+              tabIndex: 0,
+              title: rest.join(', '),
+              'aria-label': '+' + rest.length + ': ' + rest.join(', '),
+            },
+            '+' + rest.length,
+          ),
+        );
+      }
+      return els;
+    }
+
     /* 单行变量视图：从 EnvManagerPanel 抽出的独立组件，用 React.memo 包裹，缩小巨型组件体积。 */
     var VarRowView = React.memo(function VarRowView(props) {
       var it = props.item;
@@ -689,7 +919,17 @@
           },
           'aria-label': it.name,
         }),
-        h('span', { className: 'em-name', title: it.name }, it.name),
+        h(
+          'span',
+          {
+            className: 'em-name copyable',
+            title: tt('row.copyKey') + ' · ' + it.name,
+            onClick: function () {
+              props.onCopy(it, false);
+            },
+          },
+          it.name,
+        ),
         props.changedAdded
           ? h(
               'span',
@@ -717,7 +957,30 @@
               Icon('lock', 13),
             )
           : null,
-        h('span', { className: 'em-val', title: props.showValues ? it.value : '' }, valueText),
+        h(
+          'span',
+          {
+            className: 'em-val em-val-copy',
+            title: props.showValues ? tt('row.copyKV') + ' · ' + it.value : tt('toast.showFirst'),
+            onClick: function () {
+              props.onCopy(it, true);
+            },
+          },
+          valueText,
+          h(
+            'span',
+            {
+              className: 'em-val-copyicon',
+              title: tt('row.copyKV'),
+              onClick: function (e) {
+                if (e && typeof e.stopPropagation === 'function') e.stopPropagation();
+                props.onCopy(it, true);
+              },
+            },
+            Icon('copy', 12),
+          ),
+        ),
+        props.note ? h('span', { className: 'em-note', title: props.note }, props.note) : null,
         h(
           'span',
           { className: 'em-badges' },
@@ -741,7 +1004,23 @@
             'button',
             {
               className: 'em-icon-btn',
+              type: 'button',
+              title: props.showValues ? tt('row.hide') : tt('row.reveal'),
+              'aria-label': props.showValues ? tt('row.hide') : tt('row.reveal'),
+              'aria-pressed': props.showValues ? 'true' : 'false',
+              onClick: function () {
+                if (typeof props.onRevealToggle === 'function') props.onRevealToggle(it.name);
+              },
+            },
+            Icon(props.showValues ? 'eyeOff' : 'eye', 14),
+          ),
+          h(
+            'button',
+            {
+              className: 'em-icon-btn',
+              type: 'button',
               title: tt('row.more'),
+              'aria-label': tt('row.more'),
               onClick: function () {
                 props.onMenuToggle(it.name);
               },
@@ -754,28 +1033,6 @@
       var menu = h(
         'div',
         { className: 'em-rowmenu' },
-        h(
-          'button',
-          {
-            className: 'em-btn',
-            onClick: function () {
-              props.onCopy(it, false);
-            },
-          },
-          Icon('copy', 13),
-          tt('row.copyKey'),
-        ),
-        h(
-          'button',
-          {
-            className: 'em-btn',
-            onClick: function () {
-              props.onCopy(it, true);
-            },
-          },
-          Icon('copy', 13),
-          tt('row.copyKV'),
-        ),
         h(
           'button',
           {
@@ -798,20 +1055,412 @@
           Icon('pencil', 13),
           tt('row.editValue'),
         ),
-        h(
-          'button',
-          {
-            className: 'em-btn danger',
-            onClick: function () {
-              props.onDelete(it);
-            },
-          },
-          Icon('trash', 13),
-          tt('row.delete'),
-        ),
       );
       return h('div', { key: it.name }, row, menu);
     });
+
+    /* 全息分组卡：正面概要、背面全部变量；倾斜/光泽/摇摆/翻面（Prism / Standard）。 */
+    function HoloGroupCard(props) {
+      var col = props.col || { name: '', items: [] };
+      var items = col.items || [];
+      var cardRef = useRef(null);
+      var shadowRef = useRef(null);
+      var wrapRef = useRef(null);
+      var flipState = useState(false);
+      var flipped = flipState[0];
+      var setFlipped = flipState[1];
+      var phys = useRef(null);
+      if (!phys.current)
+        phys.current = {
+          rx: 0,
+          ry: 0,
+          vx: 0,
+          vy: 0,
+          lx: 34,
+          ly: 22,
+          vlx: 0,
+          vly: 0,
+          on: 0,
+          turn: 0,
+          vturn: 0,
+          fx: null,
+          fy: null,
+          hover: false,
+          flipTarget: 0,
+          last: 0,
+          visible: true,
+          raf: 0,
+        };
+      var reduced = useRef(
+        typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+      );
+      function toggleFlip() {
+        var p = phys.current;
+        var next = p.flipTarget === 0 ? 180 : 0;
+        p.flipTarget = next;
+        if (reduced.current) p.turn = next;
+        setFlipped(next === 180);
+      }
+      useEffect(function () {
+        var p = phys.current;
+        var reducedMotion = reduced.current;
+        function tick(ts) {
+          p.raf = requestAnimationFrame(tick);
+          if (!p.visible || !cardRef.current) {
+            p.last = ts;
+            return;
+          }
+          var dt = p.last ? Math.min(0.05, (ts - p.last) / 1000) : 0.016;
+          p.last = ts;
+          var t = ts / 1000;
+          if (reducedMotion) {
+            p.rx = 0;
+            p.ry = 0;
+            p.turn = p.flipTarget;
+            if (p.hover && p.fx != null) {
+              p.lx = p.fx * 100;
+              p.ly = p.fy * 100;
+            }
+          } else if (p.hover && p.fx != null) {
+            var tx = -(p.fy * 2 - 1) * 12;
+            var ty = (p.fx * 2 - 1) * 12;
+            p.vx += (140 * (tx - p.rx) - 15 * p.vx) * dt;
+            p.rx += p.vx * dt;
+            p.vy += (140 * (ty - p.ry) - 15 * p.vy) * dt;
+            p.ry += p.vy * dt;
+            var tlx = p.fx * 100,
+              tly = p.fy * 100;
+            p.vlx += (160 * (tlx - p.lx) - 25.3 * p.vlx) * dt;
+            p.lx += p.vlx * dt;
+            p.vly += (160 * (tly - p.ly) - 25.3 * p.vly) * dt;
+            p.ly += p.vly * dt;
+          } else {
+            p.rx = 2.2 * Math.sin(0.9 * t + 0.6) + 0.8 * Math.sin(2.3 * t);
+            p.ry = 3.2 * Math.sin(0.7 * t) + 0.9 * Math.sin(1.9 * t + 1.2);
+            p.vx = 0;
+            p.vy = 0;
+            p.vlx = 0;
+            p.vly = 0;
+            p.lx = Math.max(0, Math.min(100, 34 + p.ry * 3));
+            p.ly = Math.max(0, Math.min(100, 22 - p.rx * 3));
+          }
+          if (!reducedMotion) {
+            p.on += ((p.hover ? 1 : 0) - p.on) * (1 - Math.exp(-7 * dt));
+            var vacc = 70 * (p.flipTarget - p.turn) - 11 * p.vturn;
+            p.vturn += vacc * dt;
+            p.turn += p.vturn * dt;
+            if (Math.abs(p.flipTarget - p.turn) < 0.01 && Math.abs(p.vturn) < 0.01) {
+              p.turn = p.flipTarget;
+              p.vturn = 0;
+            }
+          } else {
+            p.on = p.hover ? 1 : 0;
+          }
+          var rad = (p.turn * Math.PI) / 180;
+          var edgeAmt = Math.abs(Math.sin(rad));
+          cardRef.current.style.transform =
+            'translateZ(' + edgeAmt * 40 + 'px) rotateX(' + p.rx + 'deg) rotateY(' + (p.turn + p.ry) + 'deg)';
+          cardRef.current.style.setProperty('--lx', p.lx + '%');
+          cardRef.current.style.setProperty('--ly', p.ly + '%');
+          cardRef.current.style.setProperty('--em-on', String(p.on));
+          if (wrapRef.current) wrapRef.current.style.setProperty('--em-on', String(p.on));
+          cardRef.current.style.setProperty('--em-edge', edgeAmt > 0.02 ? '1' : '0');
+          var sealDeg = ((Math.atan2(p.ly - 50, p.lx - 50) * 180) / Math.PI) * 1.5 + (p.ry + p.turn) * 6;
+          cardRef.current.style.setProperty('--seal-a', sealDeg + 'deg');
+          if (shadowRef.current)
+            shadowRef.current.style.transform =
+              'translateX(calc(-50% + ' +
+              -p.ry * 1.8 +
+              'px)) translateY(' +
+              (p.rx * 1.2 + edgeAmt * 14) +
+              'px) scaleX(' +
+              (1 - edgeAmt * 0.45) +
+              ')';
+        }
+        p.raf = requestAnimationFrame(tick);
+        var io = null;
+        if (typeof IntersectionObserver !== 'undefined' && wrapRef.current) {
+          io = new IntersectionObserver(
+            function (es) {
+              p.visible = es[0].isIntersecting;
+              p.last = 0;
+            },
+            { threshold: 0.01 },
+          );
+          io.observe(wrapRef.current);
+        }
+        return function () {
+          cancelAnimationFrame(p.raf);
+          if (io) io.disconnect();
+        };
+      }, []);
+      function onMove(e) {
+        var p = phys.current;
+        var r = e.currentTarget.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        p.fx = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+        p.fy = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+        p.hover = true;
+      }
+      function act(fn) {
+        return function (e) {
+          e.stopPropagation();
+          if (fn) fn();
+        };
+      }
+      var srcCount = {};
+      var sensitiveN = 0;
+      var emptyN = 0;
+      items.forEach(function (it) {
+        (it.sources || []).forEach(function (s) {
+          srcCount[s] = (srcCount[s] || 0) + 1;
+        });
+        if (it.sensitive) sensitiveN += 1;
+        if (!it.value) emptyN += 1;
+      });
+      function valueText(it) {
+        var rev = typeof props.isRevealed === 'function' ? props.isRevealed(it.name) : props.showValues;
+        return rev ? (it.value === '' ? '∅' : it.value) : '••••••';
+      }
+      function faceBtns(backFace) {
+        return h(
+          'div',
+          { className: 'em-holo-btns em-holo-d2' },
+          h(
+            'button',
+            {
+              className: 'em-holo-btn',
+              type: 'button',
+              onClick: act(function () {
+                props.onDetail(col);
+              }),
+            },
+            tt('card.detail'),
+          ),
+          h(
+            'button',
+            {
+              className: 'em-holo-btn primary',
+              type: 'button',
+              onClick: act(function () {
+                props.onEdit(col);
+              }),
+            },
+            tt('card.edit'),
+          ),
+          h(
+            'button',
+            {
+              className: 'em-holo-btn',
+              type: 'button',
+              'aria-pressed': backFace ? undefined : flipped,
+              onClick: act(toggleFlip),
+              title: backFace ? tt('card.unflip') : tt('card.flip'),
+            },
+            backFace ? tt('card.unflip') : tt('card.flip'),
+          ),
+        );
+      }
+      function iconRow() {
+        var allShown = !!props.allShown;
+        return h(
+          'span',
+          { style: { display: 'flex', gap: 4, marginInlineStart: 'auto', flex: 'none' } },
+          h(
+            'button',
+            {
+              className: 'em-holo-iconbtn',
+              type: 'button',
+              title: allShown ? tt('profiles.hideAllVals') : tt('profiles.showAllVals'),
+              'aria-label': allShown ? tt('profiles.hideAllVals') : tt('profiles.showAllVals'),
+              'aria-pressed': allShown ? 'true' : 'false',
+              onClick: act(function () {
+                if (typeof props.onToggleRevealAll === 'function') props.onToggleRevealAll();
+              }),
+            },
+            Icon(allShown ? 'eyeOff' : 'eye', 12),
+          ),
+          h(
+            'button',
+            {
+              className: 'em-holo-iconbtn',
+              type: 'button',
+              title: tt('profiles.copyAgent'),
+              'aria-label': tt('profiles.copyAgent'),
+              onClick: act(function () {
+                if (typeof props.onCopy === 'function') props.onCopy(col, false);
+              }),
+            },
+            Icon('copy', 12),
+          ),
+          props.onMove
+            ? h(
+                'button',
+                {
+                  className: 'em-holo-iconbtn',
+                  type: 'button',
+                  title: tt('profiles.moveSubgroup'),
+                  'aria-label': tt('profiles.moveSubgroup'),
+                  onClick: act(function () {
+                    props.onMove(col);
+                  }),
+                },
+                Icon('move', 12),
+              )
+            : null,
+        );
+      }
+      var frontPrint = h(
+        'div',
+        { className: 'em-holo-print' },
+        h(
+          'div',
+          { style: { display: 'flex', alignItems: 'center', gap: 6, transform: 'translateZ(8px)' } },
+          col.color ? h('span', { className: 'em-dot', style: { background: col.color } }) : null,
+          h('span', { style: { fontSize: 11, letterSpacing: '.08em', opacity: 0.85 } }, tt('profiles.subgroup')),
+          sensitiveN
+            ? h(
+                'span',
+                { className: 'em-tag', style: { background: 'rgba(255,255,255,.18)', color: '#fff' } },
+                tt('card.sensitiveCount', { count: sensitiveN }),
+              )
+            : null,
+          iconRow(),
+        ),
+        h(
+          'div',
+          { className: 'em-holo-window em-holo-d1', style: { marginTop: 14 } },
+          h(
+            'div',
+            {
+              title: col.name,
+              style: { fontSize: 18, fontWeight: 700, lineHeight: 1.3, wordBreak: 'break-word', textShadow: '0 1px 8px rgba(0,0,0,.35)' },
+            },
+            col.name,
+          ),
+          h(
+            'div',
+            { style: { marginTop: 6, fontSize: 12.5, opacity: 0.92, fontVariantNumeric: 'tabular-nums' } },
+            tt('card.count', { count: items.length }),
+          ),
+        ),
+        h('div', { className: 'em-holo-seal em-holo-d2', 'aria-hidden': true }),
+        h(
+          'div',
+          { style: { display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 12, transform: 'translateZ(8px)' } },
+          Object.keys(srcCount).map(function (s) {
+            return h(
+              'span',
+              { key: s, className: 'em-tagplain', style: { background: 'rgba(255,255,255,.16)', color: '#fff' }, title: s },
+              tt('src.' + s) + ' ' + srcCount[s],
+            );
+          }),
+          emptyN
+            ? h(
+                'span',
+                { className: 'em-tagplain', style: { background: 'rgba(255,255,255,.16)', color: '#fff' } },
+                tt('card.emptyCount', { count: emptyN }),
+              )
+            : null,
+        ),
+        h(
+          'div',
+          {
+            style: {
+              marginTop: 12,
+              fontFamily: 'ui-monospace,Menlo,Consolas,monospace',
+              fontSize: 11.5,
+              lineHeight: 1.65,
+              opacity: 0.9,
+              transform: 'translateZ(6px)',
+              wordBreak: 'break-all',
+            },
+          },
+          items.slice(0, 4).map(function (it) {
+            return h('div', { key: it.name, title: it.name }, it.name);
+          }),
+          items.length > 4 ? h('div', null, tt('card.moreVars', { count: items.length - 4 })) : null,
+          !items.length ? h('div', { style: { fontFamily: 'inherit' } }, tt('empty.title')) : null,
+        ),
+        faceBtns(false),
+      );
+      var backPrint = h(
+        'div',
+        { className: 'em-holo-print' },
+        h(
+          'div',
+          { style: { display: 'flex', alignItems: 'center', gap: 6, transform: 'translateZ(8px)' } },
+          h('span', { style: { fontSize: 11, letterSpacing: '.08em', opacity: 0.85 } }, tt('card.allVars')),
+          h(
+            'span',
+            {
+              title: col.name,
+              style: { fontWeight: 600, fontSize: 13, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' },
+            },
+            col.name,
+          ),
+          h('span', { style: { opacity: 0.8, fontSize: 12, fontVariantNumeric: 'tabular-nums' } }, items.length),
+          iconRow(),
+        ),
+        h(
+          'div',
+          { className: 'em-holo-rowlist' },
+          items.length
+            ? items.map(function (it) {
+                return h(
+                  'button',
+                  {
+                    key: it.name,
+                    type: 'button',
+                    className: 'em-holo-kv',
+                    title: tt('row.copyKV'),
+                    onClick: act(function () {
+                      if (typeof props.onOpenItem === 'function') props.onOpenItem(it);
+                    }),
+                  },
+                  h('b', null, it.name),
+                  h('span', null, ' = ' + valueText(it)),
+                );
+              })
+            : h('div', { style: { opacity: 0.85, fontSize: 12 } }, tt('empty.title')),
+        ),
+        faceBtns(true),
+      );
+      function face(cls, print) {
+        return h(
+          'div',
+          { className: 'em-holo-face ' + cls },
+          h('div', { className: 'em-holo-foil', 'aria-hidden': true }),
+          print,
+          h('div', { className: 'em-holo-glare', 'aria-hidden': true }),
+          h('div', { className: 'em-holo-rim', 'aria-hidden': true }),
+        );
+      }
+      var edges = [];
+      for (var ei = 0; ei < 10; ei++)
+        edges.push(h('div', { key: ei, className: 'em-holo-edge', style: { transform: 'translateZ(' + (-4.5 + ei) + 'px)' } }));
+      return h(
+        'div',
+        {
+          ref: wrapRef,
+          className: 'em-holo-wrap',
+          role: 'group',
+          'aria-label': col.name + ' · ' + items.length,
+          onPointerMove: onMove,
+          onPointerLeave: function () {
+            phys.current.hover = false;
+            phys.current.fx = null;
+            phys.current.fy = null;
+          },
+          onClick: function (e) {
+            if (!(e.target && e.target.closest && e.target.closest('button'))) toggleFlip();
+          },
+        },
+        h('div', { className: 'em-holo-glow', 'aria-hidden': true }),
+        h('div', { ref: shadowRef, className: 'em-holo-shadow', 'aria-hidden': true }),
+        h('div', { ref: cardRef, className: 'em-holo-card' }, edges, face('em-holo-front', frontPrint), face('em-holo-back', backPrint)),
+      );
+    }
 
     /* 全息分组卡：正面概要、背面全部变量；倾斜/光泽/摇摆/翻面见指导 Standard（Prism）。 */
     function HoloGroupCard(props) {
@@ -825,8 +1474,29 @@
       var setFlipped = flipState[1];
       var phys = useRef(null);
       if (!phys.current)
-        phys.current = { rx: 0, ry: 0, vx: 0, vy: 0, lx: 34, ly: 22, vlx: 0, vly: 0, on: 0, turn: 0, vturn: 0, fx: null, fy: null, hover: false, flipTarget: 0, last: 0, visible: true, raf: 0 };
-      var reduced = useRef(typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        phys.current = {
+          rx: 0,
+          ry: 0,
+          vx: 0,
+          vy: 0,
+          lx: 34,
+          ly: 22,
+          vlx: 0,
+          vly: 0,
+          on: 0,
+          turn: 0,
+          vturn: 0,
+          fx: null,
+          fy: null,
+          hover: false,
+          flipTarget: 0,
+          last: 0,
+          visible: true,
+          raf: 0,
+        };
+      var reduced = useRef(
+        typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+      );
       function toggleFlip() {
         var p = phys.current;
         var next = p.flipTarget === 0 ? 180 : 0;
@@ -839,54 +1509,93 @@
         var reducedMotion = reduced.current;
         function tick(ts) {
           p.raf = requestAnimationFrame(tick);
-          if (!p.visible || !cardRef.current) { p.last = ts; return; }
+          if (!p.visible || !cardRef.current) {
+            p.last = ts;
+            return;
+          }
           var dt = p.last ? Math.min(0.05, (ts - p.last) / 1000) : 0.016;
           p.last = ts;
           var t = ts / 1000;
           if (reducedMotion) {
-            p.rx = 0; p.ry = 0; p.turn = p.flipTarget;
-            if (p.hover && p.fx != null) { p.lx = p.fx * 100; p.ly = p.fy * 100; }
+            p.rx = 0;
+            p.ry = 0;
+            p.turn = p.flipTarget;
+            if (p.hover && p.fx != null) {
+              p.lx = p.fx * 100;
+              p.ly = p.fy * 100;
+            }
           } else if (p.hover && p.fx != null) {
             var tx = -(p.fy * 2 - 1) * 12;
             var ty = (p.fx * 2 - 1) * 12;
-            p.vx += (140 * (tx - p.rx) - 15 * p.vx) * dt; p.rx += p.vx * dt;
-            p.vy += (140 * (ty - p.ry) - 15 * p.vy) * dt; p.ry += p.vy * dt;
-            var tlx = p.fx * 100, tly = p.fy * 100;
-            p.vlx += (160 * (tlx - p.lx) - 25.3 * p.vlx) * dt; p.lx += p.vlx * dt;
-            p.vly += (160 * (tly - p.ly) - 25.3 * p.vly) * dt; p.ly += p.vly * dt;
+            p.vx += (140 * (tx - p.rx) - 15 * p.vx) * dt;
+            p.rx += p.vx * dt;
+            p.vy += (140 * (ty - p.ry) - 15 * p.vy) * dt;
+            p.ry += p.vy * dt;
+            var tlx = p.fx * 100,
+              tly = p.fy * 100;
+            p.vlx += (160 * (tlx - p.lx) - 25.3 * p.vlx) * dt;
+            p.lx += p.vlx * dt;
+            p.vly += (160 * (tly - p.ly) - 25.3 * p.vly) * dt;
+            p.ly += p.vly * dt;
           } else {
             p.rx = 2.2 * Math.sin(0.9 * t + 0.6) + 0.8 * Math.sin(2.3 * t);
             p.ry = 3.2 * Math.sin(0.7 * t) + 0.9 * Math.sin(1.9 * t + 1.2);
-            p.vx = 0; p.vy = 0; p.vlx = 0; p.vly = 0;
+            p.vx = 0;
+            p.vy = 0;
+            p.vlx = 0;
+            p.vly = 0;
             p.lx = Math.max(0, Math.min(100, 34 + p.ry * 3));
             p.ly = Math.max(0, Math.min(100, 22 - p.rx * 3));
           }
           if (!reducedMotion) {
             p.on += ((p.hover ? 1 : 0) - p.on) * (1 - Math.exp(-7 * dt));
             var vacc = 70 * (p.flipTarget - p.turn) - 11 * p.vturn;
-            p.vturn += vacc * dt; p.turn += p.vturn * dt;
-            if (Math.abs(p.flipTarget - p.turn) < 0.01 && Math.abs(p.vturn) < 0.01) { p.turn = p.flipTarget; p.vturn = 0; }
-          } else { p.on = p.hover ? 1 : 0; }
+            p.vturn += vacc * dt;
+            p.turn += p.vturn * dt;
+            if (Math.abs(p.flipTarget - p.turn) < 0.01 && Math.abs(p.vturn) < 0.01) {
+              p.turn = p.flipTarget;
+              p.vturn = 0;
+            }
+          } else {
+            p.on = p.hover ? 1 : 0;
+          }
           var rad = (p.turn * Math.PI) / 180;
           var edgeAmt = Math.abs(Math.sin(rad));
-          cardRef.current.style.transform = 'translateZ(' + edgeAmt * 40 + 'px) rotateX(' + p.rx + 'deg) rotateY(' + (p.turn + p.ry) + 'deg)';
+          cardRef.current.style.transform =
+            'translateZ(' + edgeAmt * 40 + 'px) rotateX(' + p.rx + 'deg) rotateY(' + (p.turn + p.ry) + 'deg)';
           cardRef.current.style.setProperty('--lx', p.lx + '%');
           cardRef.current.style.setProperty('--ly', p.ly + '%');
           cardRef.current.style.setProperty('--em-on', String(p.on));
           if (wrapRef.current) wrapRef.current.style.setProperty('--em-on', String(p.on));
           cardRef.current.style.setProperty('--em-edge', edgeAmt > 0.02 ? '1' : '0');
-          var sealDeg = (Math.atan2(p.ly - 50, p.lx - 50) * 180) / Math.PI * 1.5 + (p.ry + p.turn) * 6;
+          var sealDeg = ((Math.atan2(p.ly - 50, p.lx - 50) * 180) / Math.PI) * 1.5 + (p.ry + p.turn) * 6;
           cardRef.current.style.setProperty('--seal-a', sealDeg + 'deg');
           if (shadowRef.current)
-            shadowRef.current.style.transform = 'translateX(calc(-50% + ' + -p.ry * 1.8 + 'px)) translateY(' + (p.rx * 1.2 + edgeAmt * 14) + 'px) scaleX(' + (1 - edgeAmt * 0.45) + ')';
+            shadowRef.current.style.transform =
+              'translateX(calc(-50% + ' +
+              -p.ry * 1.8 +
+              'px)) translateY(' +
+              (p.rx * 1.2 + edgeAmt * 14) +
+              'px) scaleX(' +
+              (1 - edgeAmt * 0.45) +
+              ')';
         }
         p.raf = requestAnimationFrame(tick);
         var io = null;
         if (typeof IntersectionObserver !== 'undefined' && wrapRef.current) {
-          io = new IntersectionObserver(function (es) { p.visible = es[0].isIntersecting; p.last = 0; }, { threshold: 0.01 });
+          io = new IntersectionObserver(
+            function (es) {
+              p.visible = es[0].isIntersecting;
+              p.last = 0;
+            },
+            { threshold: 0.01 },
+          );
           io.observe(wrapRef.current);
         }
-        return function () { cancelAnimationFrame(p.raf); if (io) io.disconnect(); };
+        return function () {
+          cancelAnimationFrame(p.raf);
+          if (io) io.disconnect();
+        };
       }, []);
       function onMove(e) {
         var p = phys.current;
@@ -897,82 +1606,231 @@
         p.hover = true;
       }
       function act(fn) {
-        return function (e) { e.stopPropagation(); if (fn) fn(); };
+        return function (e) {
+          e.stopPropagation();
+          if (fn) fn();
+        };
       }
       var srcCount = {};
       var sensitiveN = 0;
       var emptyN = 0;
       items.forEach(function (it) {
-        (it.sources || []).forEach(function (s) { srcCount[s] = (srcCount[s] || 0) + 1; });
+        (it.sources || []).forEach(function (s) {
+          srcCount[s] = (srcCount[s] || 0) + 1;
+        });
         if (it.sensitive) sensitiveN += 1;
         if (!it.value) emptyN += 1;
       });
-      function valueText(it) { return props.showValues ? (it.value === '' ? '∅' : it.value) : '••••••'; }
+      function valueText(it) {
+        return props.showValues ? (it.value === '' ? '∅' : it.value) : '••••••';
+      }
       function faceBtns(backFace) {
-        return h('div', { className: 'em-holo-btns em-holo-d2' },
-          h('button', { className: 'em-holo-btn', onClick: act(function () { props.onDetail(col); }) }, tt('card.detail')),
-          h('button', { className: 'em-holo-btn primary', onClick: act(function () { props.onEdit(col); }) }, tt('card.edit')),
-          h('button', { className: 'em-holo-btn', 'aria-pressed': backFace ? undefined : flipped, onClick: act(toggleFlip), title: backFace ? tt('card.unflip') : tt('card.flip') }, backFace ? tt('card.unflip') : tt('card.flip')),
+        return h(
+          'div',
+          { className: 'em-holo-btns em-holo-d2' },
+          h(
+            'button',
+            {
+              className: 'em-holo-btn',
+              onClick: act(function () {
+                props.onDetail(col);
+              }),
+            },
+            tt('card.detail'),
+          ),
+          h(
+            'button',
+            {
+              className: 'em-holo-btn primary',
+              onClick: act(function () {
+                props.onEdit(col);
+              }),
+            },
+            tt('card.edit'),
+          ),
+          h(
+            'button',
+            {
+              className: 'em-holo-btn',
+              'aria-pressed': backFace ? undefined : flipped,
+              onClick: act(toggleFlip),
+              title: backFace ? tt('card.unflip') : tt('card.flip'),
+            },
+            backFace ? tt('card.unflip') : tt('card.flip'),
+          ),
         );
       }
       function iconRow() {
-        return h('span', { style: { display: 'flex', gap: 4, marginLeft: 'auto', flex: 'none' } },
-          h('button', { className: 'em-holo-iconbtn', title: tt('board.copyKey'), disabled: !items.length, onClick: act(function () { props.onCopy(col, false); }) }, Icon('copy', 12)),
-          h('button', { className: 'em-holo-iconbtn', title: tt('board.copyKV'), disabled: !items.length, onClick: act(function () { props.onCopy(col, true); }) }, Icon('copy', 12)),
-          h('button', { className: 'em-holo-iconbtn', title: props.allOn ? tt('board.unselect') : tt('board.select'), disabled: !items.length, onClick: act(function () { props.onSelect(col); }) }, Icon(props.allOn ? 'check' : 'plus', 12)),
+        return h(
+          'span',
+          { style: { display: 'flex', gap: 4, marginLeft: 'auto', flex: 'none' } },
+          h(
+            'button',
+            {
+              className: 'em-holo-iconbtn',
+              title: tt('board.copyKey'),
+              disabled: !items.length,
+              onClick: act(function () {
+                props.onCopy(col, false);
+              }),
+            },
+            Icon('copy', 12),
+          ),
+          h(
+            'button',
+            {
+              className: 'em-holo-iconbtn',
+              title: tt('board.copyKV'),
+              disabled: !items.length,
+              onClick: act(function () {
+                props.onCopy(col, true);
+              }),
+            },
+            Icon('copy', 12),
+          ),
+          h(
+            'button',
+            {
+              className: 'em-holo-iconbtn',
+              title: props.allOn ? tt('board.unselect') : tt('board.select'),
+              disabled: !items.length,
+              onClick: act(function () {
+                props.onSelect(col);
+              }),
+            },
+            Icon(props.allOn ? 'check' : 'plus', 12),
+          ),
         );
       }
-      var frontPrint = h('div', { className: 'em-holo-print' },
-        h('div', { style: { display: 'flex', alignItems: 'center', gap: 6, transform: 'translateZ(8px)' } },
+      var frontPrint = h(
+        'div',
+        { className: 'em-holo-print' },
+        h(
+          'div',
+          { style: { display: 'flex', alignItems: 'center', gap: 6, transform: 'translateZ(8px)' } },
           col.color ? h('span', { className: 'em-dot', style: { background: col.color } }) : null,
-          h('span', { style: { fontSize: 11, letterSpacing: '.08em', opacity: 0.85 } }, props.dim === 'tag' ? tt('view.dimTag') : tt('view.dimGroup')),
+          h(
+            'span',
+            { style: { fontSize: 11, letterSpacing: '.08em', opacity: 0.85 } },
+            props.dim === 'tag' ? tt('view.dimTag') : tt('view.dimGroup'),
+          ),
           sensitiveN ? h('span', { className: 'em-tag' }, tt('card.sensitiveCount', { count: sensitiveN })) : null,
           iconRow(),
         ),
-        h('div', { className: 'em-holo-window em-holo-d1', style: { marginTop: 16 } },
-          h('div', { title: col.name, style: { fontSize: 19, fontWeight: 700, lineHeight: 1.3, wordBreak: 'break-word', textShadow: '0 1px 8px rgba(0,0,0,.35)' } }, col.name),
+        h(
+          'div',
+          { className: 'em-holo-window em-holo-d1', style: { marginTop: 16 } },
+          h(
+            'div',
+            {
+              title: col.name,
+              style: { fontSize: 19, fontWeight: 700, lineHeight: 1.3, wordBreak: 'break-word', textShadow: '0 1px 8px rgba(0,0,0,.35)' },
+            },
+            col.name,
+          ),
           h('div', { style: { marginTop: 6, fontSize: 13, opacity: 0.92 } }, tt('card.count', { count: items.length })),
         ),
         h('div', { className: 'em-holo-seal em-holo-d2', 'aria-hidden': true }),
-        h('div', { style: { display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 14, transform: 'translateZ(8px)' } },
-          Object.keys(srcCount).map(function (s) { return h('span', { key: s, className: 'em-badge ' + s, title: s }, tt('src.' + s) + ' ' + srcCount[s]); }),
+        h(
+          'div',
+          { style: { display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 14, transform: 'translateZ(8px)' } },
+          Object.keys(srcCount).map(function (s) {
+            return h('span', { key: s, className: 'em-badge ' + s, title: s }, tt('src.' + s) + ' ' + srcCount[s]);
+          }),
           emptyN ? h('span', { className: 'em-tag' }, tt('card.emptyCount', { count: emptyN })) : null,
         ),
-        h('div', { style: { marginTop: 12, fontFamily: 'ui-monospace,Menlo,Consolas,monospace', fontSize: 11.5, lineHeight: 1.7, opacity: 0.88, transform: 'translateZ(6px)', wordBreak: 'break-all' } },
-          items.slice(0, 4).map(function (it) { return h('div', { key: it.name, title: it.name }, it.name); }),
+        h(
+          'div',
+          {
+            style: {
+              marginTop: 12,
+              fontFamily: 'ui-monospace,Menlo,Consolas,monospace',
+              fontSize: 11.5,
+              lineHeight: 1.7,
+              opacity: 0.88,
+              transform: 'translateZ(6px)',
+              wordBreak: 'break-all',
+            },
+          },
+          items.slice(0, 4).map(function (it) {
+            return h('div', { key: it.name, title: it.name }, it.name);
+          }),
           items.length > 4 ? h('div', null, tt('card.moreVars', { count: items.length - 4 })) : null,
           !items.length ? h('div', { style: { fontFamily: 'inherit' } }, tt('empty.title')) : null,
         ),
         faceBtns(false),
       );
-      var backPrint = h('div', { className: 'em-holo-print' },
-        h('div', { style: { display: 'flex', alignItems: 'center', gap: 6, transform: 'translateZ(8px)' } },
+      var backPrint = h(
+        'div',
+        { className: 'em-holo-print' },
+        h(
+          'div',
+          { style: { display: 'flex', alignItems: 'center', gap: 6, transform: 'translateZ(8px)' } },
           h('span', { style: { fontSize: 11, letterSpacing: '.08em', opacity: 0.85 } }, tt('card.allVars')),
-          h('span', { title: col.name, style: { fontWeight: 600, fontSize: 13, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' } }, col.name),
+          h(
+            'span',
+            {
+              title: col.name,
+              style: { fontWeight: 600, fontSize: 13, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' },
+            },
+            col.name,
+          ),
           h('span', { style: { opacity: 0.8, fontSize: 12 } }, items.length),
           iconRow(),
         ),
-        h('div', { className: 'em-holo-rowlist' },
-          items.length ? items.map(function (it) {
-            return h('button', { key: it.name, className: 'em-holo-kv', title: tt('row.editMeta'), onClick: act(function () { props.onOpenItem(it); }) }, h('b', null, it.name), h('span', null, ' = ' + valueText(it)));
-          }) : h('div', { style: { opacity: 0.85, fontSize: 12 } }, tt('empty.title')),
+        h(
+          'div',
+          { className: 'em-holo-rowlist' },
+          items.length
+            ? items.map(function (it) {
+                return h(
+                  'button',
+                  {
+                    key: it.name,
+                    className: 'em-holo-kv',
+                    title: tt('row.editMeta'),
+                    onClick: act(function () {
+                      props.onOpenItem(it);
+                    }),
+                  },
+                  h('b', null, it.name),
+                  h('span', null, ' = ' + valueText(it)),
+                );
+              })
+            : h('div', { style: { opacity: 0.85, fontSize: 12 } }, tt('empty.title')),
         ),
         faceBtns(true),
       );
       function face(cls, print) {
-        return h('div', { className: 'em-holo-face ' + cls }, h('div', { className: 'em-holo-foil', 'aria-hidden': true }), print, h('div', { className: 'em-holo-glare', 'aria-hidden': true }), h('div', { className: 'em-holo-rim', 'aria-hidden': true }));
+        return h(
+          'div',
+          { className: 'em-holo-face ' + cls },
+          h('div', { className: 'em-holo-foil', 'aria-hidden': true }),
+          print,
+          h('div', { className: 'em-holo-glare', 'aria-hidden': true }),
+          h('div', { className: 'em-holo-rim', 'aria-hidden': true }),
+        );
       }
       var edges = [];
-      for (var ei = 0; ei < 10; ei++) edges.push(h('div', { key: ei, className: 'em-holo-edge', style: { transform: 'translateZ(' + (-4.5 + ei) + 'px)' } }));
-      return h('div', {
-        ref: wrapRef,
-        className: 'em-holo-wrap',
-        role: 'group',
-        'aria-label': col.name + ' · ' + items.length,
-        onPointerMove: onMove,
-        onPointerLeave: function () { phys.current.hover = false; phys.current.fx = null; phys.current.fy = null; },
-        onClick: function (e) { if (!(e.target.closest && e.target.closest('button'))) toggleFlip(); },
-      },
+      for (var ei = 0; ei < 10; ei++)
+        edges.push(h('div', { key: ei, className: 'em-holo-edge', style: { transform: 'translateZ(' + (-4.5 + ei) + 'px)' } }));
+      return h(
+        'div',
+        {
+          ref: wrapRef,
+          className: 'em-holo-wrap',
+          role: 'group',
+          'aria-label': col.name + ' · ' + items.length,
+          onPointerMove: onMove,
+          onPointerLeave: function () {
+            phys.current.hover = false;
+            phys.current.fx = null;
+            phys.current.fy = null;
+          },
+          onClick: function (e) {
+            if (!(e.target.closest && e.target.closest('button'))) toggleFlip();
+          },
+        },
         h('div', { className: 'em-holo-glow', 'aria-hidden': true }),
         h('div', { ref: shadowRef, className: 'em-holo-shadow', 'aria-hidden': true }),
         h('div', { ref: cardRef, className: 'em-holo-card' }, edges, face('em-holo-front', frontPrint), face('em-holo-back', backPrint)),
@@ -982,55 +1840,128 @@
     var CSS =
       '' +
       '.em-root{display:flex;flex-direction:column;min-height:0;background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);font-size:13px;}' +
-      '.em-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-base);}' +
-      '.em-title{font-size:15px;font-weight:600;margin:0 8px 0 0;}' +
-      '.em-sub{color:var(--dsw-alias-label-secondary);font-size:12px;margin-right:auto;}' +
-      '.em-search{flex:1 1 220px;min-width:160px;display:flex;align-items:center;gap:6px;background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l1);border-radius:8px;padding:5px 8px;}' +
-      '.em-search input{flex:1;border:0;outline:0;background:transparent;color:inherit;font-size:13px;}' +
-      '.em-btn{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-primary);border-radius:8px;padding:5px 10px;font-size:12px;cursor:pointer;white-space:nowrap;}' +
+      '.em-toolbar{display:flex;flex-direction:column;gap:10px;padding:12px 16px;border-block-end:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-base);flex:none;}' +
+      '.em-title{font-size:15px;font-weight:600;margin:0;white-space:nowrap;}' +
+      '.em-sub{color:var(--dsw-alias-label-secondary);font-size:12px;font-variant-numeric:tabular-nums;}' +
+      '.em-baseline{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;min-width:0;}' +
+      '.em-num{font-variant-numeric:tabular-nums;}' +
+      '.em-count{font-variant-numeric:tabular-nums;min-width:4.5ch;text-align:end;display:inline-block;}' +
+      '.em-search{flex:1 1 200px;min-width:160px;max-width:340px;display:flex;align-items:center;gap:6px;background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l1);border-radius:8px;padding:5px 8px;}' +
+      '.em-search input{flex:1;border:0;outline:0;background:transparent;color:inherit;font-size:13px;min-width:0;}' +
+      '.em-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-primary);border-radius:8px;padding:5px 10px;font-size:12px;line-height:1.25;cursor:pointer;white-space:nowrap;transition:background .15s ease-out,border-color .15s ease-out,opacity .15s ease-out;}' +
       '.em-btn:hover{background:var(--dsw-alias-bg-layer-2);}' +
-      '.em-btn:disabled{opacity:.5;cursor:not-allowed;}' +
-      '.em-btn.primary{background:var(--dsw-alias-brand-primary);border-color:var(--dsw-alias-brand-primary);color:#fff;}' +
-      '.em-btn.danger{color:var(--dsw-alias-state-error-primary);border-color:var(--dsw-alias-state-error-primary);}' +
-      '.em-btn.icon{padding:5px;line-height:0;}' +
-      '.em-tabs{display:flex;gap:4px;align-items:center;padding:8px 16px;border-bottom:1px solid var(--dsw-alias-border-l1);}' +
-      '.em-tab{border:1px solid transparent;background:transparent;color:var(--dsw-alias-label-secondary);border-radius:7px;padding:4px 10px;font-size:12px;cursor:pointer;}' +
-      '.em-tab.active{background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-primary);border-color:var(--dsw-alias-border-l1);}' +
-      '.em-scroll{flex:1 1 0%;min-height:0;overflow:auto;overscroll-behavior:contain;padding:12px 16px 24px;}' +
-      '.em-card{border:1px solid var(--dsw-alias-border-l1);border-radius:12px;background:var(--dsw-alias-bg-layer-1);overflow:hidden;}' +
-      '.em-card-head{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-layer-2);}' +
-      '.em-card-name{font-weight:600;font-size:13px;display:flex;align-items:center;gap:6px;}' +
-      '.em-card-count{color:var(--dsw-alias-label-secondary);font-size:12px;}' +
-      '.em-dot{width:9px;height:9px;border-radius:50%;flex:none;}' +
-      '.em-row{display:flex;align-items:center;gap:8px;padding:7px 12px;border-top:1px solid var(--dsw-alias-border-l1);}' +
-      '.em-row:first-child{border-top:0;}' +
+      '.em-btn:focus-visible,.em-icon-btn:focus-visible,.em-seg-btn:focus-visible,.em-pcard:focus-visible,.em-tagplain[tabindex]:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:2px;}' +
+      '.em-btn:disabled{opacity:.42;cursor:not-allowed;}' +
+      '@keyframes em-spin{to{transform:rotate(360deg)}}' +
+      '@keyframes em-pulse{0%,100%{opacity:.55}50%{opacity:.9}}' +
+      '.em-spin{animation:em-spin .9s linear infinite;}' +
+      '.em-btn.primary{background:var(--dsw-alias-brand-primary);border-color:transparent;color:#fff;}' +
+      '.em-btn.primary:hover{opacity:.92;background:var(--dsw-alias-brand-primary);}' +
+      '.em-btn.danger{color:var(--dsw-alias-state-error-primary);border-color:transparent;background:color-mix(in srgb,var(--dsw-alias-state-error-primary) 10%,transparent);}' +
+      '.em-btn.danger:hover{background:color-mix(in srgb,var(--dsw-alias-state-error-primary) 18%,transparent);}' +
+      '.em-btn.danger-solid{background:var(--dsw-alias-state-error-primary);border-color:transparent;color:#fff;}' +
+      '.em-btn.danger-solid:hover{opacity:.92;background:var(--dsw-alias-state-error-primary);}' +
+      '.em-btn.ghost{border-color:transparent;background:transparent;}' +
+      '.em-btn.ghost:hover{background:var(--dsw-alias-bg-layer-2);}' +
+      '.em-btn.icon{padding:5px;min-width:28px;min-height:28px;line-height:0;}' +
+      '.em-btn.icon.active{background:color-mix(in srgb,var(--dsw-alias-brand-primary) 14%,transparent);color:var(--dsw-alias-brand-primary);border-color:transparent;}' +
+      '.em-tabs{display:flex;gap:4px;align-items:center;padding:8px 16px;border-block-end:1px solid var(--dsw-alias-border-l1);}' +
+      '.em-tab{display:inline-grid;text-align:center;border:1px solid transparent;background:transparent;color:var(--dsw-alias-label-secondary);border-radius:7px;padding:4px 10px;font-size:12px;cursor:pointer;}' +
+      '.em-tab::after{content:attr(data-label);font-weight:700;height:0;visibility:hidden;overflow:hidden;pointer-events:none;}' +
+      '.em-tab.active{background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-primary);}' +
+      '.em-scroll{flex:1 1 0%;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;overflow-anchor:auto;padding:16px 16px 32px;}' +
+      '.em-cq{container-type:inline-size;}' +
+      '.em-profiles-wrap{display:flex;flex-direction:column;gap:20px;}' +
+      '.em-nlbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}' +
+      '.em-card{border:0;border-radius:12px;background:var(--dsw-alias-bg-layer-1);overflow:hidden;}' +
+      '.em-section{border-radius:12px;background:var(--dsw-alias-bg-layer-1);padding:16px;display:flex;flex-direction:column;gap:14px;}' +
+      '.em-section-bare{display:flex;flex-direction:column;gap:12px;}' +
+      '.em-pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:16px;align-items:stretch;}' +
+      '.em-pcard{border:1px solid var(--dsw-alias-border-l1);border-radius:12px;display:flex;flex-direction:column;cursor:pointer;background:var(--dsw-alias-bg-base);padding:14px;gap:10px;transition:border-color .15s ease-out,background .15s ease-out;}' +
+      '.em-pcard:hover{border-color:var(--dsw-alias-brand-primary);background:var(--dsw-alias-bg-layer-1);}' +
+      '@supports (grid-template-rows: subgrid){.em-pcard{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:10px;}}' +
+      '.em-pcard-top{display:flex;align-items:baseline;gap:8px;min-width:0;}' +
+      '.em-pcard-name{font-weight:600;font-size:13.5px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}' +
+      '.em-pcard-status{display:inline-flex;align-items:center;gap:6px;flex:none;}' +
+      '.em-pcard-body{display:flex;flex-direction:column;gap:8px;min-width:0;}' +
+      '.em-pcard-purpose{font-size:12px;color:var(--dsw-alias-label-secondary);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.9em;}' +
+      '.em-pcard-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:22px;flex-wrap:wrap;}' +
+      '.em-pcard-foot{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin-top:auto;padding-top:4px;}' +
+      '.em-pcard-foot .em-btn.primary{margin-inline-end:auto;}' +
+      '.em-skel{border-radius:6px;background:var(--dsw-alias-bg-layer-2);animation:em-pulse 1.4s ease-in-out infinite;}' +
+      '.em-pane{display:flex;flex-direction:column;gap:24px;}' +
+      '.em-detail-head{position:sticky;top:-16px;z-index:20;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0 12px;background:var(--dsw-alias-bg-base);border-block-end:1px solid var(--dsw-alias-border-l1);}' +
+      '.em-detail-summary{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:10px 14px;border-radius:10px;background:var(--dsw-alias-bg-layer-1);}' +
+      '.em-detail-purpose{font-size:12.5px;color:var(--dsw-alias-label-secondary);flex:1 1 220px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}' +
+      '.em-sg-list{display:flex;flex-direction:column;gap:5px;min-width:0;}' +
+      '.em-sg-row{display:grid;grid-template-columns:8px minmax(0,1fr) minmax(0,auto);gap:8px;align-items:center;min-width:0;font-size:12px;}' +
+      '.em-sg-name{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--dsw-alias-label-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;}' +
+      '.em-sg-val{max-width:120px;font-size:11.5px;text-align:end;}' +
+      '.em-sgview-row{display:grid;grid-template-columns:8px minmax(140px,1.1fr) auto minmax(100px,1.1fr) minmax(140px,1.5fr) 28px 28px;gap:10px;align-items:center;padding:9px 0;border-block-start:1px solid var(--dsw-alias-border-l1);}' +
+      '.em-sgview-row:first-of-type{border-block-start:0;}' +
+      '.em-sgview-head{display:grid;grid-template-columns:8px minmax(140px,1.1fr) auto minmax(100px,1.1fr) minmax(140px,1.5fr) 28px 28px;gap:10px;font-size:11.5px;color:var(--dsw-alias-label-secondary);padding:0 0 6px;border-block-end:1px solid var(--dsw-alias-border-l1);}' +
+      '.em-btn.back{font-weight:500;padding:5px 12px;border-color:var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-1);}' +
+      '.em-btn.back:hover{background:var(--dsw-alias-bg-layer-2);}' +
+      '.em-var-colhead{display:grid;grid-template-columns:minmax(120px,1.1fr) minmax(120px,1.3fr) 86px minmax(120px,1.2fr) 28px 28px;gap:8px;font-size:11.5px;color:var(--dsw-alias-label-secondary);padding:0 0 6px;border-block-end:1px solid var(--dsw-alias-border-l1);}' +
+      '.em-detail-foot{position:sticky;bottom:-32px;z-index:20;display:flex;align-items:center;gap:8px;padding:12px 0;background:var(--dsw-alias-bg-base);border-block-start:1px solid var(--dsw-alias-border-l1);}' +
+      '.em-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}' +
+      '.em-summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:12px;border-radius:10px;background:var(--dsw-alias-bg-layer-1);}' +
+      '.em-summary-cell{display:flex;flex-direction:column;gap:2px;min-width:0;}' +
+      '.em-summary-label{font-size:11.5px;color:var(--dsw-alias-label-secondary);}' +
+      '.em-summary-val{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--dsw-alias-label-primary);}' +
+      '.em-div{height:1px;background:var(--dsw-alias-border-l1);}' +
+      '.em-track{height:6px;width:48px;border-radius:999px;background:var(--dsw-alias-bg-layer-2);overflow:hidden;flex:none;}' +
+      '.em-track-fill{height:100%;background:var(--dsw-alias-brand-primary);transition:width .24s ease-out;}' +
+      '.em-tagplain{font-size:11px;padding:2px 7px;border-radius:999px;background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-secondary);white-space:nowrap;line-height:1.3;}' +
+      '.em-subhead{font-weight:600;font-size:12px;color:var(--dsw-alias-label-secondary);}' +
+      '.em-h-title{font-size:14px;font-weight:600;margin:0;}' +
+      '.em-subprof{border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px;background:var(--dsw-alias-bg-layer-1);}' +
+      '.em-subprof-head{display:flex;align-items:center;gap:8px;border-block-end:1px solid var(--dsw-alias-border-l1);padding-bottom:8px;flex-wrap:wrap;}' +
+      '.em-var-wrap{display:flex;flex-direction:column;gap:4px;padding:8px 0;border-block-start:1px solid var(--dsw-alias-border-l1);}' +
+      '.em-var-wrap:first-of-type{border-block-start:0;}' +
+      '.em-var-grid{display:grid;grid-template-columns:minmax(120px,1.1fr) minmax(120px,1.3fr) 86px minmax(120px,1.2fr) 28px 28px;gap:8px;align-items:center;}' +
+      '.em-var-grid-edit{display:grid;grid-template-columns:minmax(105px,1fr) minmax(76px,.75fr) minmax(105px,1.1fr) 82px minmax(100px,1fr) 28px 28px;gap:6px;align-items:center;}' +
+      '.em-var-cur{height:18px;line-height:18px;font-size:11.5px;color:var(--dsw-alias-label-secondary);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:6px;min-width:0;}' +
+      '.em-val-btn{border:0;background:transparent;padding:0;margin:0;color:var(--dsw-alias-label-secondary);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;text-align:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;min-width:0;max-width:100%;}' +
+      '.em-val-btn:hover{color:var(--dsw-alias-label-primary);}' +
+      '.em-val-btn:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:2px;border-radius:4px;}' +
+      '.em-flat-row{display:grid;grid-template-columns:10px minmax(120px,1fr) minmax(110px,1.2fr) auto minmax(90px,1.2fr) 26px 26px;gap:8px;align-items:center;padding:6px 4px;border-block-start:1px solid var(--dsw-alias-border-l1);}' +
+      '.em-flat-row:first-of-type{border-block-start:0;}' +
+      '.em-vars-list{border-radius:12px;background:var(--dsw-alias-bg-layer-1);overflow:hidden;}' +
+      '.em-card-head{display:flex;align-items:baseline;gap:8px;padding:8px 0;border-block-end:1px solid var(--dsw-alias-border-l1);flex-wrap:wrap;row-gap:6px;}' +
+      '.em-card-name{font-weight:600;font-size:13.5px;display:inline-flex;align-items:center;gap:6px;}' +
+      '.em-card-count{color:var(--dsw-alias-label-secondary);font-size:12px;font-variant-numeric:tabular-nums;}' +
+      '.em-dot{width:8px;height:8px;border-radius:50%;flex:none;display:inline-block;align-self:center;}' +
+      '.em-dot.ok{background:var(--dsw-alias-state-success-primary);}' +
+      '.em-dot.miss{background:var(--dsw-alias-border-l2);}' +
+      '.em-row{display:flex;align-items:center;gap:8px;padding:7px 12px;border-block-start:1px solid var(--dsw-alias-border-l1);}' +
+      '.em-row:first-child{border-block-start:0;}' +
       '.em-row:hover{background:var(--dsw-alias-bg-layer-2);}' +
       '.em-check{flex:none;width:15px;height:15px;accent-color:var(--dsw-alias-brand-primary);cursor:pointer;}' +
       '.em-name{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:280px;}' +
       '.em-val{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;color:var(--dsw-alias-label-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:80px;}' +
       '.em-badges{display:flex;gap:4px;flex:none;}' +
-      '.em-badge{font-size:10.5px;padding:1px 6px;border-radius:999px;border:1px solid var(--dsw-alias-border-l1);color:var(--dsw-alias-label-secondary);}' +
-      '.em-badge.process{color:var(--dsw-alias-state-success-primary);border-color:var(--dsw-alias-state-success-primary);}' +
-      '.em-badge.user{color:var(--dsw-alias-brand-primary);border-color:var(--dsw-alias-brand-primary);}' +
-      '.em-badge.machine{color:var(--dsw-alias-state-warn-primary);border-color:var(--dsw-alias-state-warn-primary);}' +
-      '.em-tag{font-size:10.5px;padding:1px 7px;border-radius:999px;background:var(--dsw-alias-bg-base);border:1px solid var(--dsw-alias-border-l2);color:var(--dsw-alias-label-secondary);}' +
+      '.em-badge{font-size:10.5px;padding:1px 7px;border-radius:999px;background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-secondary);}' +
+      '.em-badge.process{color:var(--dsw-alias-state-success-primary);background:color-mix(in srgb,var(--dsw-alias-state-success-primary) 12%,transparent);}' +
+      '.em-badge.user{color:var(--dsw-alias-brand-primary);background:color-mix(in srgb,var(--dsw-alias-brand-primary) 12%,transparent);}' +
+      '.em-badge.machine{color:var(--dsw-alias-state-warn-primary);background:color-mix(in srgb,var(--dsw-alias-state-warn-primary) 12%,transparent);}' +
+      '.em-tag{font-size:10.5px;padding:2px 7px;border-radius:999px;background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-secondary);white-space:nowrap;}' +
       '.em-row-actions{display:flex;gap:2px;flex:none;opacity:.55;}' +
       '.em-row:hover .em-row-actions{opacity:1;}' +
-      '.em-card-head{flex-wrap:wrap;row-gap:6px;}' +
-      '.em-head-actions{display:flex;gap:6px;align-items:center;margin-left:auto;flex-wrap:wrap;}' +
-      '.em-rowmenu{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;background:var(--dsw-alias-bg-base);border-top:1px dashed var(--dsw-alias-border-l2);}' +
+      '.em-head-actions{display:flex;gap:6px;align-items:center;margin-inline-start:auto;flex-wrap:wrap;}' +
+      '.em-rowmenu{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;background:var(--dsw-alias-bg-layer-1);border-block-start:1px solid var(--dsw-alias-border-l1);}' +
       '.em-swatches{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}' +
       '.em-swatch{width:22px;height:22px;border-radius:50%;border:2px solid var(--dsw-alias-border-l2);cursor:pointer;padding:0;}' +
       '.em-swatch.on{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:2px;}' +
       '.em-swatch.none{background:linear-gradient(135deg,transparent 45%,var(--dsw-alias-state-error-primary) 45%,var(--dsw-alias-state-error-primary) 55%,transparent 55%);}' +
-      '.em-filters{display:flex;flex-direction:column;gap:6px;padding:8px 16px;border-bottom:1px solid var(--dsw-alias-border-l1);}' +
+      '.em-filters{display:flex;flex-direction:column;gap:6px;padding:8px 16px;border-block-end:1px solid var(--dsw-alias-border-l1);}' +
       '.em-frow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}' +
       '.em-flabel{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--dsw-alias-label-secondary);flex:none;min-width:46px;}' +
       '.em-fchips{display:flex;flex-wrap:wrap;gap:6px;flex:1;min-width:120px;}' +
-      '.em-fchip{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-primary);cursor:pointer;}' +
+      '.em-fchip{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:3px 9px;border-radius:999px;border:0;background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-primary);cursor:pointer;}' +
       '.em-fchip:hover{background:var(--dsw-alias-bg-layer-2);}' +
-      '.em-fchip.on{background:var(--dsw-alias-brand-primary);border-color:var(--dsw-alias-brand-primary);color:#fff;}' +
-      '.em-fcount{font-size:11px;color:var(--dsw-alias-label-secondary);}' +
+      '.em-fchip.on{background:var(--dsw-alias-brand-primary);color:#fff;}' +
+      '.em-fcount{font-size:11px;color:var(--dsw-alias-label-secondary);font-variant-numeric:tabular-nums;}' +
       '.em-fchip.on .em-fcount{color:#fff;opacity:.85;}' +
       '.em-fname{max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}' +
       '.em-cb{display:inline-flex;align-items:center;gap:8px;cursor:pointer;user-select:none;font-size:13px;line-height:1.2;}' +
@@ -1038,24 +1969,31 @@
       '.em-cb-box{width:16px;height:16px;border-radius:4px;border:1.5px solid var(--dsw-alias-border-l2);display:inline-flex;align-items:center;justify-content:center;color:transparent;background:var(--dsw-alias-bg-base);flex:none;transition:background .12s,border-color .12s;}' +
       '.em-cb input:checked + .em-cb-box{background:var(--dsw-alias-brand-primary);border-color:var(--dsw-alias-brand-primary);color:#fff;}' +
       '.em-cb input:focus-visible + .em-cb-box{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:2px;}' +
-      '.em-upload{display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px 16px;border:1.5px dashed var(--dsw-alias-border-l2);border-radius:12px;background:var(--dsw-alias-bg-base);text-align:center;}' +
+      '.em-upload{display:flex;flex-direction:column;align-items:center;gap:10px;padding:24px 16px;border:1.5px dashed var(--dsw-alias-border-l2);border-radius:12px;background:var(--dsw-alias-bg-base);text-align:center;}' +
       '.em-upload-icon{color:var(--dsw-alias-label-secondary);opacity:.8;}' +
       '.em-upload-title{font-size:13px;font-weight:600;}' +
       '.em-file{display:inline-flex;}' +
       '.em-file input{position:absolute;opacity:0;width:0;height:0;}' +
-      '.em-warnbox{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:var(--dsw-alias-state-warn-primary);border:1px solid var(--dsw-alias-state-warn-primary);border-radius:8px;padding:8px 10px;line-height:1.5;}' +
-      '.em-statline{display:flex;flex-wrap:wrap;gap:8px;font-size:12px;}' +
-      '.em-stat{padding:2px 10px;border-radius:999px;background:var(--dsw-alias-bg-base);border:1px solid var(--dsw-alias-border-l1);color:var(--dsw-alias-label-secondary);}' +
+      '.em-warnbox{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:var(--dsw-alias-state-warn-primary);background:color-mix(in srgb,var(--dsw-alias-state-warn-primary) 10%,transparent);border-radius:8px;padding:9px 11px;line-height:1.45;}' +
+      '.em-warnbox.error{color:var(--dsw-alias-state-error-primary);background:color-mix(in srgb,var(--dsw-alias-state-error-primary) 10%,transparent);}' +
+      '.em-slot-warn{min-height:38px;display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--dsw-alias-state-warn-primary);background:color-mix(in srgb,var(--dsw-alias-state-warn-primary) 10%,transparent);border-radius:8px;padding:8px 11px;line-height:1.45;box-sizing:border-box;transition:opacity .18s ease-out;}' +
+      '.em-slot-warn.empty{opacity:0;visibility:hidden;pointer-events:none;}' +
+      '.em-slot-msg{min-height:20px;font-size:12px;line-height:1.4;color:var(--dsw-alias-label-secondary);display:flex;align-items:center;}' +
+      '.em-slot-msg.empty{visibility:hidden;}' +
+      '.em-reveal{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .24s ease-out,opacity .2s ease-out;}' +
+      '.em-reveal.open{grid-template-rows:1fr;opacity:1;}' +
+      '.em-reveal > div{overflow:hidden;min-height:0;}' +
+      '.em-statline{display:flex;flex-wrap:wrap;gap:8px;font-size:12px;align-items:baseline;}' +
+      '.em-stat{padding:2px 10px;border-radius:999px;background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-secondary);font-variant-numeric:tabular-nums;}' +
       '.em-stat b{color:var(--dsw-alias-label-primary);font-weight:600;}' +
-      '.em-viewbar{display:flex;align-items:center;gap:8px;padding:8px 16px;border-bottom:1px solid var(--dsw-alias-border-l1);}' +
-      '.em-seg{display:inline-flex;border:1px solid var(--dsw-alias-border-l1);border-radius:8px;overflow:hidden;}' +
-      '.em-seg-btn{border:0;background:transparent;color:var(--dsw-alias-label-secondary);font-size:12px;padding:4px 12px;cursor:pointer;}' +
-      '.em-seg-btn.on{background:var(--dsw-alias-brand-primary);color:#fff;}' +
-      '.em-board{display:flex;flex-wrap:wrap;gap:22px 16px;align-items:flex-start;padding:10px 2px 22px;}' +
-      /* 全息分组卡（Prism / Standard）：倾斜·光泽·反光·边缘厚度 */
+      '.em-viewbar{display:flex;align-items:center;gap:8px;padding:8px 16px;border-block-end:1px solid var(--dsw-alias-border-l1);}' +
+      '.em-seg{display:inline-flex;background:var(--dsw-alias-bg-layer-1);border-radius:8px;padding:2px;gap:2px;}' +
+      '.em-seg-btn{border:0;background:transparent;color:var(--dsw-alias-label-secondary);font-size:12px;padding:4px 12px;border-radius:6px;cursor:pointer;white-space:nowrap;transition:background .15s ease-out,color .15s ease-out;}' +
+      '.em-seg-btn.on{background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);box-shadow:0 1px 2px rgba(0,0,0,.08);}' +
+      '.em-holo-board{display:flex;flex-wrap:wrap;gap:24px 18px;align-items:flex-start;padding:12px 2px 28px;}' +
       '.em-holo-wrap{position:relative;flex:0 0 268px;width:268px;perspective:1600px;}' +
-      '.em-holo-glow{position:absolute;left:50%;top:46%;width:340px;height:340px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,hsl(228 85% 64%/.3),transparent);opacity:calc(.13 + var(--em-on,0)*.4);pointer-events:none;}' +
-      '.em-holo-shadow{position:absolute;left:50%;bottom:-24px;width:84%;height:46px;border-radius:50%;background:rgba(0,0,0,.6);filter:blur(22px);pointer-events:none;}' +
+      '.em-holo-glow{position:absolute;inset-inline-start:50%;top:46%;width:320px;height:320px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,hsl(228 85% 64%/.28),transparent);opacity:calc(.12 + var(--em-on,0)*.38);pointer-events:none;}' +
+      '.em-holo-shadow{position:absolute;inset-inline-start:50%;bottom:-20px;width:84%;height:42px;border-radius:50%;background:rgba(0,0,0,.55);filter:blur(20px);pointer-events:none;}' +
       '.em-holo-card{position:relative;width:100%;height:348px;transform-style:preserve-3d;--lx:34%;--ly:22%;--em-on:0;--em-edge:0;--seal-a:0deg;}' +
       '.em-holo-edge{position:absolute;inset:0;border-radius:18px;background:rgb(26 42 138);opacity:var(--em-edge);pointer-events:none;}' +
       '.em-holo-face{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform-style:preserve-3d;color:rgb(244 244 246);background:radial-gradient(60% 40% at 50% 0%,rgb(90 150 255/.55),transparent),linear-gradient(170deg,rgb(13 35 168),rgb(8 18 102) 55%,rgb(22 15 92));box-shadow:inset 0 0 0 1px rgb(170 200 255/.18);}' +
@@ -1068,47 +2006,120 @@
       '.em-holo-window{border-radius:14px;padding:12px 14px;background:radial-gradient(46% 50% at var(--lx) var(--ly),rgb(255 175 235/.55),rgb(255 175 235/.4) 18%,rgb(255 175 235/.22) 38%,rgb(255 175 235/.09) 60%,rgb(255 175 235/.02) 82%,transparent),radial-gradient(54% 56% at calc(100% - var(--lx)) 74%,rgb(125 225 255/.45),rgb(125 225 255/.32) 18%,rgb(125 225 255/.17) 38%,rgb(125 225 255/.07) 60%,rgb(125 225 255/.015) 82%,transparent),radial-gradient(70% 55% at 30% 100%,rgb(150 255 210/.3),transparent 75%),linear-gradient(170deg,rgb(59 98 230),rgb(42 63 191) 55%,rgb(58 47 168));box-shadow:inset 0 0 0 1px rgb(170 200 255/.28);}' +
       '.em-holo-d1{transform:translateZ(10px);}' +
       '.em-holo-d2{transform:translateZ(18px);}' +
-      '.em-holo-seal{position:absolute;right:18px;top:54px;width:44px;height:44px;border-radius:50%;background:conic-gradient(from var(--seal-a),rgb(255 154 200),rgb(255 224 138),rgb(164 255 207),rgb(143 220 255),rgb(183 155 255),rgb(255 154 200),rgb(255 224 138),rgb(164 255 207),rgb(143 220 255),rgb(183 155 255),rgb(255 154 200));box-shadow:inset 0 0 0 1px rgb(255 255 255/.6);pointer-events:none;}' +
+      '.em-holo-seal{position:absolute;inset-inline-end:18px;top:54px;width:44px;height:44px;border-radius:50%;background:conic-gradient(from var(--seal-a),rgb(255 154 200),rgb(255 224 138),rgb(164 255 207),rgb(143 220 255),rgb(183 155 255),rgb(255 154 200),rgb(255 224 138),rgb(164 255 207),rgb(143 220 255),rgb(183 155 255),rgb(255 154 200));box-shadow:inset 0 0 0 1px rgb(255 255 255/.6);pointer-events:none;}' +
       '.em-holo-seal::after{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,rgb(255 255 255/.35) 0 1px,transparent 1px 3.5px);}' +
       '.em-holo-btns{display:flex;gap:8px;margin-top:auto;}' +
       '.em-holo-btn{flex:1;border:1px solid rgb(255 255 255/.35);background:rgb(255 255 255/.12);color:#fff;border-radius:10px;padding:7px 8px;font-size:12.5px;cursor:pointer;white-space:nowrap;}' +
       '.em-holo-btn:hover{background:rgb(255 255 255/.24);}' +
       '.em-holo-btn.primary{background:rgb(255 255 255/.88);color:rgb(13 35 168);font-weight:600;}' +
-      '.em-holo-iconbtn{border:1px solid rgb(255 255 255/.3);background:rgb(255 255 255/.1);color:#fff;border-radius:8px;padding:4px 6px;cursor:pointer;line-height:0;}' +
+      '.em-holo-iconbtn{display:inline-flex;align-items:center;justify-content:center;border:1px solid rgb(255 255 255/.3);background:rgb(255 255 255/.1);color:#fff;border-radius:8px;padding:4px 6px;cursor:pointer;line-height:0;}' +
       '.em-holo-iconbtn:disabled{opacity:.45;cursor:not-allowed;}' +
-      '.em-holo-rowlist{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:5px;margin-top:10px;padding-right:2px;}' +
-      '.em-holo-kv{display:block;width:100%;text-align:left;border:1px solid rgb(255 255 255/.14);background:rgb(0 0 0/.18);border-radius:9px;padding:6px 9px;color:inherit;cursor:pointer;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;line-height:1.45;word-break:break-all;box-sizing:border-box;}' +
+      '.em-holo-rowlist{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:5px;margin-top:10px;padding-inline-end:2px;}' +
+      '.em-holo-kv{display:block;width:100%;text-align:start;border:1px solid rgb(255 255 255/.14);background:rgb(0 0 0/.18);border-radius:9px;padding:6px 9px;color:inherit;cursor:pointer;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;line-height:1.45;word-break:break-all;box-sizing:border-box;}' +
       '.em-holo-kv:hover{background:rgb(255 255 255/.12);}' +
       '.em-holo-kv b{color:#fff;}' +
       '.em-holo-kv span{color:rgb(244 244 246/.85);}' +
       '@media (prefers-reduced-motion:reduce){.em-holo-foil,.em-holo-glare{opacity:.3;}}' +
-      '.em-icon-btn{border:0;background:transparent;color:var(--dsw-alias-label-secondary);padding:3px;border-radius:6px;cursor:pointer;line-height:0;}' +
-      '.em-icon-btn:hover{background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);}' +
-      '.em-batch{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 16px;border-top:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-layer-2);}' +
-      '.em-actionbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 16px;border-bottom:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-layer-1);}' +
-      '.em-empty{padding:36px 16px;text-align:center;color:var(--dsw-alias-label-secondary);}' +
-      '.em-empty b{color:var(--dsw-alias-label-primary);display:block;margin-bottom:6px;}' +
-      '.em-select,.em-input,.em-textarea{width:100%;box-sizing:border-box;background:var(--dsw-alias-bg-base);border:1px solid var(--dsw-alias-border-l1);border-radius:8px;color:var(--dsw-alias-label-primary);padding:6px 9px;font-size:13px;outline:none;}' +
+      '.em-board{display:flex;gap:12px;align-items:flex-start;padding-bottom:8px;}' +
+      '.em-book{position:relative;perspective:1100px;perspective-origin:30% 50%;transform-style:preserve-3d;display:flex;flex-direction:column;}' +
+      '.em-book:hover,.em-book:focus-within,.em-book:active{z-index:2;}' +
+      '.em-book-cover{position:relative;flex:1 1 auto;display:flex;flex-direction:column;cursor:pointer;border:1px solid var(--dsw-alias-border-l1);border-radius:12px;background:var(--dsw-alias-bg-base);padding:14px;gap:10px;transition:border-color .15s ease-out,background .15s ease-out,transform 420ms cubic-bezier(0.3,1.2,0.5,1);}' +
+      '.em-book-cover:hover{border-color:var(--dsw-alias-brand-primary);background:var(--dsw-alias-bg-layer-1);}' +
+      '.em-book-layer{transform-origin:0 50%;backface-visibility:hidden;transform:translateZ(var(--em-z,0px)) rotateY(0deg);transition:transform 420ms cubic-bezier(0.3,1.2,0.5,1);transition-delay:var(--em-d-rest,0ms);}' +
+      '.em-book:hover .em-book-layer,.em-book:focus-within .em-book-layer,.em-book:active .em-book-layer{transform:translateZ(var(--em-z,0px)) rotateY(var(--em-angle,0deg));transition-delay:var(--em-d-open,0ms);}' +
+      '.em-book-back{position:absolute;inset:6px;border-radius:6px;background:var(--dsw-alias-bg-layer-2);border:1px solid var(--dsw-alias-border-l1);pointer-events:none;}' +
+      '.em-book-page{position:absolute;inset-block:8px;inset-inline-start:4px;inset-inline-end:8px;border-radius:4px;background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l1);overflow:hidden;pointer-events:none;}' +
+      '.em-book-pcontent{padding:12px 14px 12px 18px;}' +
+      '.em-book-phead{height:9px;width:52%;border-radius:3px;background:var(--dsw-alias-label-secondary);opacity:.65;margin-bottom:14px;}' +
+      '.em-book-pline{height:6px;border-radius:3px;background:var(--dsw-alias-border-l2);opacity:.55;margin-bottom:9px;}' +
+      '.em-book-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(0,0,0,.06) 55%,transparent 85%);opacity:0;transition:opacity 420ms ease;transition-delay:var(--em-d-rest,0ms);}' +
+      '.em-book:hover .em-book-shade,.em-book:focus-within .em-book-shade,.em-book:active .em-book-shade{opacity:var(--em-shade-open,0);transition-delay:var(--em-d-open,0ms);}' +
+      '.em-book-shadow{position:absolute;border-radius:12px;background:#23272e;pointer-events:none;transform-origin:50% 0;transition:opacity 420ms ease,transform 420ms cubic-bezier(0.3,1.2,0.5,1);}' +
+      '.em-book-sh-rc{inset-inline:4px;top:4px;bottom:0;filter:blur(4px);opacity:.09;transform:translateY(2px);}' +
+      '.em-book-sh-ra{inset:0;filter:blur(14px);opacity:.05;transform:translateY(6px);}' +
+      '.em-book-sh-oc{inset-inline:4px;top:4px;bottom:0;filter:blur(12px);opacity:0;transform:translateY(14px) scaleX(1.03);}' +
+      '.em-book-sh-oa{inset:0;filter:blur(32px);opacity:0;transform:translateY(18px) scaleX(1.03);}' +
+      '.em-book:hover .em-book-sh-rc,.em-book:focus-within .em-book-sh-rc,.em-book:active .em-book-sh-rc,.em-book:hover .em-book-sh-ra,.em-book:focus-within .em-book-sh-ra,.em-book:active .em-book-sh-ra{opacity:0;}' +
+      '.em-book:hover .em-book-sh-oc,.em-book:focus-within .em-book-sh-oc,.em-book:active .em-book-sh-oc{opacity:.1;}' +
+      '.em-book:hover .em-book-sh-oa,.em-book:focus-within .em-book-sh-oa,.em-book:active .em-book-sh-oa{opacity:.05;}' +
+      '@media (prefers-reduced-motion:reduce){.em-book:hover .em-book-layer,.em-book:focus-within .em-book-layer,.em-book:active .em-book-layer{transform:translateZ(var(--em-z,0px)) rotateY(0deg) translateY(-2px);}.em-book:hover .em-book-shade,.em-book:focus-within .em-book-shade,.em-book:active .em-book-shade{opacity:0;}}' +
+      '.em-kcol{flex:0 0 264px;max-width:264px;border-radius:12px;background:var(--dsw-alias-bg-layer-1);display:flex;flex-direction:column;overflow:hidden;}' +
+      '.em-kcol-head{display:flex;align-items:baseline;gap:6px;padding:8px 12px;border-block-end:1px solid var(--dsw-alias-border-l1);}' +
+      '.em-kcol-name{font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}' +
+      '.em-kcol-count{color:var(--dsw-alias-label-secondary);font-size:12px;margin-inline-start:auto;font-variant-numeric:tabular-nums;}' +
+      '.em-kcol-actions{display:flex;gap:2px;align-items:center;flex:none;}' +
+      '.em-kcol-body{display:flex;flex-direction:column;gap:8px;padding:8px;}' +
+      '.em-kcol-empty{color:var(--dsw-alias-label-secondary);font-size:12px;padding:14px;text-align:center;}' +
+      '.em-kcard{border:1px solid var(--dsw-alias-border-l1);border-radius:10px;background:var(--dsw-alias-bg-base);padding:8px 10px;cursor:pointer;}' +
+      '.em-kcard:hover{background:var(--dsw-alias-bg-layer-2);}' +
+      '.em-kcard-top{display:flex;align-items:center;gap:6px;}' +
+      '.em-kcard-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;}' +
+      '.em-kcard-note{margin-top:6px;font-size:11.5px;color:var(--dsw-alias-label-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}' +
+      '.em-icon-btn{display:inline-flex;align-items:center;justify-content:center;border:0;background:transparent;color:var(--dsw-alias-label-secondary);padding:4px;min-width:26px;min-height:26px;border-radius:6px;cursor:pointer;line-height:0;transition:background .15s ease-out,color .15s ease-out;}' +
+      '.em-icon-btn:hover{background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-primary);}' +
+      '.em-icon-btn.danger:hover{color:var(--dsw-alias-state-error-primary);background:color-mix(in srgb,var(--dsw-alias-state-error-primary) 12%,transparent);}' +
+      '.em-batch{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 16px;border-block-start:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-layer-2);}' +
+      '.em-actionbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 16px;border-block-end:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-layer-1);}' +
+      '.em-empty{padding:36px 16px;min-height:160px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;color:var(--dsw-alias-label-secondary);}' +
+      '.em-empty b{color:var(--dsw-alias-label-primary);display:block;}' +
+      '.em-select,.em-input,.em-textarea{width:100%;box-sizing:border-box;background:var(--dsw-alias-bg-base);border:1px solid var(--dsw-alias-border-l1);border-radius:8px;color:var(--dsw-alias-label-primary);padding:6px 9px;font-size:13px;outline:none;transition:border-color .15s ease-out;}' +
+      '.em-select:focus-visible,.em-input:focus-visible,.em-textarea:focus-visible{border-color:var(--dsw-alias-brand-primary);outline:2px solid color-mix(in srgb,var(--dsw-alias-brand-primary) 25%,transparent);}' +
       '.em-textarea{resize:vertical;min-height:52px;font-family:inherit;}' +
-      '.em-input.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;}' +
-      '.em-overlay{position:fixed;inset:0;background:rgba(0,0,0,.42);display:flex;align-items:center;justify-content:center;z-index:9999;}' +
-      '.em-dialog{width:min(560px,92vw);max-height:86vh;overflow:auto;background:var(--dsw-alias-bg-overlay);border:1px solid var(--dsw-alias-border-l2);border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.35);}' +
-      '.em-dialog-head{display:flex;align-items:center;padding:14px 16px;border-bottom:1px solid var(--dsw-alias-border-l1);font-weight:600;font-size:14px;}' +
-      '.em-dialog-head .em-icon-btn{margin-left:auto;}' +
-      '.em-dialog-body{padding:16px;display:flex;flex-direction:column;gap:12px;}' +
-      '.em-dialog-foot{display:flex;justify-content:flex-end;gap:8px;padding:12px 16px;border-top:1px solid var(--dsw-alias-border-l1);}' +
-      '.em-field{display:flex;flex-direction:column;gap:5px;}' +
+      '.em-input.mono,.em-textarea.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;}' +
+      '.em-overlay{position:fixed;inset:0;background:rgba(0,0,0,.42);display:flex;align-items:flex-start;justify-content:center;padding:min(10vh,72px) 16px 24px;box-sizing:border-box;z-index:9999;}' +
+      '.em-dialog{width:min(620px,100%);max-height:calc(100vh - min(10vh,72px) - 24px);display:flex;flex-direction:column;overflow:hidden;background:var(--dsw-alias-bg-overlay);border:1px solid var(--dsw-alias-border-l2);border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.35);}' +
+      '.em-dialog.wide{width:min(900px,100%);}' +
+      '.em-dialog-head{flex:none;display:flex;align-items:center;gap:8px;padding:12px 16px;border-block-end:1px solid var(--dsw-alias-border-l1);font-weight:600;font-size:14px;}' +
+      '.em-dialog-head .em-icon-btn{margin-inline-start:auto;}' +
+      '.em-dialog-body{flex:1 1 auto;min-height:0;overflow:auto;scrollbar-gutter:stable;overflow-anchor:auto;padding:16px;display:flex;flex-direction:column;gap:16px;}' +
+      '.em-dialog-foot{flex:none;display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:12px 16px;border-block-start:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-overlay);}' +
+      '.em-field{display:flex;flex-direction:column;gap:5px;min-width:0;}' +
       '.em-field>span{font-size:12px;color:var(--dsw-alias-label-secondary);}' +
-      '.em-hint{font-size:11.5px;color:var(--dsw-alias-label-secondary);}' +
+      '.em-hint{font-size:12px;color:var(--dsw-alias-label-secondary);line-height:1.4;}' +
       '.em-warn{font-size:12px;color:var(--dsw-alias-state-warn-primary);}' +
-      '.em-chips{display:flex;flex-wrap:wrap;gap:6px;}' +
-      '.em-chip{font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-secondary);cursor:pointer;}' +
-      '.em-chip.on{background:var(--dsw-alias-brand-primary);border-color:var(--dsw-alias-brand-primary);color:#fff;}' +
+      '.em-name.copyable{cursor:pointer;}' +
+      '.em-note{font-size:11.5px;color:var(--dsw-alias-label-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px;flex:0 1 auto;min-width:0;}' +
+      '.em-val-copy{position:relative;cursor:pointer;}' +
+      '.em-val-copyicon{display:inline-flex;align-items:center;margin-inline-start:6px;opacity:0;transition:opacity .12s;color:var(--dsw-alias-label-secondary);}' +
+      '.em-row:hover .em-val-copyicon,.em-val-copy:hover .em-val-copyicon{opacity:1;}' +
+      '.em-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}' +
+      '.em-preview-box{min-height:48px;max-height:112px;overflow:auto;padding:8px 10px;border-radius:8px;background:var(--dsw-alias-bg-layer-1);scrollbar-gutter:stable;}' +
+      '.em-chip{font-size:12px;padding:3px 9px;border-radius:999px;border:0;background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-secondary);cursor:pointer;}' +
+      '.em-chip.on{background:var(--dsw-alias-brand-primary);color:#fff;}' +
       '.em-inline{display:flex;gap:6px;align-items:center;}' +
+      '.em-notices{position:fixed;inset-block-end:16px;inset-inline-end:16px;z-index:9500;display:flex;flex-direction:column;gap:8px;max-width:min(420px,calc(100vw - 32px));}' +
+      '.em-notice{display:flex;align-items:flex-start;gap:8px;padding:9px 12px;border-radius:10px;background:var(--dsw-alias-bg-overlay);box-shadow:0 8px 24px rgba(0,0,0,.22);border:1px solid var(--dsw-alias-border-l2);font-size:12px;line-height:1.45;color:var(--dsw-alias-label-primary);}' +
+      '.em-notice.warn{color:var(--dsw-alias-state-warn-primary);}' +
+      '.em-notice .em-icon-btn{margin-inline-start:auto;flex:none;padding:2px;min-width:22px;min-height:22px;}' +
       '.em-toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--dsw-alias-bg-overlay);border:1px solid var(--dsw-alias-border-l2);color:var(--dsw-alias-label-primary);padding:9px 16px;border-radius:10px;font-size:12.5px;z-index:10000;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:80vw;}' +
-      '.em-toast.error{color:var(--dsw-alias-state-error-primary);border-color:var(--dsw-alias-state-error-primary);}' +
-      '.em-list-line{display:flex;justify-content:space-between;gap:8px;font-size:12px;padding:4px 0;border-bottom:1px dashed var(--dsw-alias-border-l1);}' +
-      '.em-scroll::-webkit-scrollbar{width:8px;}.em-scroll::-webkit-scrollbar-thumb{background:var(--dsw-alias-border-l2);border-radius:8px;}';
+      '.em-toast.error{color:var(--dsw-alias-state-error-primary);}' +
+      '.em-list-line{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12px;padding:8px 0;border-block-end:1px solid var(--dsw-alias-border-l1);}' +
+      '.em-list-line:last-child{border-block-end:0;}' +
+      '.em-backup-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 0;border-block-end:1px solid var(--dsw-alias-border-l1);font-size:12px;}' +
+      '.em-backup-row:last-child{border-block-end:0;}' +
+      '.em-backup-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;min-width:0;}' +
+      '.em-backup-name{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:600;color:var(--dsw-alias-label-primary);}' +
+      '.em-backup-ts{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;color:var(--dsw-alias-label-secondary);text-align:end;white-space:nowrap;}' +
+      '.em-dry-box{padding:10px 12px;border-radius:8px;background:var(--dsw-alias-bg-layer-1);display:flex;flex-direction:column;gap:6px;font-size:12px;}' +
+      '.em-dry-row{display:grid;grid-template-columns:minmax(60px,1fr) repeat(3,minmax(42px,auto));gap:10px;align-items:baseline;font-variant-numeric:tabular-nums;}' +
+      '.em-dry-row span:not(:first-child){text-align:end;}' +
+      '.em-scroll::-webkit-scrollbar,.em-dialog-body::-webkit-scrollbar,.em-preview-box::-webkit-scrollbar{width:8px;height:8px;}' +
+      '.em-scroll::-webkit-scrollbar-thumb,.em-dialog-body::-webkit-scrollbar-thumb,.em-preview-box::-webkit-scrollbar-thumb{background:var(--dsw-alias-border-l2);border-radius:8px;}' +
+      '.em-toolbar-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}' +
+      '.em-toolbar-head{display:flex;flex-direction:column;gap:2px;min-width:0;margin-inline-end:auto;}' +
+      '.em-toolbar-row .em-search{flex:1 1 200px;min-width:160px;}' +
+      '.em-toolbar-row2{justify-content:space-between;gap:8px;min-height:30px;}' +
+      '.em-toolbar-end{display:flex;align-items:center;gap:6px;margin-inline-start:auto;flex:none;}' +
+      '.em-toolbar-more{position:relative;display:inline-flex;}' +
+      '.em-overflow-menu{position:absolute;top:calc(100% + 6px);inset-inline-end:0;z-index:9000;min-width:184px;display:flex;flex-direction:column;padding:4px;background:var(--dsw-alias-bg-overlay);border:1px solid var(--dsw-alias-border-l2);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.28);}' +
+      '.em-overflow-item{display:flex;align-items:center;gap:8px;width:100%;border:0;background:transparent;color:var(--dsw-alias-label-primary);font-size:12.5px;text-align:start;padding:8px 10px;border-radius:6px;cursor:pointer;white-space:nowrap;}' +
+      '.em-overflow-item:hover{background:var(--dsw-alias-bg-layer-2);}' +
+      '.em-overflow-item svg,.em-overflow-item span{pointer-events:none;}' +
+      '.em-overflow-sep{height:1px;background:var(--dsw-alias-border-l1);margin:4px 6px;}' +
+      '@container (max-width:480px){.em-fields{grid-template-columns:1fr;}.em-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.em-backup-row{grid-template-columns:minmax(0,1fr) auto;}.em-backup-ts{grid-column:1;text-align:start;}.em-flat-row{grid-template-columns:10px minmax(0,1fr) auto 26px 26px;}.em-flat-row .em-flat-val,.em-flat-row .em-flat-purpose{grid-column:2 / -1;}}' +
+      '@container (max-width:640px){.em-var-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 28px 28px;}.em-var-grid-edit{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 28px 28px;}.em-var-colhead,.em-sgview-head{display:none;}.em-sgview-row{grid-template-columns:8px minmax(0,1fr) auto 28px 28px;}}' +
+      '@media (max-width:480px){.em-notices{inset-inline:12px;max-width:none;}}' +
+      '@media (prefers-reduced-motion:reduce){.em-spin,.em-skel{animation:none !important;}.em-reveal,.em-slot-warn,.em-track-fill,.em-btn,.em-icon-btn,.em-seg-btn,.em-cb-box,.em-val-copyicon,.em-pcard,.em-select,.em-input,.em-textarea{transition:none !important;}}';
 
     /* ------------------------------------------------------------------ */
     /* 侧栏图标                                                            */
@@ -1116,6 +2127,8 @@
     function SidebarIcon(props) {
       var size = props && typeof props.size === 'number' && props.size > 0 ? props.size : 18;
       var active = props && props.active === true;
+      // 用户提供的线性图标（环境变量管理：数据/变量库 + 时钟），viewBox 48、stroke-width 4；
+      // 描边用 currentColor 跟随侧栏主题色，与宿主其它线性图标同一套视觉。
       return h(
         'span',
         {
@@ -1135,17 +2148,27 @@
           {
             width: size,
             height: size,
-            viewBox: '0 0 24 24',
+            viewBox: '0 0 48 48',
             fill: 'none',
             stroke: 'currentColor',
-            strokeWidth: 1.8,
+            strokeWidth: 4,
             strokeLinecap: 'round',
             strokeLinejoin: 'round',
           },
-          h('rect', { x: 3.5, y: 6, width: 17, height: 12, rx: 3.6 }),
-          h('circle', { cx: 8.6, cy: 12, r: 1.25, fill: 'currentColor', stroke: 'none' }),
-          h('path', { d: 'M13 10.4 H17.4' }),
-          h('path', { d: 'M13 13.6 H15.8' }),
+          h('path', {
+            d: 'M34 12V20V21C31.0449 21 28.3892 22.2818 26.5585 24.3198C24.9678 26.0906 24 28.4323 24 31C24 31.5789 24.0492 32.1463 24.1436 32.6983C24.6579 35.7046 26.5143 38.2529 29.0741 39.7046C26.4116 40.5096 22.8776 41 19 41C10.7157 41 4 38.7614 4 36V28V20V12',
+          }),
+          h('path', {
+            d: 'M34 12C34 14.7614 27.2843 17 19 17C10.7157 17 4 14.7614 4 12C4 9.23858 10.7157 7 19 7C27.2843 7 34 9.23858 34 12Z',
+          }),
+          h('path', { d: 'M4 28C4 30.7614 10.7157 33 19 33C20.807 33 22.5393 32.8935 24.1436 32.6983' }),
+          h('path', { d: 'M4 20C4 22.7614 10.7157 25 19 25C21.7563 25 24.339 24.7522 26.5585 24.3198' }),
+          h('path', {
+            d: 'M44 31C44 36.5228 39.5228 41 34 41C32.2091 41 30.5281 40.5292 29.0741 39.7046C26.5143 38.2529 24.6579 35.7046 24.1436 32.6983C24.0492 32.1463 24 31.5789 24 31C24 28.4323 24.9678 26.0906 26.5585 24.3198C28.3892 22.2818 31.0449 21 34 21C39.5228 21 44 25.4772 44 31Z',
+          }),
+          h('path', {
+            d: 'M34.0002 27V31M37.4643 29L34.0002 31M37.4643 33L34.0002 31M34.0002 35V31M30.5361 33L34.0002 31M30.5361 29L34.0002 31',
+          }),
         ),
       );
     }
@@ -1175,7 +2198,7 @@
       var srcState = useState([]);
       var sourceFilters = srcState[0];
       var setSourceFilters = srcState[1];
-      var vkState = useState('detail');
+      var vkState = useState('profiles');
       var viewKind = vkState[0];
       var setViewKind = vkState[1];
       var bdState = useState('group');
@@ -1202,6 +2225,9 @@
       var menuState = useState(null);
       var openMenu = menuState[0];
       var setOpenMenu = menuState[1];
+      var ovState = useState(false);
+      var openOverflow = ovState[0];
+      var setOpenOverflow = ovState[1];
       var gfState = useState(null);
       var groupFilter = gfState[0];
       var setGroupFilter = gfState[1];
@@ -1213,9 +2239,80 @@
       var scrollH = scrollHState[0];
       var setScrollH = scrollHState[1];
       var prevItemsRef = useRef(null);
+      var loadSeqRef = useRef(0);
       var changesState = useState(null);
       var changes = changesState[0];
       var setChanges = changesState[1];
+      var nlState = useState('');
+      var nlText = nlState[0];
+      var setNlText = nlState[1];
+      var selPState = useState(null);
+      var selectedProfileId = selPState[0];
+      var setSelectedProfileId = selPState[1];
+      var flatState = useState(false);
+      var flatView = flatState[0];
+      var setFlatView = flatState[1];
+      var pdState = useState(null);
+      var profileDraft = pdState[0];
+      var setProfileDraft = pdState[1];
+      var disState = useState({});
+      var dismissedNotices = disState[0];
+      var setDismissedNotices = disState[1];
+      var revState = useState({});
+      var revealedVars = revState[0];
+      var setRevealedVars = revState[1];
+      var holoState = useState(false);
+      var holoMode = holoState[0];
+      var setHoloMode = holoState[1];
+
+      function isVarRevealed(name) {
+        if (showValues) return true;
+        var key = String(name || '').toUpperCase();
+        return key ? revealedVars[key] === true : false;
+      }
+
+      function toggleVarReveal(name) {
+        var key = String(name || '').toUpperCase();
+        if (!key) return;
+        setRevealedVars(function (cur) {
+          var next = Object.assign({}, cur);
+          if (next[key]) delete next[key];
+          else next[key] = true;
+          return next;
+        });
+      }
+
+      function areAllVarsRevealed(names) {
+        if (showValues) return true;
+        var list = (names || [])
+          .map(function (n) {
+            return String(n || '').toUpperCase();
+          })
+          .filter(Boolean);
+        if (!list.length) return false;
+        return list.every(function (k) {
+          return revealedVars[k] === true;
+        });
+      }
+
+      function toggleManyVarsReveal(names, currentlyAllShown) {
+        var list = (names || [])
+          .map(function (n) {
+            return String(n || '').toUpperCase();
+          })
+          .filter(Boolean);
+        if (currentlyAllShown && showValues) {
+          setShowValues(false);
+        }
+        setRevealedVars(function (cur) {
+          var next = Object.assign({}, cur);
+          list.forEach(function (k) {
+            if (currentlyAllShown) delete next[k];
+            else next[k] = true;
+          });
+          return next;
+        });
+      }
       function showToast(msg, isError) {
         setToast({ msg: msg, error: !!isError });
         setTimeout(function () {
@@ -1225,11 +2322,15 @@
         }, 2600);
       }
 
-      var load = useCallback(function () {
-        setLoading(true);
+      var load = useCallback(function (force) {
+        var seq = ++loadSeqRef.current;
+        // 已有数据时点刷新不清空列表：保留旧数据，仅用 loading 切刷新按钮的 spinning/disabled；无数据才显示占位。
+        if (!prevItemsRef.current) setLoading(true);
         setError(null);
-        callApi('list')
+        // 用户主动刷新时带 force，绕过 Host 侧 10s 读取缓存，确保读到最新配置。
+        callApi('list', force === true ? { force: true } : {})
           .then(function (res) {
+            if (seq !== loadSeqRef.current) return;
             if (!res || !res.ok) throw new Error((res && res.message) || 'unknown');
             var nextItems = res.items || [];
             var prev = prevItemsRef.current;
@@ -1253,11 +2354,18 @@
               snap[it.name] = it;
             });
             prevItemsRef.current = snap;
-            setData({ items: nextItems, meta: res.meta || { groups: [], tags: [], entries: {} }, unsupported: res.unsupported === true });
+            setData({
+              items: nextItems,
+              meta: res.meta || { groups: [], tags: [], entries: {} },
+              unsupported: res.unsupported === true,
+              degraded: res.degraded === true,
+            });
             setLoading(false);
           })
           .catch(function (e) {
-            setError(String((e && e.message) || e));
+            if (seq !== loadSeqRef.current) return;
+            if (prevItemsRef.current) showToast(tt('error.load', { msg: String((e && e.message) || e) }), true);
+            else setError(String((e && e.message) || e));
             setLoading(false);
           });
       }, []);
@@ -1300,6 +2408,27 @@
           };
         },
         [dialog],
+      );
+      /* 溢出菜单：点击外部或 Esc 关闭。 */
+      useEffect(
+        function () {
+          if (!openOverflow) return undefined;
+          function onDown(e) {
+            var t = e && e.target;
+            if (t && typeof t.closest === 'function' && t.closest('.em-toolbar-more')) return;
+            setOpenOverflow(false);
+          }
+          function onKey(e) {
+            if (e && e.key === 'Escape') setOpenOverflow(false);
+          }
+          document.addEventListener('mousedown', onDown);
+          window.addEventListener('keydown', onKey);
+          return function () {
+            document.removeEventListener('mousedown', onDown);
+            window.removeEventListener('keydown', onKey);
+          };
+        },
+        [openOverflow],
       );
       useEffect(
         function () {
@@ -1594,20 +2723,448 @@
         return Object.keys(selected).length;
       }
 
-      function doCopy(list, withValues) {
+      function doCopy(list, withValues, skipConfirm) {
         if (!list.length) return;
+        // 批量复制含明文值前加一次轻量确认，避免敏感值外流。
+        if (withValues === true && skipConfirm !== true) {
+          setDialog({ type: 'copyConfirm', list: list, format: format });
+          return;
+        }
         var text = formatItems(list, withValues === true, format);
         copyText(text).then(function (ok) {
-          if (ok) showToast(tt('toast.copied', { count: list.length }));
+          if (ok) showToast(withValues === true ? tt('toast.copiedKeyValue') : tt('toast.copiedKey'));
           else showToast(tt('toast.copyFailed'), true);
         });
       }
 
       function copyOne(it, withVal) {
+        if (withVal === true && !isVarRevealed(it.name)) {
+          showToast(tt('toast.showFirst'), true);
+          return;
+        }
         var text = formatItems([it], withVal === true, format);
         copyText(text).then(function (ok) {
-          showToast(ok ? tt('toast.copied', { count: 1 }) : tt('toast.copyFailed'), !ok);
+          showToast(ok ? (withVal === true ? tt('toast.copiedKeyValue') : tt('toast.copiedKey')) : tt('toast.copyFailed'), !ok);
         });
+      }
+
+      /* ---------- 配置单（值仍只在 OS 环境变量；插件只存引用/标签/用途/提示词） ---------- */
+      function profilesList() {
+        return (meta && meta.profiles) || [];
+      }
+      function findItem(name) {
+        var up = String(name || '').toUpperCase();
+        for (var i = 0; i < items.length; i++) {
+          if (String(items[i].name).toUpperCase() === up) return items[i];
+        }
+        return null;
+      }
+      function defaultProfilePrompt(p) {
+        var lines = [
+          '以下变量已注入本机环境变量，直接通过环境变量引用使用；禁止打印/回显值，缺失只报告变量名并提醒用户在面板注入或新开终端。不要把值写入代码、日志或提交。',
+        ];
+        if (p && p.purpose) lines.push('用途：' + p.purpose);
+        return lines.join('\n');
+      }
+      function profileAgentText(p) {
+        var head = [
+          '【配置单：' + p.name + '】' + (p.tags && p.tags.length ? ' 标签：' + p.tags.join(', ') : ''),
+          p.purpose ? '用途：' + p.purpose : '',
+          p.prompt && String(p.prompt).trim() ? String(p.prompt) : defaultProfilePrompt(p),
+          '变量清单：',
+        ];
+        var groups = {};
+        var order = [];
+        (p.vars || []).forEach(function (v) {
+          var g = (v.group && String(v.group).trim()) || '未分组';
+          if (!groups[g]) {
+            groups[g] = [];
+            order.push(g);
+          }
+          groups[g].push(v);
+        });
+        var lines = [];
+        order.forEach(function (g) {
+          lines.push('子组「' + g + '」：');
+          groups[g].forEach(function (v) {
+            lines.push(
+              '- ' +
+                v.name +
+                (v.required ? '（必填）' : '（可选）') +
+                (v.purpose ? '：' + v.purpose : '') +
+                (findItem(v.name) ? '' : ' [本机未注入]'),
+            );
+          });
+        });
+        return head.concat(lines).join('\n');
+      }
+      function saveProfiles(nextProfiles, okMsg) {
+        var next = JSON.parse(JSON.stringify(meta || {}));
+        next.profiles = nextProfiles;
+        return saveMeta(next, okMsg);
+      }
+      function profileToDraft(p) {
+        if (!p)
+          return {
+            id: null,
+            name: '',
+            tagsText: '',
+            purpose: '',
+            prompt: '',
+            vars: [{ name: '', required: true, purpose: '', group: '', value: '' }],
+          };
+        var draft = {
+          id: p.id,
+          name: p.name,
+          tagsText: (p.tags || []).join(', '),
+          purpose: p.purpose || '',
+          prompt: p.prompt || '',
+          vars: (p.vars || []).map(function (v) {
+            return { name: v.name, required: v.required === true, purpose: v.purpose || '', group: v.group || '', value: '' };
+          }),
+        };
+        if (!draft.vars.length) draft.vars = [{ name: '', required: true, purpose: '', group: '', value: '' }];
+        return draft;
+      }
+      function openProfileEditor(p, preset) {
+        setDialog({ type: 'profileEdit', draft: preset || profileToDraft(p) });
+      }
+      function openProfileDetail(p) {
+        setSelectedProfileId(p.id);
+        setProfileDraft(profileToDraft(p));
+      }
+      function sequentialSetVars(pairs) {
+        var chain = Promise.resolve();
+        var done = 0;
+        var failed = 0;
+        pairs.forEach(function (pr) {
+          chain = chain.then(function () {
+            return callApi('setVar', { name: pr.name, value: pr.value, scope: pr.scope || 'user' }).then(
+              function (r) {
+                if (r && r.ok) done += 1;
+                else failed += 1;
+              },
+              function () {
+                failed += 1;
+              },
+            );
+          });
+        });
+        return chain.then(function () {
+          return { done: done, failed: failed };
+        });
+      }
+      function applyProfileSave() {
+        if (!dialog || dialog.type !== 'profileEdit') return;
+        saveProfileDraft(dialog.draft);
+      }
+      function saveProfileDraft(d, onSaved) {
+        var name = String(d.name || '').trim();
+        if (!name) {
+          showToast(tt('toast.saveFailed', { msg: tt('profiles.name') }), true);
+          return;
+        }
+        var seen = {};
+        var vars = [];
+        var toWrite = [];
+        for (var i = 0; i < (d.vars || []).length; i++) {
+          var v = d.vars[i];
+          var vn = String(v.name || '').trim();
+          if (!vn) continue;
+          if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(vn)) {
+            showToast(tt('toast.saveFailed', { msg: vn }), true);
+            return;
+          }
+          var up = vn.toUpperCase();
+          if (seen[up]) continue;
+          seen[up] = true;
+          vars.push({
+            name: vn,
+            required: v.required === true,
+            purpose: String(v.purpose || ''),
+            group: String(v.group || '').trim(),
+          });
+          if (v.value) toWrite.push({ name: vn, value: String(v.value), scope: 'user' });
+        }
+        var tags = [];
+        String(d.tagsText || '')
+          .split(/[,，、\s]+/)
+          .forEach(function (t) {
+            var s = t.trim();
+            if (s && tags.indexOf(s) === -1) tags.push(s);
+          });
+        var profile = {
+          id: d.id || 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+          name: name,
+          tags: tags,
+          purpose: String(d.purpose || ''),
+          prompt: String(d.prompt || '').trim() || defaultProfilePrompt({ purpose: String(d.purpose || '') }),
+          vars: vars,
+          updatedAt: new Date().toISOString(),
+        };
+        var nextProfiles = profilesList().slice();
+        var replaced = false;
+        nextProfiles = nextProfiles.map(function (x) {
+          if (String(x.id) === String(profile.id)) {
+            replaced = true;
+            return profile;
+          }
+          return x;
+        });
+        if (!replaced) nextProfiles.push(profile);
+        saveProfiles(nextProfiles, tt('toast.saved')).then(function (ok) {
+          if (!ok) return;
+          setDialog(null);
+          if (onSaved) onSaved(profile);
+          if (toWrite.length) {
+            sequentialSetVars(toWrite).then(function (r) {
+              if (r.done) showToast(tt('profiles.injected', { count: r.done }));
+              if (r.failed) showToast(tt('toast.writeFailed', { msg: r.failed + '' }), true);
+              load(true);
+            });
+          }
+        });
+      }
+      function copyProfileAgent(p) {
+        copyText(profileAgentText(p)).then(function (ok) {
+          showToast(ok ? tt('profiles.copiedAgent', { name: p.name }) : tt('toast.copyFailed'), !ok);
+        });
+      }
+      function copyProfileEnv(p) {
+        var present = [];
+        (p.vars || []).forEach(function (v) {
+          var it = findItem(v.name);
+          if (it) present.push(it);
+        });
+        if (!present.length) {
+          showToast(tt('profiles.missing', { count: (p.vars || []).length }), true);
+          return;
+        }
+        setDialog({ type: 'copyConfirm', list: present, format: 'dotenv' });
+      }
+      function injectProfile(p) {
+        var pairs = [];
+        (p.vars || []).forEach(function (v) {
+          var it = findItem(v.name);
+          if (it) pairs.push({ name: it.name, value: it.value, scope: pickScope(it) });
+        });
+        if (!pairs.length) {
+          showToast(tt('profiles.missing', { count: (p.vars || []).length }), true);
+          return;
+        }
+        sequentialSetVars(pairs).then(function (r) {
+          if (r.done) showToast(tt('profiles.injected', { count: r.done }));
+          if (r.failed) showToast(tt('toast.writeFailed', { msg: r.failed + '' }), true);
+          load(true);
+        });
+      }
+      function subgroupStoredVars(p, sg) {
+        return (p.vars || []).filter(function (v) {
+          return (v.group || '') === sg;
+        });
+      }
+      function copySubgroup(p, sg) {
+        var vars = subgroupStoredVars(p, sg);
+        if (!vars.length) {
+          showToast(tt('profiles.saveHint'), true);
+          return;
+        }
+        var fake = Object.assign({}, p, { name: p.name + ' / ' + (sg || '未分组'), vars: vars });
+        copyText(profileAgentText(fake)).then(function (ok) {
+          showToast(ok ? tt('profiles.copiedAgent', { name: fake.name }) : tt('toast.copyFailed'), !ok);
+        });
+      }
+      function injectSubgroup(p, sg) {
+        var vars = subgroupStoredVars(p, sg);
+        var pairs = [];
+        vars.forEach(function (v) {
+          var it = findItem(v.name);
+          if (it) pairs.push({ name: it.name, value: it.value, scope: pickScope(it) });
+        });
+        if (!pairs.length) {
+          showToast(tt('profiles.missing', { count: vars.length }), true);
+          return;
+        }
+        sequentialSetVars(pairs).then(function (r) {
+          if (r.done) showToast(tt('profiles.injected', { count: r.done }));
+          if (r.failed) showToast(tt('toast.writeFailed', { msg: r.failed + '' }), true);
+          load(true);
+        });
+      }
+      function groupVarsBySubgroup(vars) {
+        var map = {};
+        var order = [];
+        (vars || []).forEach(function (v) {
+          var key = (v.group && String(v.group).trim()) || '';
+          if (!map[key]) {
+            map[key] = [];
+            order.push(key);
+          }
+          map[key].push(v);
+        });
+        return { map: map, order: order };
+      }
+      function parseQuickLines(text) {
+        var rows = [];
+        var invalid = 0;
+        String(text || '')
+          .split(/\r?\n/)
+          .forEach(function (raw) {
+            var line = String(raw || '').trim();
+            if (!line || line.charAt(0) === '#') return;
+            line = line.replace(/^export\s+/, '');
+            var m = line.match(/^([A-Za-z_][A-Za-z0-9_]*)\s*=\s*([\s\S]*)$/);
+            if (!m) {
+              invalid += 1;
+              return;
+            }
+            var val = m[2];
+            if (
+              val.length >= 2 &&
+              ((val.charAt(0) === '"' && val.charAt(val.length - 1) === '"') ||
+                (val.charAt(0) === "'" && val.charAt(val.length - 1) === "'"))
+            )
+              val = val.slice(1, -1);
+            rows.push({ name: m[1], value: val });
+          });
+        return { rows: rows, invalid: invalid };
+      }
+      function applyQuickAdd() {
+        if (!dialog || dialog.type !== 'quickAdd') return;
+        var d = dialog.draft;
+        var parsed = parseQuickLines(d.text);
+        if (!parsed.rows.length) {
+          showToast(tt('quickadd.empty'), true);
+          return;
+        }
+        var pairs = parsed.rows.map(function (r) {
+          return { name: r.name, value: r.value, scope: 'user' };
+        });
+        sequentialSetVars(pairs).then(function (r) {
+          var finish = function () {
+            setDialog(null);
+            if (r.done) showToast(tt('quickadd.done', { count: r.done }));
+            if (parsed.invalid) showToast(tt('quickadd.invalid', { count: parsed.invalid }), true);
+            if (r.failed) showToast(tt('toast.writeFailed', { msg: r.failed + '' }), true);
+            load(true);
+          };
+          if (d.profileId && r.done) {
+            var nextProfiles = profilesList().map(function (p) {
+              if (String(p.id) !== String(d.profileId)) return p;
+              var have = {};
+              (p.vars || []).forEach(function (v) {
+                have[String(v.name).toUpperCase()] = true;
+              });
+              var vars = (p.vars || []).slice();
+              parsed.rows.forEach(function (row) {
+                if (!have[String(row.name).toUpperCase()]) vars.push({ name: row.name, required: true, purpose: '' });
+              });
+              return Object.assign({}, p, { vars: vars, updatedAt: new Date().toISOString() });
+            });
+            saveProfiles(nextProfiles).then(finish);
+          } else finish();
+        });
+      }
+      function draftFromDescription(text) {
+        var vars = [];
+        var seen = {};
+        function add(name, purpose) {
+          var up = String(name).toUpperCase();
+          if (seen[up]) return;
+          seen[up] = true;
+          vars.push({ name: up, required: true, purpose: purpose || '', group: '', value: '' });
+        }
+        var raw = String(text || '');
+        (raw.match(/[A-Z][A-Z0-9_]{2,}/g) || []).forEach(function (t) {
+          add(t, '');
+        });
+        var low = raw.toLowerCase();
+        var rules = [
+          [/openai/, 'OPENAI_API_KEY', '模型调用密钥'],
+          [/anthropic|claude/, 'ANTHROPIC_API_KEY', '模型调用密钥'],
+          [/deepseek/, 'DEEPSEEK_API_KEY', '模型调用密钥'],
+          [/supabase/, 'SUPABASE_URL', '项目地址'],
+          [/supabase/, 'SUPABASE_KEY', '服务端密钥'],
+          [/github/, 'GITHUB_TOKEN', 'GitHub 访问令牌'],
+          [/redis/, 'REDIS_URL', 'Redis 连接串'],
+          [/postgres/, 'DATABASE_URL', 'PostgreSQL 连接串'],
+          [/mysql/, 'DATABASE_URL', 'MySQL 连接串'],
+          [/数据库|database/, 'DATABASE_URL', '数据库连接串'],
+          [/jwt/, 'JWT_SECRET', 'JWT 签名密钥'],
+          [/webhook/, 'WEBHOOK_URL', 'Webhook 地址'],
+          [/aws/, 'AWS_ACCESS_KEY_ID', 'AWS 访问密钥 ID'],
+          [/aws/, 'AWS_SECRET_ACCESS_KEY', 'AWS 访问密钥'],
+          [/api\s?key|接口密钥|开放平台/, 'API_KEY', '接口密钥'],
+          [/token|令牌/, 'API_TOKEN', '访问令牌'],
+          [/密码|password/, 'APP_PASSWORD', '登录密码'],
+          [/服务地址|项目地址|app\s?url|base\s?url/, 'APP_URL', '服务地址'],
+        ];
+        rules.forEach(function (r) {
+          if (r[0].test(low)) add(r[1], r[2]);
+        });
+        var tags = [];
+        (raw.match(/#([^\s#]+)/g) || []).forEach(function (t) {
+          var s = t.slice(1);
+          if (tags.indexOf(s) === -1) tags.push(s);
+        });
+        var name = raw
+          .replace(/#[^\s#]+/g, '')
+          .split(/[。！？\n]/)[0]
+          .trim()
+          .slice(0, 24);
+        return {
+          id: null,
+          name: name || '未命名配置',
+          tagsText: tags.join(', '),
+          purpose: raw.trim().slice(0, 200),
+          prompt: '',
+          vars: vars.length ? vars : [{ name: '', required: true, purpose: '', value: '' }],
+        };
+      }
+      function generateProfilesFromGroups() {
+        var existing = {};
+        profilesList().forEach(function (p) {
+          existing[String(p.name).toUpperCase()] = true;
+        });
+        var created = [];
+        var tagNameById = {};
+        (meta.tags || []).forEach(function (t) {
+          tagNameById[t.id] = t.name || t.id;
+        });
+        (meta.groups || []).forEach(function (g) {
+          if (existing[String(g.name || '').toUpperCase()]) return;
+          var vars = [];
+          var tags = [];
+          items.forEach(function (it) {
+            var e = entryOf(it.name);
+            if (!(e && e.group === g.id)) return;
+            var varTags = (e.tags || []).map(function (tid) {
+              return tagNameById[tid] || tid;
+            });
+            varTags.forEach(function (tn) {
+              if (tags.indexOf(tn) === -1) tags.push(tn);
+            });
+            vars.push({ name: it.name, required: true, purpose: e.note || '', group: varTags[0] || '' });
+          });
+          if (!vars.length) return;
+          created.push({
+            id: 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+            name: g.name || g.id,
+            tags: tags,
+            purpose: '由分组「' + (g.name || g.id) + '」迁移生成：标签已升至配置单层，单内子组取原第一标签',
+            prompt: '',
+            vars: vars,
+            updatedAt: new Date().toISOString(),
+          });
+        });
+        if (!created.length) {
+          showToast(tt('profiles.groupsGenerated', { count: 0 }), true);
+          return;
+        }
+        created.forEach(function (p) {
+          p.prompt = defaultProfilePrompt(p);
+        });
+        saveProfiles(profilesList().concat(created), tt('profiles.groupsGenerated', { count: created.length }));
       }
 
       /* ---------- 元数据编辑 ---------- */
@@ -1649,14 +3206,11 @@
         });
       }
 
-      function applyValueSave() {
-        if (!dialog || dialog.type !== 'value') return;
-        var d = dialog.draft;
-        if (!d.isNew) {
-          if (!window.confirm(tt('edit.warn'))) return;
-        }
-        var targetName = d.isNew ? d.name : dialog.item && dialog.item.name;
-        callApi('setVar', { name: targetName, value: d.value, scope: d.scope })
+      /* 真正执行值写入（确认框点“确认写入”后调用）。 */
+      function commitValueSave() {
+        if (!dialog || dialog.type !== 'valueConfirm') return;
+        var c = dialog;
+        callApi('setVar', { name: c.name, value: c.value, scope: c.scope })
           .then(function (res) {
             if (res && res.ok) {
               setDialog(null);
@@ -1669,8 +3223,48 @@
           });
       }
 
+      function applyValueSave() {
+        if (!dialog || dialog.type !== 'value') return;
+        var d = dialog.draft;
+        var targetName = d.isNew ? d.name : dialog.item && dialog.item.name;
+        // 新建直接写入；覆盖已有变量改为自定义确认框（含旧值→新值对比），不再用原生 window.confirm。
+        if (d.isNew) {
+          callApi('setVar', { name: targetName, value: d.value, scope: d.scope })
+            .then(function (res) {
+              if (res && res.ok) {
+                setDialog(null);
+                showToast(tt('toast.written'));
+                load();
+              } else showToast(tt('toast.writeFailed', { msg: (res && res.message) || '' }), true);
+            })
+            .catch(function (e) {
+              showToast(tt('toast.writeFailed', { msg: String((e && e.message) || e) }), true);
+            });
+          return;
+        }
+        var item = dialog.item;
+        var oldValue = item ? item.value : '';
+        var protectedFlag = !!(item && item.protected);
+        setDialog({
+          type: 'valueConfirm',
+          name: targetName,
+          value: d.value,
+          scope: d.scope,
+          oldValue: oldValue,
+          protected: protectedFlag,
+          reveal: false,
+        });
+      }
+
       function deleteVar(item) {
-        if (!window.confirm(tt('edit.deleteConfirm', { name: item.name }))) return;
+        // 删除前弹自定义 overlay 确认框，展示旧值预览（默认打码，可展开），替代原生 window.confirm。
+        setDialog({ type: 'deleteConfirm', item: item, reveal: false });
+      }
+
+      /* 删除确认框点“删除”后调用。 */
+      function commitDelete() {
+        if (!dialog || dialog.type !== 'deleteConfirm' || !dialog.item) return;
+        var item = dialog.item;
         callApi('unsetVar', { name: item.name, scope: pickScope(item), confirmProtected: item.protected === true })
           .then(function (res) {
             if (res && res.ok) {
@@ -1684,11 +3278,50 @@
           });
       }
 
+      /* 打码替身：非空值统一显示圆点。 */
+      function maskValue(v) {
+        return v === '' || v == null ? '∅' : '••••••';
+      }
+
+      /* “旧值”预览块：默认打码，可点“显示/隐藏”切换明文。 */
+      function renderMaskedValue(label, value, reveal, onToggle) {
+        return h(
+          'div',
+          { className: 'em-field' },
+          h(
+            'div',
+            { style: { display: 'flex', alignItems: 'center', gap: 8 } },
+            h('span', null, label),
+            h(
+              'button',
+              {
+                className: 'em-btn icon',
+                type: 'button',
+                title: reveal ? tt('edit.mask') : tt('edit.reveal'),
+                'aria-label': reveal ? tt('edit.mask') : tt('edit.reveal'),
+                onClick: onToggle,
+              },
+              Icon(reveal ? 'eyeOff' : 'eye', 13),
+            ),
+          ),
+          h(
+            'div',
+            { className: 'em-input mono', style: { whiteSpace: 'pre-wrap', wordBreak: 'break-all' } },
+            reveal ? valueTextOf(value) : maskValue(value),
+          ),
+        );
+      }
+
+      function valueTextOf(v) {
+        return v === '' || v == null ? '∅' : String(v);
+      }
+
       /* ---------- 导出 / 导入 / 备份 ---------- */
       function doExport(useSelected, withValues, exportFormat) {
         var chosen = useSelected ? selectedItems : filtered.length ? filtered : items;
         var fmt = exportFormat || 'json';
         var dateStr = new Date().toISOString().slice(0, 10);
+        var filename = '';
         var ok;
         if (fmt === 'json') {
           var variables = chosen.map(function (it) {
@@ -1704,14 +3337,18 @@
             meta: meta,
             variables: variables,
           };
-          ok = downloadText('envhub-' + dateStr + '.json', JSON.stringify(payload, null, 2), 'application/json');
+          ok = downloadText((filename = 'envhub-' + dateStr + '.json'), JSON.stringify(payload, null, 2), 'application/json');
         } else {
           var ext = fmt === 'dotenv' ? 'env' : fmt === 'export' ? 'sh' : fmt === 'ps' ? 'ps1' : 'txt';
-          ok = downloadText('envhub-' + dateStr + '.' + ext, formatItems(chosen, withValues === true, fmt), 'text/plain;charset=utf-8');
+          ok = downloadText(
+            (filename = 'envhub-' + dateStr + '.' + ext),
+            formatItems(chosen, withValues === true, fmt),
+            'text/plain;charset=utf-8',
+          );
         }
         if (ok) {
           setDialog(null);
-          showToast(tt('toast.saved'));
+          showToast(tt('toast.exported', { count: chosen.length, file: filename }));
         } else showToast(tt('toast.copyFailed'), true);
       }
 
@@ -1764,59 +3401,6 @@
       }
 
       /* ---------- 渲染片段 ---------- */
-      function renderVarRow(it) {
-        var e = entryOf(it.name);
-        var tags = (e && e.tags) || [];
-        return h(VarRowView, {
-          key: it.name,
-          item: it,
-          selected: selected[it.name] === true,
-          showValues: showValues,
-          changedAdded: !!(changes && changes.added && changes.added[it.name]),
-          changedUpdated: !!(changes && changes.updated && changes.updated[it.name]),
-          tagNames: tags.map(function (tid) {
-            return tagNameById[tid] || tid;
-          }),
-          menuOpen: openMenu === it.name,
-          onToggle: function (name) {
-            toggleSelect(name);
-          },
-          onMenuToggle: function (name) {
-            setOpenMenu(openMenu === name ? null : name);
-          },
-          onCopy: function (it2, withVal) {
-            setOpenMenu(null);
-            copyOne(it2, withVal);
-          },
-          onMeta: function (it2) {
-            setOpenMenu(null);
-            openMetaEditor(it2);
-          },
-          onValue: function (it2) {
-            setOpenMenu(null);
-            openValueEditor(it2);
-          },
-          onDelete: function (it2) {
-            setOpenMenu(null);
-            deleteVar(it2);
-          },
-        });
-      }
-
-      function renderVarsCard() {
-        return h(
-          'div',
-          { className: 'em-card' },
-          h(
-            'div',
-            { className: 'em-card-head' },
-            h('span', { className: 'em-card-name' }, tt('view.vars')),
-            h('span', { className: 'em-card-count' }, tt('card.count', { count: filtered.length })),
-          ),
-          displayed.map(renderVarRow),
-        );
-      }
-
       function groupFacets() {
         var groups = (meta.groups || []).slice().sort(function (a, b) {
           return (a.order || 0) - (b.order || 0);
@@ -1835,640 +3419,170 @@
         });
       }
 
-      function ungroupedCount() {
-        return facets.ungrouped;
-      }
-      function untaggedCount() {
-        return facets.untagged;
-      }
-
-      function filterChip(id, label, count, on, onClick, color) {
+      function renderLoadingSkeleton() {
         return h(
-          'button',
-          { key: id, className: 'em-fchip' + (on ? ' on' : ''), title: label, onClick: onClick },
-          color ? h('span', { className: 'em-dot', style: { background: color } }) : null,
-          h('span', { className: 'em-fname' }, label),
-          h('span', { className: 'em-fcount' }, count),
+          'div',
+          { className: 'em-profiles-wrap', 'aria-busy': 'true', 'aria-label': tt('loading') },
+          h(
+            'div',
+            { className: 'em-pgrid' },
+            [0, 1, 2].map(function (idx) {
+              return h(
+                'div',
+                { key: 'sk:' + idx, className: 'em-pcard', style: { cursor: 'default' } },
+                h(
+                  'div',
+                  { className: 'em-pcard-top' },
+                  h('span', { className: 'em-skel', style: { height: '16px', width: '55%' } }),
+                  h('span', { className: 'em-skel', style: { height: '12px', width: '64px', marginInlineStart: 'auto' } }),
+                ),
+                h(
+                  'div',
+                  { className: 'em-pcard-body' },
+                  h('div', { className: 'em-skel', style: { height: '18px', width: '70%' } }),
+                  h('div', { className: 'em-skel', style: { height: '32px', width: '100%' } }),
+                ),
+                h('div', { className: 'em-pcard-meta' }, h('span', { className: 'em-skel', style: { height: '16px', width: '48%' } })),
+                h(
+                  'div',
+                  { className: 'em-pcard-foot' },
+                  h('span', { className: 'em-skel', style: { height: '28px', width: '88px', marginInlineEnd: 'auto' } }),
+                  h('span', { className: 'em-skel', style: { height: '28px', width: '28px' } }),
+                  h('span', { className: 'em-skel', style: { height: '28px', width: '28px' } }),
+                ),
+              );
+            }),
+          ),
         );
       }
 
-      function filterRow(kind, label, chips) {
-        var icon = kind === 'group' ? Icon('folder', 13) : kind === 'tag' ? Icon('tag', 13) : Icon('layers', 13);
-        var manage = kind === 'group' || kind === 'tag';
+      function renderVarsList() {
         return h(
           'div',
-          { className: 'em-frow' },
-          h('span', { className: 'em-flabel' }, icon, label),
-          h('div', { className: 'em-fchips' }, chips),
-          manage
-            ? h(
-                'button',
-                {
-                  className: 'em-btn icon',
-                  title: kind === 'group' ? tt('group.new') : tt('tag.new'),
-                  onClick: function () {
-                    openGroupTagEdit(kind, null);
-                  },
-                },
-                Icon('plus', 13),
-              )
-            : null,
-          manage
-            ? h(
+          { className: 'em-section-bare em-cq' },
+          h(
+            'div',
+            { className: 'em-card-head', style: { borderBlockEnd: 0, padding: 0 } },
+            h('span', { className: 'em-card-name' }, tt('view.vars')),
+            h('span', { className: 'em-card-count em-count' }, String(displayed.length)),
+            h(
+              'div',
+              { className: 'em-head-actions' },
+              h(
                 'button',
                 {
                   className: 'em-btn',
+                  type: 'button',
                   onClick: function () {
-                    setDialog({ type: 'manage', kind: kind });
+                    openValueEditor(null);
                   },
                 },
-                tt('filter.manage'),
-              )
-            : null,
-        );
-      }
-
-      function toggleTag(id) {
-        setTagFilters(function (cur) {
-          var arr = (cur || []).slice();
-          var i = arr.indexOf(id);
-          if (i >= 0) arr.splice(i, 1);
-          else arr.push(id);
-          return arr;
-        });
-      }
-
-      function toggleSource(id) {
-        setSourceFilters(function (cur) {
-          var arr = (cur || []).slice();
-          var i = arr.indexOf(id);
-          if (i >= 0) arr.splice(i, 1);
-          else arr.push(id);
-          return arr;
-        });
-      }
-
-      function sourceCount(src) {
-        return facets.srcCount[src] || 0;
-      }
-
-      function renderFilters() {
-        var gFacets = groupFacets(),
-          tFacets = tagFacets();
-        var sChips = [
-          filterChip('__all', tt('filter.all'), items.length, !(sourceFilters && sourceFilters.length), function () {
-            setSourceFilters([]);
-          }),
-        ];
-        var srcColor = {
-          process: 'var(--dsw-alias-state-success-primary)',
-          user: 'var(--dsw-alias-brand-primary)',
-          machine: 'var(--dsw-alias-state-warn-primary)',
-        };
-        [
-          ['process', tt('src.process')],
-          ['user', tt('src.user')],
-          ['machine', tt('src.machine')],
-        ].forEach(function (p) {
-          sChips.push(
-            filterChip(
-              'src-' + p[0],
-              p[1],
-              sourceCount(p[0]),
-              (sourceFilters || []).indexOf(p[0]) !== -1,
-              function () {
-                toggleSource(p[0]);
-              },
-              srcColor[p[0]],
-            ),
-          );
-        });
-        var gChips = [
-          filterChip('__all', tt('filter.all'), items.length, !groupFilter, function () {
-            setGroupFilter(null);
-          }),
-        ];
-        gFacets.forEach(function (f) {
-          gChips.push(
-            filterChip(
-              f.id,
-              f.name,
-              f.count,
-              groupFilter === f.id,
-              function () {
-                setGroupFilter(groupFilter === f.id ? null : f.id);
-              },
-              f.color,
-            ),
-          );
-        });
-        var gNone = ungroupedCount();
-        if (gNone > 0 || groupFilter === '__none__')
-          gChips.push(
-            filterChip('__none__', tt('filter.ungrouped'), gNone, groupFilter === '__none__', function () {
-              setGroupFilter(groupFilter === '__none__' ? null : '__none__');
-            }),
-          );
-        var tChips = [
-          filterChip('__all', tt('filter.all'), items.length, !tagFilters.length, function () {
-            setTagFilters([]);
-          }),
-        ];
-        tFacets.forEach(function (f) {
-          tChips.push(
-            filterChip(
-              f.id,
-              f.name,
-              f.count,
-              tagFilters.indexOf(f.id) !== -1,
-              function () {
-                toggleTag(f.id);
-              },
-              f.color,
-            ),
-          );
-        });
-        var tNone = untaggedCount();
-        if (tNone > 0 || tagFilters.indexOf('__none__') !== -1)
-          tChips.push(
-            filterChip('__none__', tt('filter.untagged'), tNone, tagFilters.indexOf('__none__') !== -1, function () {
-              toggleTag('__none__');
-            }),
-          );
-        return h(
-          'div',
-          { className: 'em-filters' },
-          filterRow('source', tt('filter.source'), sChips),
-          filterRow('group', tt('filter.group'), gChips),
-          filterRow('tag', tt('filter.tag'), tChips),
-        );
-      }
-
-      function renderActionBar() {
-        var n = selectedCount();
-        var allOn =
-          filtered.length > 0 &&
-          filtered.every(function (it) {
-            return selected[it.name] === true;
-          });
-        return h(
-          'div',
-          { className: 'em-actionbar' },
-          h('span', { className: 'em-card-count' }, tt('batch.selected', { count: n })),
-          h(
-            'button',
-            {
-              className: 'em-btn primary',
-              disabled: n === 0,
-              onClick: function () {
-                doCopy(selectedItems, false);
-              },
-            },
-            Icon('copy', 13),
-            tt('batch.copyKey'),
-          ),
-          h(
-            'button',
-            {
-              className: 'em-btn primary',
-              disabled: n === 0,
-              onClick: function () {
-                doCopy(selectedItems, true);
-              },
-            },
-            Icon('copy', 13),
-            tt('batch.copyKV'),
-          ),
-          h(
-            'button',
-            {
-              className: 'em-btn',
-              disabled: n === 0,
-              onClick: function () {
-                openBulkMeta();
-              },
-            },
-            Icon('tag', 13),
-            tt('batch.setMeta'),
-          ),
-          h('span', { style: { flex: '1' } }),
-          h(
-            'button',
-            {
-              className: 'em-btn',
-              disabled: filtered.length === 0,
-              onClick: function () {
-                selectMany(filtered, !allOn);
-              },
-            },
-            tt('batch.selectAll'),
-          ),
-          h(
-            'button',
-            {
-              className: 'em-btn',
-              disabled: filtered.length === 0,
-              onClick: function () {
-                setSelected(function (cur) {
-                  var next = Object.assign({}, cur);
-                  filtered.forEach(function (it) {
-                    if (next[it.name]) delete next[it.name];
-                    else next[it.name] = true;
-                  });
-                  return next;
-                });
-              },
-            },
-            tt('batch.invert'),
-          ),
-          h(
-            'button',
-            {
-              className: 'em-btn',
-              disabled: n === 0,
-              onClick: function () {
-                setSelected({});
-              },
-            },
-            tt('batch.clear'),
-          ),
-          h(
-            'label',
-            { className: 'em-inline' },
-            tt('format.label'),
-            h(
-              'select',
-              {
-                className: 'em-select',
-                style: { width: 'auto' },
-                value: format,
-                onChange: function (e) {
-                  setFormat(e.target.value);
-                },
-              },
-              ['kv', 'colon', 'export', 'name', 'json', 'dotenv'].map(function (f) {
-                return h('option', { key: f, value: f }, tt('format.' + f));
-              }),
+                Icon('plus', 13),
+                tt('toolbar.new'),
+              ),
             ),
           ),
-        );
-      }
-
-      function renderViewBar() {
-        function segBtn(on, label, onClick) {
-          return h('button', { className: 'em-seg-btn' + (on ? ' on' : ''), onClick: onClick }, label);
-        }
-        return h(
-          'div',
-          { className: 'em-viewbar' },
-          h(
-            'span',
-            { className: 'em-seg' },
-            segBtn(viewKind === 'detail', tt('view.detail'), function () {
-              setViewKind('detail');
-            }),
-            segBtn(viewKind === 'board', tt('view.board'), function () {
-              setViewKind('board');
-            }),
-            segBtn(viewKind === 'check', tt('view.health'), function () {
-              setViewKind('check');
-            }),
-          ),
-          viewKind === 'board'
+          displayed.length
             ? h(
-                'span',
-                { className: 'em-seg', style: { marginLeft: '8px' } },
-                segBtn(boardDim === 'group', tt('view.dimGroup'), function () {
-                  setBoardDim('group');
-                }),
-                segBtn(boardDim === 'tag', tt('view.dimTag'), function () {
-                  setBoardDim('tag');
+                'div',
+                { className: 'em-vars-list' },
+                displayed.map(function (it) {
+                  var e = entryOf(it.name);
+                  var tagNames = ((e && e.tags) || []).map(function (tid) {
+                    return tagNameById[tid] || tid;
+                  });
+                  return h(VarRowView, {
+                    key: it.name,
+                    item: it,
+                    showValues: isVarRevealed(it.name),
+                    onRevealToggle: toggleVarReveal,
+                    selected: selected[it.name] === true,
+                    onToggle: toggleSelect,
+                    onCopy: copyOne,
+                    tagNames: tagNames,
+                    note: (e && e.note) || '',
+                    changedAdded: !!(changes && changes.added && changes.added[it.name]),
+                    changedUpdated: !!(changes && changes.updated && changes.updated[it.name]),
+                    menuOpen: openMenu === it.name,
+                    onMenuToggle: function (nm) {
+                      setOpenMenu(function (cur) {
+                        return cur === nm ? null : nm;
+                      });
+                    },
+                    onMeta: function (target) {
+                      setOpenMenu(null);
+                      openMetaEditor(target);
+                    },
+                    onValue: function (target) {
+                      setOpenMenu(null);
+                      openValueEditor(target);
+                    },
+                  });
                 }),
               )
-            : null,
-          h(
-            'span',
-            { className: 'em-inline', style: { gap: '4px', marginLeft: '8px' } },
-            tt('sort.label'),
-            h(
-              'select',
-              {
-                className: 'em-select',
-                style: { width: 'auto' },
-                value: sortBy,
-                onChange: function (e) {
-                  setSortBy(e.target.value);
-                },
-              },
-              h('option', { value: 'name' }, tt('sort.name')),
-              h('option', { value: 'source' }, tt('sort.source')),
-              h('option', { value: 'group' }, tt('sort.group')),
-            ),
-          ),
-          h('span', { style: { flex: '1' } }),
-          viewKind === 'board' ? h('span', { className: 'em-hint' }, tt('board.hint')) : null,
-        );
-      }
-
-      function boardColumns() {
-        if (boardDim === 'tag') {
-          var tags = (meta.tags || []).slice().sort(function (a, b) {
-            return (a.order || 0) - (b.order || 0);
-          });
-          var cols = tags.map(function (t) {
-            return { id: t.id, name: t.name || t.id, color: t.color, items: [] };
-          });
-          var byId = {};
-          cols.forEach(function (c) {
-            byId[c.id] = c;
-          });
-          var untagged = { id: null, name: tt('group.untagged'), color: null, items: [] };
-          displayed.forEach(function (it) {
-            var e = entryOf(it.name);
-            var ts = (e && e.tags) || [];
-            var hit = false;
-            ts.forEach(function (tid) {
-              if (byId[tid]) {
-                byId[tid].items.push(it);
-                hit = true;
-              }
-            });
-            if (!hit) untagged.items.push(it);
-          });
-          if (untagged.items.length) cols.push(untagged);
-          return cols;
-        }
-        var groups = (meta.groups || []).slice().sort(function (a, b) {
-          return (a.order || 0) - (b.order || 0);
-        });
-        var gcols = groups.map(function (g) {
-          return { id: g.id, name: g.name || g.id, color: g.color, items: [] };
-        });
-        var gById = {};
-        gcols.forEach(function (c) {
-          gById[c.id] = c;
-        });
-        var ungrouped = { id: null, name: tt('group.ungrouped'), color: null, items: [] };
-        displayed.forEach(function (it) {
-          var e = entryOf(it.name);
-          var gid = e && e.group;
-          if (gid && gById[gid]) gById[gid].items.push(it);
-          else ungrouped.items.push(it);
-        });
-        if (ungrouped.items.length || !groups.length) gcols.push(ungrouped);
-        return gcols;
-      }
-
-      function renderKCard(it) {
-        var e = entryOf(it.name);
-        var tags = (e && e.tags) || [];
-        var tagNames = tags
-          .map(function (tid) {
-            return tagNameById[tid] || null;
-          })
-          .filter(Boolean);
-        return h(
-          'div',
-          {
-            key: it.name,
-            className: 'em-kcard',
-            title: tt('row.editMeta'),
-            onClick: function () {
-              openMetaEditor(it);
-            },
-          },
-          h(
-            'div',
-            { className: 'em-kcard-top' },
-            h('span', { className: 'em-name', title: it.name }, it.name),
-            it.sensitive
-              ? h(
-                  'span',
-                  { title: tt('row.locked'), style: { color: 'var(--dsw-alias-state-error-primary)', lineHeight: 0, flex: 'none' } },
-                  Icon('lock', 13),
-                )
-              : null,
-          ),
-          h(
-            'div',
-            { className: 'em-kcard-meta' },
-            h(
-              'span',
-              { className: 'em-badges' },
-              it.sources.map(function (s) {
-                return h('span', { key: s, className: 'em-badge ' + s, title: s }, tt('src.' + s));
-              }),
-            ),
-            tagNames.length
-              ? h(
-                  'span',
-                  { className: 'em-badges' },
-                  tagNames.map(function (n, i) {
-                    return h('span', { key: i, className: 'em-tag' }, n);
-                  }),
-                )
-              : null,
-          ),
-        );
-      }
-
-      function renderBoard() {
-        var cols = boardColumns();
-        if (!cols.length)
-          return h('div', { className: 'em-empty' }, h('b', null, boardDim === 'group' ? tt('groups.empty') : tt('tags.empty')));
-        return h(
-          'div',
-          { className: 'em-board' },
-          cols.map(function (c) {
-            var allOn =
-              c.items.length > 0 &&
-              c.items.every(function (it) {
-                return selected[it.name] === true;
-              });
-            return h(
-              'div',
-              { key: c.id === null ? '__none__' : c.id, className: 'em-kcol' },
-              h(
-                'div',
-                { className: 'em-kcol-head' },
-                c.color ? h('span', { className: 'em-dot', style: { background: c.color } }) : null,
-                h('span', { className: 'em-kcol-name' }, c.name),
-                h('span', { className: 'em-kcol-count' }, c.items.length),
-                h(
-                  'span',
-                  { className: 'em-kcol-actions' },
-                  h(
-                    'button',
-                    {
-                      className: 'em-icon-btn',
-                      title: tt('board.copyKey'),
-                      disabled: c.items.length === 0,
-                      onClick: function () {
-                        doCopy(c.items, false);
-                      },
-                    },
-                    Icon('copy', 13),
-                  ),
-                  h(
-                    'button',
-                    {
-                      className: 'em-icon-btn',
-                      title: tt('board.copyKV'),
-                      disabled: c.items.length === 0,
-                      onClick: function () {
-                        doCopy(c.items, true);
-                      },
-                    },
-                    Icon('copy', 13),
-                  ),
-                  h(
-                    'button',
-                    {
-                      className: 'em-icon-btn',
-                      title: allOn ? tt('board.unselect') : tt('board.select'),
-                      disabled: c.items.length === 0,
-                      onClick: function () {
-                        selectMany(c.items, !allOn);
-                      },
-                    },
-                    Icon(allOn ? 'check' : 'plus', 13),
-                  ),
-                ),
-              ),
-              h(
-                'div',
-                { className: 'em-kcol-body' },
-                c.items.length ? c.items.map(renderKCard) : h('div', { className: 'em-kcol-empty' }, tt('empty.title')),
-              ),
-            );
-          }),
-        );
-      }
-
-      function renderHealth() {
-        var cats = [
-          ['empty', tt('health.empty'), health.empty, 'var(--dsw-alias-state-warn-primary)'],
-          ['long', tt('health.long'), health.long, 'var(--dsw-alias-state-warn-primary)'],
-          ['dup', tt('health.dup'), health.dup, 'var(--dsw-alias-brand-primary)'],
-          ['sensitive', tt('health.sensitive'), health.sensitive, 'var(--dsw-alias-state-error-primary)'],
-        ];
-        var reasons = {};
-        function mark(list, key) {
-          list.forEach(function (it) {
-            (reasons[it.name] = reasons[it.name] || []).push(key);
-          });
-        }
-        mark(health.empty, 'empty');
-        mark(health.long, 'long');
-        mark(health.dup, 'dup');
-        mark(health.sensitive, 'sensitive');
-        var visible = displayed.filter(function (it) {
-          return healthFilter === 'all' ? !!reasons[it.name] : (reasons[it.name] || []).indexOf(healthFilter) !== -1;
-        });
-        var chips = [
-          h(
-            'button',
-            {
-              key: 'all',
-              className: 'em-fchip' + (healthFilter === 'all' ? ' on' : ''),
-              onClick: function () {
-                setHealthFilter('all');
-              },
-            },
-            h('span', { className: 'em-fname' }, tt('health.all')),
-            h('span', { className: 'em-fcount' }, Object.keys(reasons).length),
-          ),
-        ];
-        cats.forEach(function (c) {
-          chips.push(
-            h(
-              'button',
-              {
-                key: c[0],
-                className: 'em-fchip' + (healthFilter === c[0] ? ' on' : ''),
-                onClick: function () {
-                  setHealthFilter(c[0]);
-                },
-              },
-              h('span', { className: 'em-dot', style: { background: c[3] } }),
-              h('span', { className: 'em-fname' }, c[1]),
-              h('span', { className: 'em-fcount' }, c[2].length),
-            ),
-          );
-        });
-        var rows = visible.map(function (it) {
-          var rs = (reasons[it.name] || []).map(function (k) {
-            var lab =
-              k === 'empty'
-                ? tt('health.empty')
-                : k === 'long'
-                  ? tt('health.long')
-                  : k === 'dup'
-                    ? tt('health.dup')
-                    : tt('health.sensitive');
-            return h('span', { key: k, className: 'em-tag' }, lab);
-          });
-          var dupN = health.valCount[it.value] || 1;
-          return h(
-            'div',
-            {
-              key: it.name,
-              className: 'em-row',
-              style: { cursor: 'pointer' },
-              title: tt('row.editMeta'),
-              onClick: function () {
-                openMetaEditor(it);
-              },
-            },
-            h('span', { className: 'em-name', title: it.name }, it.name),
-            h('span', { className: 'em-badges' }, rs),
-            it.sensitive
-              ? h(
-                  'span',
-                  { title: tt('row.locked'), style: { color: 'var(--dsw-alias-state-error-primary)', lineHeight: 0, flex: 'none' } },
-                  Icon('lock', 13),
-                )
-              : null,
-            h('span', { className: 'em-val' }, dupN > 1 ? tt('health.dupDetail', { count: dupN }) : ''),
-            h(
-              'span',
-              { className: 'em-badges' },
-              it.sources.map(function (s) {
-                return h('span', { key: s, className: 'em-badge ' + s }, tt('src.' + s));
-              }),
-            ),
-          );
-        });
-        return h(
-          'div',
-          { className: 'em-card', style: { padding: '0 0 8px' } },
-          h(
-            'div',
-            { className: 'em-card-head' },
-            h('span', { className: 'em-card-name' }, tt('health.title')),
-            h('span', { className: 'em-card-count' }, tt('health.thresholdHint', { n: LONG_THRESHOLD })),
-          ),
-          h('div', { className: 'em-fchips', style: { padding: '8px 12px' } }, chips),
-          visible.length ? rows : h('div', { className: 'em-empty' }, tt('health.none')),
+            : h('div', { className: 'em-empty' }, h('b', null, tt('empty.title')), tt('empty.body')),
         );
       }
 
       function renderBody() {
-        if (loading) return h('div', { className: 'em-empty' }, tt('loading'));
+        // 已有数据时刷新不清空列表；仅首次加载（items 为空）显示与卡片等高的骨架占位，避免加载完跳动。
+        if (loading && items.length === 0) return renderLoadingSkeleton();
         if (error)
           return h(
             'div',
             { className: 'em-empty' },
             h('b', null, tt('error.load', { msg: error })),
-            h('button', { className: 'em-btn', onClick: load }, tt('toolbar.refresh')),
+            h(
+              'button',
+              {
+                className: 'em-btn',
+                onClick: function () {
+                  load(true);
+                },
+              },
+              tt('toolbar.refresh'),
+            ),
           );
-        if (!filtered.length) return h('div', { className: 'em-empty' }, h('b', null, tt('empty.title')), tt('empty.body'));
-        if (viewKind === 'board') return renderBoard();
-        if (viewKind === 'check') return renderHealth();
-        return renderVarsCard();
+        if (viewKind === 'vars') return renderVarsList();
+        if (viewKind === 'profiles') return renderProfiles();
+        return h('div', { className: 'em-empty' }, tt('profiles.empty'));
       }
 
-      var subtitle = tt('panel.subtitle', { count: items.length, groups: (meta.groups || []).length, tags: (meta.tags || []).length });
+      var subtitle =
+        viewKind === 'vars'
+          ? tt('panel.subtitle', {
+              count: items.length,
+              groups: (meta.groups || []).length,
+              tags: (meta.tags || []).length,
+              profiles: (meta.profiles || []).length,
+            })
+          : tt('panel.profileSubtitle', {
+              profiles: (meta.profiles || []).length,
+            });
+
+      var changeKey =
+        changes && Object.keys(changes.added).length + Object.keys(changes.updated).length + changes.removed.length > 0
+          ? Object.keys(changes.added).length + ':' + Object.keys(changes.updated).length + ':' + changes.removed.length
+          : null;
+      var activeNotices = [];
+      if (data && data.unsupported && !dismissedNotices.unsupported) {
+        activeNotices.push({ id: 'unsupported', text: tt('unsupported'), warn: true });
+      }
+      if (data && data.degraded && !dismissedNotices.degraded) {
+        activeNotices.push({ id: 'degraded', text: tt('degraded'), warn: true });
+      }
+      if (changeKey && dismissedNotices.change !== changeKey) {
+        activeNotices.push({
+          id: 'change',
+          key: changeKey,
+          text: tt('change.banner', {
+            added: Object.keys(changes.added).length,
+            updated: Object.keys(changes.updated).length,
+            removed: changes.removed.length,
+          }),
+          warn: false,
+        });
+      }
 
       return h(
         'div',
@@ -2478,108 +3592,255 @@
           { className: 'em-toolbar' },
           h(
             'div',
-            { style: { display: 'flex', flexDirection: 'column' } },
-            h('span', { className: 'em-title' }, tt('panel.title')),
-            h('span', { className: 'em-sub' }, subtitle),
+            { className: 'em-toolbar-row' },
+            h(
+              'div',
+              { className: 'em-toolbar-head' },
+              h(
+                'div',
+                { className: 'em-baseline' },
+                h('span', { className: 'em-title' }, tt('panel.title')),
+                h('span', { className: 'em-sub' }, subtitle),
+              ),
+            ),
+            h(
+              'label',
+              { className: 'em-search' },
+              Icon('tag', 14),
+              h('input', {
+                value: query,
+                placeholder: tt('toolbar.search'),
+                'aria-label': tt('toolbar.search'),
+                onChange: function (e) {
+                  setQuery(e.target.value);
+                },
+              }),
+            ),
           ),
           h(
-            'label',
-            { className: 'em-search' },
-            Icon('tag', 14),
-            h('input', {
-              value: query,
-              placeholder: tt('toolbar.search'),
-              onChange: function (e) {
-                setQuery(e.target.value);
-              },
-            }),
-          ),
-          h(
-            'button',
-            {
-              className: 'em-btn',
-              onClick: function () {
-                setShowValues(!showValues);
-              },
-            },
-            Icon(showValues ? 'eyeOff' : 'eye', 14),
-            showValues ? tt('toolbar.hideValues') : tt('toolbar.showValues'),
-          ),
-          h('button', { className: 'em-btn icon', title: tt('toolbar.refresh'), onClick: load }, Icon('refresh', 15)),
-          h(
-            'button',
-            {
-              className: 'em-btn primary',
-              onClick: function () {
-                openValueEditor(null);
-              },
-            },
-            Icon('plus', 14),
-            tt('toolbar.new'),
-          ),
-          h(
-            'button',
-            {
-              className: 'em-btn',
-              onClick: function () {
-                setDialog({ type: 'export' });
-              },
-            },
-            Icon('download', 14),
-            tt('toolbar.export'),
-          ),
-          h(
-            'button',
-            {
-              className: 'em-btn',
-              onClick: function () {
-                setDialog({ type: 'importPick' });
-              },
-            },
-            Icon('upload', 14),
-            tt('toolbar.import'),
-          ),
-          h(
-            'button',
-            {
-              className: 'em-btn icon',
-              title: tt('toolbar.backups'),
-              onClick: function () {
-                setDialog({ type: 'backups', items: null });
-                callApi('listBackups').then(function (r) {
-                  setDialog({ type: 'backups', items: (r && r.items) || [] });
-                });
-              },
-            },
-            Icon('history', 15),
+            'div',
+            { className: 'em-toolbar-row em-toolbar-row2' },
+            h(
+              'div',
+              { className: 'em-seg', role: 'group', 'aria-label': tt('profiles.title') },
+              h(
+                'button',
+                {
+                  type: 'button',
+                  className: 'em-seg-btn' + (viewKind === 'profiles' && !flatView ? ' on' : ''),
+                  'aria-pressed': viewKind === 'profiles' && !flatView ? 'true' : 'false',
+                  onClick: function () {
+                    setViewKind('profiles');
+                    setFlatView(false);
+                  },
+                },
+                tt('profiles.board'),
+              ),
+              h(
+                'button',
+                {
+                  type: 'button',
+                  className: 'em-seg-btn' + (viewKind === 'profiles' && flatView ? ' on' : ''),
+                  'aria-pressed': viewKind === 'profiles' && flatView ? 'true' : 'false',
+                  onClick: function () {
+                    setViewKind('profiles');
+                    setFlatView(true);
+                  },
+                },
+                tt('profiles.flat'),
+              ),
+              h(
+                'button',
+                {
+                  type: 'button',
+                  className: 'em-seg-btn' + (viewKind === 'vars' ? ' on' : ''),
+                  'aria-pressed': viewKind === 'vars' ? 'true' : 'false',
+                  onClick: function () {
+                    setSelectedProfileId(null);
+                    setViewKind('vars');
+                  },
+                },
+                tt('view.vars'),
+              ),
+            ),
+            h(
+              'div',
+              { className: 'em-toolbar-end' },
+              h(
+                'button',
+                {
+                  className: 'em-btn icon' + (showValues ? ' active' : ''),
+                  type: 'button',
+                  title: showValues ? tt('toolbar.hideValues') : tt('toolbar.showValues'),
+                  'aria-label': showValues ? tt('toolbar.hideValues') : tt('toolbar.showValues'),
+                  'aria-pressed': showValues ? 'true' : 'false',
+                  onClick: function () {
+                    setShowValues(function (v) {
+                      return !v;
+                    });
+                  },
+                },
+                Icon(showValues ? 'eyeOff' : 'eye', 15),
+              ),
+              h(
+                'button',
+                {
+                  className: 'em-btn icon',
+                  type: 'button',
+                  title: tt('toolbar.refresh'),
+                  'aria-label': tt('toolbar.refresh'),
+                  disabled: loading,
+                  onClick: function () {
+                    load(true);
+                  },
+                },
+                Icon('refresh', 15, { style: loading ? { animation: 'em-spin .9s linear infinite' } : null }),
+              ),
+              h(
+                'div',
+                { className: 'em-toolbar-more' },
+                h(
+                  'button',
+                  {
+                    className: 'em-btn icon',
+                    type: 'button',
+                    title: tt('toolbar.more'),
+                    'aria-label': tt('toolbar.more'),
+                    'aria-haspopup': 'menu',
+                    'aria-expanded': openOverflow ? 'true' : 'false',
+                    onClick: function () {
+                      setOpenOverflow(!openOverflow);
+                    },
+                  },
+                  Icon('more', 16),
+                ),
+                openOverflow
+                  ? h(
+                      'div',
+                      { className: 'em-overflow-menu', role: 'menu' },
+                      h(
+                        'button',
+                        {
+                          className: 'em-overflow-item',
+                          role: 'menuitem',
+                          onClick: function () {
+                            setOpenOverflow(false);
+                            setDialog({ type: 'quickAdd', draft: { text: '', profileId: '' } });
+                          },
+                        },
+                        Icon('plus', 14),
+                        h('span', null, tt('quickadd.title')),
+                      ),
+                      h(
+                        'button',
+                        {
+                          className: 'em-overflow-item',
+                          role: 'menuitem',
+                          onClick: function () {
+                            setOpenOverflow(false);
+                            generateProfilesFromGroups();
+                          },
+                        },
+                        Icon('layers', 14),
+                        h('span', null, tt('profiles.fromGroups')),
+                      ),
+                      h('div', { className: 'em-overflow-sep', role: 'separator' }),
+                      h(
+                        'button',
+                        {
+                          className: 'em-overflow-item',
+                          role: 'menuitem',
+                          onClick: function () {
+                            setOpenOverflow(false);
+                            setDialog({ type: 'export' });
+                          },
+                        },
+                        Icon('download', 14),
+                        h('span', null, tt('toolbar.export')),
+                      ),
+                      h(
+                        'button',
+                        {
+                          className: 'em-overflow-item',
+                          role: 'menuitem',
+                          onClick: function () {
+                            setOpenOverflow(false);
+                            setDialog({ type: 'importPick' });
+                          },
+                        },
+                        Icon('upload', 14),
+                        h('span', null, tt('toolbar.import')),
+                      ),
+                      h(
+                        'button',
+                        {
+                          className: 'em-overflow-item',
+                          role: 'menuitem',
+                          onClick: function () {
+                            setOpenOverflow(false);
+                            setDialog({ type: 'backups', items: null });
+                            callApi('listBackups').then(function (r) {
+                              setDialog({ type: 'backups', items: (r && r.items) || [] });
+                            });
+                          },
+                        },
+                        Icon('history', 14),
+                        h('span', null, tt('toolbar.backupsFull')),
+                      ),
+                    )
+                  : null,
+              ),
+              h(
+                'button',
+                {
+                  className: 'em-btn primary',
+                  type: 'button',
+                  onClick: function () {
+                    setViewKind('profiles');
+                    openProfileEditor(null);
+                  },
+                },
+                Icon('plus', 14),
+                tt('profiles.new'),
+              ),
+            ),
           ),
         ),
-        renderViewBar(),
-        renderFilters(),
-        renderActionBar(),
-        data && data.unsupported
-          ? h(
-              'div',
-              { className: 'em-hint', style: { padding: '0 16px 6px', color: 'var(--dsw-alias-state-warn-primary)' } },
-              tt('unsupported'),
-            )
-          : null,
-        changes && Object.keys(changes.added).length + Object.keys(changes.updated).length + changes.removed.length > 0
-          ? h(
-              'div',
-              { className: 'em-hint', style: { padding: '0 16px 6px' } },
-              tt('change.banner', {
-                added: Object.keys(changes.added).length,
-                updated: Object.keys(changes.updated).length,
-                removed: changes.removed.length,
-              }),
-            )
-          : null,
         h(
           'div',
           { className: 'em-scroll', ref: scrollRef, style: scrollH ? { height: scrollH + 'px', maxHeight: scrollH + 'px' } : null },
           renderBody(),
         ),
+        activeNotices.length
+          ? h(
+              'div',
+              { className: 'em-notices', role: 'status', 'aria-live': 'polite' },
+              activeNotices.map(function (n) {
+                return h(
+                  'div',
+                  { key: n.id, className: 'em-notice' + (n.warn ? ' warn' : '') },
+                  h('span', null, n.text),
+                  h(
+                    'button',
+                    {
+                      className: 'em-icon-btn',
+                      type: 'button',
+                      title: tt('common.close'),
+                      'aria-label': tt('common.close'),
+                      onClick: function () {
+                        setDismissedNotices(function (cur) {
+                          var patch = {};
+                          patch[n.id] = n.key || true;
+                          return Object.assign({}, cur, patch);
+                        });
+                      },
+                    },
+                    Icon('close', 13),
+                  ),
+                );
+              }),
+            )
+          : null,
         dialog ? safeDialog() : null,
         toast ? h('div', { className: 'em-toast' + (toast.error ? ' error' : '') }, toast.msg) : null,
       );
@@ -2721,7 +3982,9 @@
                   'button',
                   {
                     className: 'em-btn icon',
+                    type: 'button',
                     title: tt('gt.moveUp'),
+                    'aria-label': tt('gt.moveUp'),
                     disabled: idx === 0,
                     onClick: function () {
                       moveGroupTag(kind, f.id, -1);
@@ -2733,7 +3996,9 @@
                   'button',
                   {
                     className: 'em-btn icon',
+                    type: 'button',
                     title: tt('gt.moveDown'),
+                    'aria-label': tt('gt.moveDown'),
                     disabled: idx === list.length - 1,
                     onClick: function () {
                       moveGroupTag(kind, f.id, 1);
@@ -2745,7 +4010,9 @@
                   'button',
                   {
                     className: 'em-btn icon',
+                    type: 'button',
                     title: kind === 'group' ? tt('group.edit') : tt('tag.edit'),
+                    'aria-label': kind === 'group' ? tt('group.edit') : tt('tag.edit'),
                     onClick: function () {
                       openGroupTagEdit(kind, { id: f.id, name: f.name, color: f.color });
                     },
@@ -2756,7 +4023,9 @@
                   'button',
                   {
                     className: 'em-btn icon danger',
+                    type: 'button',
                     title: tt('gt.delete'),
+                    'aria-label': tt('gt.delete'),
                     onClick: function () {
                       if (
                         window.confirm(
@@ -2888,6 +4157,2452 @@
         );
       }
 
+      function renderProfiles() {
+        if (selectedProfileId) {
+          var sp = profilesList().filter(function (x) {
+            return String(x.id) === String(selectedProfileId);
+          })[0];
+          if (sp && profileDraft) return renderProfileDetail(sp, profileDraft);
+        }
+        var q = String(debouncedQuery || '')
+          .trim()
+          .toLowerCase();
+        var list = profilesList().filter(function (p) {
+          if (!q) return true;
+          var hay = [
+            p.name,
+            p.purpose || '',
+            (p.tags || []).join(' '),
+            (p.vars || [])
+              .map(function (v) {
+                return v.name + ' ' + (v.purpose || '');
+              })
+              .join(' '),
+          ]
+            .join('\n')
+            .toLowerCase();
+          return hay.indexOf(q) !== -1;
+        });
+        var cards = list.map(function (p) {
+          var presentCount = 0;
+          var subGroups = {};
+          var subOrder = [];
+          (p.vars || []).forEach(function (v) {
+            var sg = (v.group && String(v.group).trim()) || '未分组';
+            if (!subGroups[sg]) {
+              subGroups[sg] = [];
+              subOrder.push(sg);
+            }
+            subGroups[sg].push(v);
+          });
+          var rows = [];
+          subOrder.forEach(function (sg) {
+            rows.push(
+              h('div', { key: 'sg:' + sg, className: 'em-hint', style: { padding: '6px 12px 0', fontWeight: 600 } }, '子组 · ' + sg),
+            );
+            subGroups[sg].forEach(function (v) {
+              var it = findItem(v.name);
+              if (it) presentCount += 1;
+              rows.push(
+                h(
+                  'div',
+                  { key: v.name, className: 'em-row', style: { flexWrap: 'wrap' } },
+                  h('span', { className: 'em-tag' + '', title: it ? tt('profiles.present') : tt('profiles.absent') }, it ? '●' : '○'),
+                  h(
+                    'span',
+                    {
+                      className: 'em-input',
+                      style: { flex: '1 1 160px', border: 0, background: 'transparent', fontFamily: 'ui-monospace,monospace' },
+                    },
+                    v.name,
+                  ),
+                  h('span', { className: 'em-tag' }, v.required ? tt('profiles.required') : tt('profiles.optional')),
+                  h('span', { className: 'em-hint', style: { flex: '2 1 200px' } }, v.purpose || ''),
+                ),
+              );
+            });
+          });
+          var missing = (p.vars || []).length - presentCount;
+          var totalVars = (p.vars || []).length;
+          var pct = Math.round((presentCount / (totalVars || 1)) * 100);
+          var tagLabels = (p.tags || []).map(function (t) {
+            return '#' + t;
+          });
+          var subLabels = subOrder.map(function (sg) {
+            return sg + ' ×' + subGroups[sg].length;
+          });
+          var bookPages = [];
+          for (var bn = 1; bn <= 4; bn++) {
+            var bAng = 24 * Math.pow(0.7, bn);
+            var bGap = 24 * Math.pow(0.7, bn - 1) - bAng;
+            var bWidths = bn === 1 ? [92, 78, 85, 64, 80] : [88, 95, 70, 90, 76, 84];
+            var bLines = bWidths.map(function (w, idx) {
+              return h('div', { key: idx, className: 'em-book-pline', style: { width: w + '%' } });
+            });
+            if (bn === 1) bLines.unshift(h('div', { key: 'hd', className: 'em-book-phead' }));
+            bookPages.push(
+              h(
+                'div',
+                {
+                  key: 'bp' + bn,
+                  'aria-hidden': true,
+                  className: 'em-book-page em-book-layer',
+                  style: {
+                    '--em-angle': -bAng + 'deg',
+                    '--em-z': (5 - bn) * 0.6 + 'px',
+                    '--em-d-open': 28 * bn + 'ms',
+                    '--em-d-rest': 28 * (4 - bn) + 'ms',
+                    '--em-shade-open': String(Math.min(1, bGap / 6) * Math.max(0, 1 - bGap / 30)),
+                  },
+                },
+                h('div', { className: 'em-book-pcontent' }, bLines),
+                h('div', { className: 'em-book-shade' }),
+              ),
+            );
+          }
+          var bookLayers = [
+            h('div', { key: 'sh-rc', 'aria-hidden': true, className: 'em-book-shadow em-book-sh-rc' }),
+            h('div', { key: 'sh-ra', 'aria-hidden': true, className: 'em-book-shadow em-book-sh-ra' }),
+            h('div', { key: 'sh-oc', 'aria-hidden': true, className: 'em-book-shadow em-book-sh-oc' }),
+            h('div', { key: 'sh-oa', 'aria-hidden': true, className: 'em-book-shadow em-book-sh-oa' }),
+            h('div', { key: 'back', 'aria-hidden': true, className: 'em-book-back' }),
+          ].concat(bookPages);
+          return h(
+            'div',
+            { key: p.id, className: 'em-book' },
+            bookLayers,
+            h(
+              'div',
+              {
+                className: 'em-book-cover em-book-layer',
+                role: 'button',
+                tabIndex: 0,
+                'aria-label': p.name + ' · ' + tt('profiles.open'),
+                title: tt('profiles.open'),
+                style: { '--em-angle': '-24deg', '--em-z': '3px', '--em-d-open': '0ms', '--em-d-rest': '112ms' },
+                onClick: function () {
+                  openProfileDetail(p);
+                },
+                onKeyDown: function (e) {
+                  if (e && (e.key === 'Enter' || e.key === ' ')) {
+                    e.preventDefault();
+                    openProfileDetail(p);
+                  }
+                },
+              },
+              h(
+                'div',
+                { className: 'em-pcard-top' },
+                h('span', { className: 'em-pcard-name', title: p.name }, p.name),
+                h(
+                  'span',
+                  { className: 'em-pcard-status' },
+                  h(
+                    'div',
+                    { className: 'em-track', role: 'progressbar', 'aria-valuenow': pct, 'aria-valuemin': 0, 'aria-valuemax': 100 },
+                    h('div', {
+                      className: 'em-track-fill',
+                      style: { width: pct + '%' },
+                    }),
+                  ),
+                  h('span', { className: 'em-hint em-count' }, presentCount + '/' + totalVars),
+                ),
+              ),
+              h(
+                'div',
+                { className: 'em-pcard-body' },
+                h('div', { className: 'em-chips' }, renderCollapsedChips(tagLabels, 3, 'ptag:' + p.id)),
+                h('div', { className: 'em-pcard-purpose', title: p.purpose || '' }, p.purpose || ''),
+              ),
+              h(
+                'div',
+                { className: 'em-pcard-meta' },
+                h('div', { className: 'em-chips' }, renderCollapsedChips(subLabels, 2, 'psub:' + p.id)),
+                h(
+                  'span',
+                  { className: 'em-hint em-num', style: { visibility: missing ? 'visible' : 'hidden' } },
+                  missing ? tt('profiles.missing', { count: missing }) : '0',
+                ),
+              ),
+              h(
+                'div',
+                { className: 'em-pcard-foot' },
+                h(
+                  'button',
+                  {
+                    className: 'em-btn primary',
+                    type: 'button',
+                    onClick: function (e) {
+                      e.stopPropagation();
+                      copyProfileAgent(p);
+                    },
+                  },
+                  Icon('copy', 13),
+                  tt('profiles.copyAgent'),
+                ),
+                h(
+                  'button',
+                  {
+                    className: 'em-btn icon',
+                    type: 'button',
+                    title: tt('profiles.copyEnv'),
+                    'aria-label': tt('profiles.copyEnv'),
+                    onClick: function (e) {
+                      e.stopPropagation();
+                      copyProfileEnv(p);
+                    },
+                  },
+                  Icon('download', 14),
+                ),
+                h(
+                  'button',
+                  {
+                    className: 'em-btn icon',
+                    type: 'button',
+                    title: tt('profiles.inject'),
+                    'aria-label': tt('profiles.inject'),
+                    onClick: function (e) {
+                      e.stopPropagation();
+                      injectProfile(p);
+                    },
+                  },
+                  Icon('layers', 14),
+                ),
+              ),
+            ),
+          );
+        });
+        return h(
+          'div',
+          { className: 'em-profiles-wrap em-cq' },
+          h(
+            'div',
+            { className: 'em-nlbar' },
+            h('input', {
+              className: 'em-input',
+              style: { flex: '1 1 240px' },
+              value: nlText,
+              placeholder: tt('profiles.nlPlaceholder'),
+              'aria-label': tt('profiles.nlPlaceholder'),
+              onChange: function (e) {
+                setNlText(e.target.value);
+              },
+              onKeyDown: function (e) {
+                if (e.key === 'Enter' && nlText.trim()) {
+                  openProfileEditor(null, draftFromDescription(nlText));
+                  setNlText('');
+                }
+              },
+            }),
+            h(
+              'button',
+              {
+                className: 'em-btn',
+                type: 'button',
+                onClick: function () {
+                  if (nlText.trim()) {
+                    openProfileEditor(null, draftFromDescription(nlText));
+                    setNlText('');
+                  }
+                },
+              },
+              tt('profiles.nlDraft'),
+            ),
+          ),
+          list.length
+            ? flatView
+              ? renderProfilesFlat(list)
+              : h('div', { className: 'em-pgrid' }, cards)
+            : h('div', { className: 'em-empty' }, tt('profiles.empty')),
+        );
+      }
+
+      function renderProfilesFlat(list) {
+        return h(
+          'div',
+          { className: 'em-pane em-cq' },
+          list.map(function (p) {
+            var grouped = groupVarsBySubgroup(p.vars);
+            var present = 0;
+            (p.vars || []).forEach(function (v) {
+              if (findItem(v.name)) present += 1;
+            });
+            var tagLabels = (p.tags || []).map(function (t) {
+              return '#' + t;
+            });
+            var blocks = grouped.order.map(function (sg) {
+              var vars = grouped.map[sg];
+              var sgPresent = 0;
+              vars.forEach(function (v) {
+                if (findItem(v.name)) sgPresent += 1;
+              });
+              return h(
+                'div',
+                { key: sg, className: 'em-subprof' },
+                h(
+                  'div',
+                  { className: 'em-subprof-head' },
+                  h('span', { className: 'em-card-name' }, sg || '未分组'),
+                  h('span', { className: 'em-card-count em-count' }, sgPresent + '/' + vars.length),
+                  h(
+                    'div',
+                    { className: 'em-head-actions' },
+                    h(
+                      'button',
+                      {
+                        className: 'em-btn icon',
+                        type: 'button',
+                        title: tt('profiles.copyAgent'),
+                        'aria-label': tt('profiles.copyAgent'),
+                        onClick: function () {
+                          copySubgroup(p, sg);
+                        },
+                      },
+                      Icon('copy', 13),
+                    ),
+                    h(
+                      'button',
+                      {
+                        className: 'em-btn icon',
+                        type: 'button',
+                        title: tt('profiles.inject'),
+                        'aria-label': tt('profiles.inject'),
+                        onClick: function () {
+                          injectSubgroup(p, sg);
+                        },
+                      },
+                      Icon('layers', 13),
+                    ),
+                  ),
+                ),
+                h(
+                  'div',
+                  null,
+                  vars.map(function (v) {
+                    var it = findItem(v.name);
+                    var rev = isVarRevealed(v.name);
+                    var valDisplay = !it ? tt('profiles.absent') : rev ? valueTextOf(it.value) : maskValue(it.value);
+                    return h(
+                      'div',
+                      { key: v.name, className: 'em-flat-row' },
+                      h('span', {
+                        className: 'em-dot ' + (it ? 'ok' : 'miss'),
+                        title: it ? tt('profiles.present') : tt('profiles.absent'),
+                      }),
+                      h(
+                        'span',
+                        {
+                          title: v.name,
+                          style: {
+                            fontFamily: 'ui-monospace,SFMono-Regular,Menlo,Consolas,monospace',
+                            minWidth: 0,
+                            overflow: 'hidden',
+                            textOverflow: 'ellipsis',
+                            whiteSpace: 'nowrap',
+                          },
+                        },
+                        v.name,
+                      ),
+                      h(
+                        'button',
+                        {
+                          className: 'em-val-btn em-flat-val',
+                          type: 'button',
+                          disabled: !it,
+                          title: !it
+                            ? tt('profiles.absent')
+                            : rev
+                              ? tt('row.copyKV') + ' · ' + valueTextOf(it.value)
+                              : tt('toast.showFirst'),
+                          onClick: function () {
+                            if (it) copyOne(it, true);
+                          },
+                        },
+                        valDisplay,
+                      ),
+                      h('span', { className: 'em-tagplain' }, v.required ? tt('profiles.required') : tt('profiles.optional')),
+                      h('span', { className: 'em-hint em-flat-purpose', title: v.purpose || '' }, v.purpose || ''),
+                      h(
+                        'button',
+                        {
+                          className: 'em-icon-btn',
+                          type: 'button',
+                          disabled: !it,
+                          title: rev ? tt('row.hide') : tt('row.reveal'),
+                          'aria-label': rev ? tt('row.hide') : tt('row.reveal'),
+                          'aria-pressed': rev ? 'true' : 'false',
+                          onClick: function () {
+                            if (it) toggleVarReveal(v.name);
+                          },
+                        },
+                        Icon(rev ? 'eyeOff' : 'eye', 13),
+                      ),
+                      h(
+                        'button',
+                        {
+                          className: 'em-icon-btn',
+                          type: 'button',
+                          disabled: !it,
+                          title: tt('row.copyKV'),
+                          'aria-label': tt('row.copyKV'),
+                          onClick: function () {
+                            if (it) copyOne(it, true);
+                          },
+                        },
+                        Icon('copy', 13),
+                      ),
+                    );
+                  }),
+                ),
+              );
+            });
+            return h(
+              'div',
+              { key: p.id, className: 'em-section-bare' },
+              h(
+                'div',
+                { className: 'em-card-head' },
+                h('span', { className: 'em-card-name' }, p.name),
+                h('span', { className: 'em-card-count em-count' }, present + '/' + (p.vars || []).length),
+                h('div', { className: 'em-chips' }, renderCollapsedChips(tagLabels, 3, 'ftag:' + p.id)),
+                h(
+                  'div',
+                  { className: 'em-head-actions' },
+                  h(
+                    'button',
+                    {
+                      className: 'em-btn',
+                      type: 'button',
+                      onClick: function () {
+                        copyProfileAgent(p);
+                      },
+                    },
+                    Icon('copy', 13),
+                    tt('profiles.copyAgent'),
+                  ),
+                  h(
+                    'button',
+                    {
+                      className: 'em-btn icon',
+                      type: 'button',
+                      title: tt('profiles.inject'),
+                      'aria-label': tt('profiles.inject'),
+                      onClick: function () {
+                        injectProfile(p);
+                      },
+                    },
+                    Icon('layers', 14),
+                  ),
+                  h(
+                    'button',
+                    {
+                      className: 'em-btn icon',
+                      type: 'button',
+                      title: tt('profiles.open'),
+                      'aria-label': tt('profiles.open'),
+                      onClick: function () {
+                        openProfileDetail(p);
+                      },
+                    },
+                    Icon('pencil', 14),
+                  ),
+                ),
+              ),
+              p.purpose ? h('div', { className: 'em-hint' }, p.purpose) : null,
+              blocks,
+            );
+          }),
+        );
+      }
+
+      function renderProfileDetail(p, d) {
+        function setDraft(patch) {
+          setProfileDraft(Object.assign({}, d, patch));
+        }
+        function setVarAt(i, patch) {
+          setProfileDraft(
+            Object.assign({}, d, {
+              vars: (d.vars || []).map(function (v, idx) {
+                return idx === i ? Object.assign({}, v, patch) : v;
+              }),
+            }),
+          );
+        }
+        var have = {};
+        (d.vars || []).forEach(function (v) {
+          have[String(v.name || '').toUpperCase()] = true;
+        });
+        var presentCount = 0;
+        (d.vars || []).forEach(function (v) {
+          if (v.name && findItem(v.name)) presentCount += 1;
+        });
+        var grouped = groupVarsBySubgroup(d.vars);
+        function renameSubgroup(oldKey, newVal) {
+          setDraft({
+            vars: (d.vars || []).map(function (v) {
+              return (v.group || '') === oldKey ? Object.assign({}, v, { group: newVal }) : v;
+            }),
+          });
+        }
+        var totalVarsCount = (d.vars || []).filter(function (v) {
+          return v.name;
+        }).length;
+        var profilePct = Math.round((presentCount / (totalVarsCount || 1)) * 100);
+        var profileTags = String(d.tagsText || '')
+          .split(/[,，、\s]+/)
+          .map(function (t) {
+            return t.trim();
+          })
+          .filter(Boolean)
+          .map(function (t) {
+            return '#' + t;
+          });
+
+        function openInfoDialog() {
+          setDialog({
+            type: 'profileInfo',
+            profileId: p.id,
+            draft: { name: d.name, tagsText: d.tagsText, purpose: d.purpose, prompt: d.prompt },
+          });
+        }
+
+        function openSubgroupDialog(sgKey, seedVars, startMode) {
+          var rows = seedVars
+            ? seedVars.slice()
+            : (grouped.map[sgKey] || []).map(function (v) {
+                return Object.assign({}, v);
+              });
+          if (!rows.length) rows = [{ name: '', required: true, purpose: '', group: sgKey, value: '' }];
+          setDialog({
+            type: 'subgroupEdit',
+            profileId: p.id,
+            origKey: sgKey,
+            name: sgKey,
+            vars: rows,
+            isNew: !!seedVars,
+            mode: seedVars ? 'edit' : startMode || 'view',
+          });
+        }
+
+        function addExistingVar(nm) {
+          if (!nm) return;
+          var nextDraft = Object.assign({}, d, {
+            vars: (d.vars || []).concat([{ name: nm, required: true, purpose: '', group: '', value: '' }]),
+          });
+          setProfileDraft(nextDraft);
+          if (!flatView) {
+            saveProfileDraft(nextDraft, function (saved) {
+              setProfileDraft(profileToDraft(saved));
+            });
+          }
+        }
+
+        function handleNewSubgroup() {
+          var taken = {};
+          (d.vars || []).forEach(function (v) {
+            taken[(v.group || '').trim()] = true;
+          });
+          var nm = '新子组';
+          var k = 2;
+          while (taken[nm]) nm = '新子组' + k++;
+          if (flatView) {
+            setDraft({ vars: (d.vars || []).concat([{ name: '', required: true, purpose: '', group: nm, value: '' }]) });
+          } else {
+            openSubgroupDialog(nm, [{ name: '', required: true, purpose: '', group: nm, value: '' }]);
+          }
+        }
+
+        function renderSubgroupBoardCards() {
+          if (!grouped.order.length) return h('div', { className: 'em-empty' }, tt('profiles.empty'));
+          if (holoMode) {
+            return h(
+              'div',
+              { className: 'em-holo-board' },
+              grouped.order.map(function (sg) {
+                var rawEntries = grouped.map[sg] || [];
+                var resolvedItems = rawEntries
+                  .map(function (v) {
+                    if (!v.name) return null;
+                    var found = findItem(v.name);
+                    return found || { name: v.name, value: '', sources: [], sensitive: false, missing: true };
+                  })
+                  .filter(Boolean);
+                var col = { id: sg, name: sg || tt('group.ungrouped'), items: resolvedItems };
+                var sgVarKeys = rawEntries.map(function (v, idx) {
+                  return v.name || '__sg_' + idx;
+                });
+                var sgAllShown = areAllVarsRevealed(sgVarKeys);
+                return h(HoloGroupCard, {
+                  key: 'hc:' + sg,
+                  col: col,
+                  showValues: showValues,
+                  isRevealed: isVarRevealed,
+                  allShown: sgAllShown,
+                  onToggleRevealAll: function () {
+                    toggleManyVarsReveal(sgVarKeys, sgAllShown);
+                  },
+                  onDetail: function (targetCol) {
+                    setDialog({ type: 'columnDetail', profileId: p.id, origKey: sg, col: targetCol });
+                  },
+                  onEdit: function () {
+                    openSubgroupDialog(sg, null, 'edit');
+                  },
+                  onCopy: function () {
+                    copySubgroup(p, sg);
+                  },
+                  onMove: function () {
+                    var others = profilesList().filter(function (x) {
+                      return String(x.id) !== String(p.id);
+                    });
+                    setDialog({
+                      type: 'subgroupMove',
+                      sourceProfileId: p.id,
+                      origKey: sg,
+                      targetProfileId: others[0] ? others[0].id : '',
+                      targetGroupName: sg,
+                    });
+                  },
+                  onOpenItem: function (it) {
+                    if (!it || it.missing) return;
+                    copyOne(it, true);
+                  },
+                });
+              }),
+            );
+          }
+          return h(
+            'div',
+            { className: 'em-pgrid' },
+            grouped.order.map(function (sg) {
+              var entries = (grouped.map[sg] || []).filter(function (v) {
+                return v.name;
+              });
+              var rawEntries = grouped.map[sg] || [];
+              var sgPresent = 0;
+              rawEntries.forEach(function (v) {
+                if (v.name && findItem(v.name)) sgPresent += 1;
+              });
+              var sgTotal = rawEntries.length;
+              var sgPct = Math.round((sgPresent / (sgTotal || 1)) * 100);
+              var sgMissing = sgTotal - sgPresent;
+              var preview = rawEntries.slice(0, 6);
+              var hiddenCount = Math.max(0, rawEntries.length - preview.length);
+              var sgVarKeys = rawEntries.map(function (v, idx) {
+                return v.name || '__sg_' + idx;
+              });
+              var sgAllShown = areAllVarsRevealed(sgVarKeys);
+              return h(
+                'div',
+                {
+                  key: 'sgc:' + sg,
+                  className: 'em-pcard',
+                  role: 'button',
+                  tabIndex: 0,
+                  'aria-label': (sg || '未分组') + ' · ' + tt('profiles.viewSubgroup'),
+                  title: tt('profiles.viewSubgroup'),
+                  onClick: function () {
+                    openSubgroupDialog(sg, null, 'view');
+                  },
+                  onKeyDown: function (e) {
+                    if (e && (e.key === 'Enter' || e.key === ' ')) {
+                      e.preventDefault();
+                      openSubgroupDialog(sg, null, 'view');
+                    }
+                  },
+                },
+                h(
+                  'div',
+                  { className: 'em-pcard-top' },
+                  h('span', { className: 'em-pcard-name', title: sg || '未分组' }, sg || '未分组'),
+                  h(
+                    'span',
+                    { className: 'em-pcard-status' },
+                    h(
+                      'div',
+                      { className: 'em-track', role: 'progressbar', 'aria-valuenow': sgPct, 'aria-valuemin': 0, 'aria-valuemax': 100 },
+                      h('div', { className: 'em-track-fill', style: { width: sgPct + '%' } }),
+                    ),
+                    h('span', { className: 'em-hint em-count' }, sgPresent + '/' + sgTotal),
+                  ),
+                ),
+                h(
+                  'div',
+                  { className: 'em-sg-list' },
+                  preview.map(function (v, idx) {
+                    var it = v.name ? findItem(v.name) : null;
+                    var rev = isVarRevealed(v.name || '__sg_' + idx);
+                    var valDisp = !it ? tt('profiles.absent') : rev ? valueTextOf(it.value) : maskValue(it.value);
+                    return h(
+                      'div',
+                      { key: v.name || idx, className: 'em-sg-row', title: (v.name || '') + (v.purpose ? ' · ' + v.purpose : '') },
+                      h('span', { className: 'em-dot ' + (it ? 'ok' : 'miss') }),
+                      h('span', { className: 'em-sg-name' }, v.name || '—'),
+                      h(
+                        'button',
+                        {
+                          className: 'em-val-btn em-sg-val',
+                          type: 'button',
+                          disabled: !it,
+                          title: !it
+                            ? tt('profiles.absent')
+                            : rev
+                              ? tt('row.copyKV') + ' · ' + valueTextOf(it.value)
+                              : tt('toast.showFirst'),
+                          onClick: function (e) {
+                            e.stopPropagation();
+                            if (it) copyOne(it, true);
+                          },
+                        },
+                        valDisp,
+                      ),
+                    );
+                  }),
+                ),
+                h(
+                  'div',
+                  { className: 'em-pcard-meta' },
+                  h(
+                    'span',
+                    { className: 'em-hint em-num' },
+                    hiddenCount ? tt('profiles.moreVars', { count: hiddenCount }) : tt('card.count', { count: entries.length }),
+                  ),
+                  h(
+                    'span',
+                    { className: 'em-hint em-num', style: { visibility: sgMissing ? 'visible' : 'hidden' } },
+                    sgMissing ? tt('profiles.missing', { count: sgMissing }) : '0',
+                  ),
+                ),
+                h(
+                  'div',
+                  { className: 'em-pcard-foot' },
+                  h(
+                    'button',
+                    {
+                      className: 'em-btn primary',
+                      type: 'button',
+                      onClick: function (e) {
+                        e.stopPropagation();
+                        copySubgroup(p, sg);
+                      },
+                    },
+                    Icon('copy', 13),
+                    tt('profiles.copyAgent'),
+                  ),
+                  h(
+                    'button',
+                    {
+                      className: 'em-btn icon' + (sgAllShown ? ' active' : ''),
+                      type: 'button',
+                      title: sgAllShown ? tt('profiles.hideAllVals') : tt('profiles.showAllVals'),
+                      'aria-label': sgAllShown ? tt('profiles.hideAllVals') : tt('profiles.showAllVals'),
+                      'aria-pressed': sgAllShown ? 'true' : 'false',
+                      onClick: function (e) {
+                        e.stopPropagation();
+                        toggleManyVarsReveal(sgVarKeys, sgAllShown);
+                      },
+                    },
+                    Icon(sgAllShown ? 'eyeOff' : 'eye', 14),
+                  ),
+                  h(
+                    'button',
+                    {
+                      className: 'em-btn icon',
+                      type: 'button',
+                      title: tt('profiles.inject'),
+                      'aria-label': tt('profiles.inject'),
+                      onClick: function (e) {
+                        e.stopPropagation();
+                        injectSubgroup(p, sg);
+                      },
+                    },
+                    Icon('layers', 14),
+                  ),
+                  h(
+                    'button',
+                    {
+                      className: 'em-btn icon',
+                      type: 'button',
+                      title: tt('profiles.moveSubgroup'),
+                      'aria-label': tt('profiles.moveSubgroup'),
+                      onClick: function (e) {
+                        e.stopPropagation();
+                        var others = profilesList().filter(function (x) {
+                          return String(x.id) !== String(p.id);
+                        });
+                        setDialog({
+                          type: 'subgroupMove',
+                          sourceProfileId: p.id,
+                          origKey: sg,
+                          targetProfileId: others[0] ? others[0].id : '',
+                          targetGroupName: sg,
+                        });
+                      },
+                    },
+                    Icon('move', 14),
+                  ),
+                  h(
+                    'button',
+                    {
+                      className: 'em-btn icon',
+                      type: 'button',
+                      title: tt('profiles.editSubgroup'),
+                      'aria-label': tt('profiles.editSubgroup'),
+                      onClick: function (e) {
+                        e.stopPropagation();
+                        openSubgroupDialog(sg, null, 'edit');
+                      },
+                    },
+                    Icon('pencil', 14),
+                  ),
+                ),
+              );
+            }),
+          );
+        }
+
+        var varRows = grouped.order.map(function (sg) {
+          var entries = grouped.map[sg];
+          var sgPresent = 0;
+          entries.forEach(function (v) {
+            if (v.name && findItem(v.name)) sgPresent += 1;
+          });
+          var head = h(
+            'div',
+            { className: 'em-subprof-head' },
+            h('span', { className: 'em-hint' }, tt('profiles.subgroup')),
+            h('input', {
+              className: 'em-input',
+              style: { width: '160px', flex: '0 1 180px' },
+              value: sg,
+              placeholder: '未分组',
+              title: tt('profiles.subgroup'),
+              'aria-label': tt('profiles.subgroup'),
+              onChange: function (e) {
+                renameSubgroup(sg, e.target.value);
+              },
+            }),
+            h('span', { className: 'em-card-count em-count' }, sgPresent + '/' + entries.length),
+            h(
+              'div',
+              { className: 'em-head-actions' },
+              h(
+                'button',
+                {
+                  className: 'em-btn icon',
+                  type: 'button',
+                  title: tt('profiles.copyAgent'),
+                  'aria-label': tt('profiles.copyAgent'),
+                  onClick: function () {
+                    copySubgroup(p, sg);
+                  },
+                },
+                Icon('copy', 13),
+              ),
+              h(
+                'button',
+                {
+                  className: 'em-btn icon',
+                  type: 'button',
+                  title: tt('profiles.inject'),
+                  'aria-label': tt('profiles.inject'),
+                  onClick: function () {
+                    injectSubgroup(p, sg);
+                  },
+                },
+                Icon('layers', 13),
+              ),
+              h(
+                'button',
+                {
+                  className: 'em-btn icon',
+                  type: 'button',
+                  title: tt('profiles.moveSubgroup'),
+                  'aria-label': tt('profiles.moveSubgroup'),
+                  onClick: function () {
+                    var others = profilesList().filter(function (x) {
+                      return String(x.id) !== String(p.id);
+                    });
+                    setDialog({
+                      type: 'subgroupMove',
+                      sourceProfileId: p.id,
+                      origKey: sg,
+                      targetProfileId: others[0] ? others[0].id : '',
+                      targetGroupName: sg,
+                    });
+                  },
+                },
+                Icon('move', 13),
+              ),
+              h(
+                'button',
+                {
+                  className: 'em-btn ghost',
+                  type: 'button',
+                  disabled: !sg,
+                  onClick: function () {
+                    if (!sg) return;
+                    setDraft({
+                      vars: (d.vars || []).map(function (v) {
+                        return (v.group || '') === sg ? Object.assign({}, v, { group: '' }) : v;
+                      }),
+                    });
+                  },
+                },
+                tt('profiles.ungroup'),
+              ),
+            ),
+          );
+          var colHead = h(
+            'div',
+            { className: 'em-var-colhead' },
+            h('span', null, tt('profiles.colName')),
+            h('span', null, tt('profiles.colPurpose')),
+            h('span', null, tt('profiles.colReq')),
+            h('span', null, tt('profiles.colNewValue')),
+            h('span', null, ''),
+            h('span', null, ''),
+          );
+          var rows = entries.map(function (v) {
+            var i = (d.vars || []).indexOf(v);
+            var it = v.name ? findItem(v.name) : null;
+            var rev = isVarRevealed(v.name || '__idx_' + i);
+            var curText = !it ? tt('profiles.absent') : rev ? valueTextOf(it.value) : maskValue(it.value);
+            return h(
+              'div',
+              { key: i, className: 'em-var-wrap' },
+              h(
+                'div',
+                { className: 'em-var-grid' },
+                h('input', {
+                  className: 'em-input mono',
+                  value: v.name,
+                  placeholder: tt('profiles.varName'),
+                  'aria-label': tt('profiles.varName'),
+                  onChange: function (e) {
+                    setVarAt(i, { name: e.target.value });
+                  },
+                }),
+                h('input', {
+                  className: 'em-input',
+                  value: v.purpose,
+                  placeholder: tt('profiles.varPurpose'),
+                  'aria-label': tt('profiles.varPurpose'),
+                  onChange: function (e) {
+                    setVarAt(i, { purpose: e.target.value });
+                  },
+                }),
+                h(
+                  'select',
+                  {
+                    className: 'em-select',
+                    value: v.required === true ? '1' : '0',
+                    title: tt('profiles.required'),
+                    'aria-label': tt('profiles.required'),
+                    onChange: function (e) {
+                      setVarAt(i, { required: e.target.value === '1' });
+                    },
+                  },
+                  h('option', { value: '1' }, tt('profiles.required')),
+                  h('option', { value: '0' }, tt('profiles.optional')),
+                ),
+                h('input', {
+                  className: 'em-input mono',
+                  type: rev ? 'text' : 'password',
+                  value: v.value || '',
+                  placeholder: tt('profiles.valueHint'),
+                  title: tt('profiles.valueHint'),
+                  'aria-label': tt('profiles.valueHint'),
+                  onChange: function (e) {
+                    setVarAt(i, { value: e.target.value });
+                  },
+                }),
+                h(
+                  'button',
+                  {
+                    className: 'em-icon-btn',
+                    type: 'button',
+                    title: rev ? tt('row.hide') : tt('row.reveal'),
+                    'aria-label': rev ? tt('row.hide') : tt('row.reveal'),
+                    'aria-pressed': rev ? 'true' : 'false',
+                    onClick: function () {
+                      toggleVarReveal(v.name || '__idx_' + i);
+                    },
+                  },
+                  Icon(rev ? 'eyeOff' : 'eye', 14),
+                ),
+                h(
+                  'button',
+                  {
+                    className: 'em-icon-btn danger',
+                    type: 'button',
+                    title: tt('profiles.removeVar'),
+                    'aria-label': tt('profiles.removeVar'),
+                    onClick: function () {
+                      setDraft({
+                        vars: (d.vars || []).filter(function (_, idx) {
+                          return idx !== i;
+                        }),
+                      });
+                    },
+                  },
+                  Icon('trash', 14),
+                ),
+              ),
+              h(
+                'div',
+                { className: 'em-var-cur' },
+                h('span', { className: 'em-dot ' + (it ? 'ok' : 'miss') }),
+                h('span', null, tt('profiles.curVal') + ':'),
+                h(
+                  'button',
+                  {
+                    className: 'em-val-btn',
+                    type: 'button',
+                    disabled: !it,
+                    title: !it ? tt('profiles.absent') : rev ? tt('row.copyKV') + ' · ' + valueTextOf(it.value) : tt('toast.showFirst'),
+                    onClick: function () {
+                      if (it) copyOne(it, true);
+                    },
+                  },
+                  curText,
+                ),
+              ),
+            );
+          });
+          return h('div', { key: 'sub:' + sg, className: 'em-subprof' }, head, colHead, h('div', null, rows));
+        });
+
+        return h(
+          'div',
+          { className: 'em-pane em-cq' },
+          h(
+            'div',
+            { className: 'em-detail-head' },
+            h(
+              'button',
+              {
+                className: 'em-btn back',
+                type: 'button',
+                onClick: function () {
+                  setSelectedProfileId(null);
+                },
+              },
+              '‹ ' + tt('profiles.back'),
+            ),
+            h(
+              'div',
+              { className: 'em-baseline', style: { flex: '1 1 auto' } },
+              h('span', { className: 'em-card-name' }, d.name || p.name),
+              h(
+                'div',
+                { className: 'em-track', role: 'progressbar', 'aria-valuenow': profilePct, 'aria-valuemin': 0, 'aria-valuemax': 100 },
+                h('div', { className: 'em-track-fill', style: { width: profilePct + '%' } }),
+              ),
+              h('span', { className: 'em-card-count em-count' }, presentCount + '/' + totalVarsCount),
+            ),
+            h(
+              'div',
+              { className: 'em-head-actions' },
+              h(
+                'button',
+                {
+                  className: 'em-btn',
+                  type: 'button',
+                  onClick: openInfoDialog,
+                },
+                Icon('pencil', 13),
+                tt('profiles.editInfo'),
+              ),
+              h(
+                'button',
+                {
+                  className: 'em-btn icon',
+                  type: 'button',
+                  title: tt('profiles.copyAgent'),
+                  'aria-label': tt('profiles.copyAgent'),
+                  onClick: function () {
+                    copyProfileAgent(p);
+                  },
+                },
+                Icon('copy', 14),
+              ),
+              h(
+                'button',
+                {
+                  className: 'em-btn icon',
+                  type: 'button',
+                  title: tt('profiles.copyEnv'),
+                  'aria-label': tt('profiles.copyEnv'),
+                  onClick: function () {
+                    copyProfileEnv(p);
+                  },
+                },
+                Icon('download', 14),
+              ),
+              h(
+                'button',
+                {
+                  className: 'em-btn icon',
+                  type: 'button',
+                  title: tt('profiles.inject'),
+                  'aria-label': tt('profiles.inject'),
+                  onClick: function () {
+                    injectProfile(p);
+                  },
+                },
+                Icon('layers', 14),
+              ),
+            ),
+          ),
+          h(
+            'div',
+            { className: 'em-detail-summary' },
+            profileTags.length ? h('div', { className: 'em-chips' }, renderCollapsedChips(profileTags, 5, 'dtag:' + p.id)) : null,
+            h('span', { className: 'em-detail-purpose', title: d.purpose || '' }, d.purpose || '—'),
+          ),
+          h(
+            'div',
+            { className: 'em-section-bare' },
+            h(
+              'div',
+              { className: 'em-card-head' },
+              h('span', { className: 'em-card-name' }, tt('profiles.vars')),
+              h('span', { className: 'em-card-count em-count' }, String(totalVarsCount)),
+              h(
+                'div',
+                { className: 'em-head-actions' },
+                h(
+                  'select',
+                  {
+                    className: 'em-select',
+                    style: { width: 'auto', minWidth: '150px', maxWidth: '210px' },
+                    value: '',
+                    'aria-label': tt('profiles.addExisting'),
+                    onChange: function (e) {
+                      addExistingVar(e.target.value);
+                    },
+                  },
+                  h('option', { value: '' }, tt('profiles.addExisting')),
+                  items
+                    .filter(function (it) {
+                      return !have[String(it.name).toUpperCase()];
+                    })
+                    .map(function (it) {
+                      return h('option', { key: it.name, value: it.name }, it.name);
+                    }),
+                ),
+                h(
+                  'button',
+                  {
+                    className: 'em-btn',
+                    type: 'button',
+                    onClick: function () {
+                      if (flatView) {
+                        setDraft({ vars: (d.vars || []).concat([{ name: '', required: true, purpose: '', group: '', value: '' }]) });
+                      } else {
+                        openSubgroupDialog('', null, 'edit');
+                      }
+                    },
+                  },
+                  Icon('plus', 13),
+                  tt('profiles.addVar'),
+                ),
+                !flatView
+                  ? h(
+                      'button',
+                      {
+                        className: 'em-btn' + (holoMode ? ' primary' : ''),
+                        type: 'button',
+                        'aria-pressed': holoMode ? 'true' : 'false',
+                        onClick: function () {
+                          setHoloMode(function (v) {
+                            return !v;
+                          });
+                        },
+                      },
+                      Icon('layers', 13),
+                      tt('profiles.holoView'),
+                    )
+                  : null,
+                h(
+                  'button',
+                  {
+                    className: 'em-btn',
+                    type: 'button',
+                    onClick: handleNewSubgroup,
+                  },
+                  tt('profiles.newSubgroup'),
+                ),
+              ),
+            ),
+            flatView ? h('div', { style: { display: 'flex', flexDirection: 'column', gap: '12px' } }, varRows) : renderSubgroupBoardCards(),
+            flatView ? h('div', { className: 'em-hint' }, tt('profiles.valueHint')) : null,
+          ),
+          flatView
+            ? h(
+                'div',
+                { className: 'em-detail-foot' },
+                h(
+                  'button',
+                  {
+                    className: 'em-btn danger',
+                    type: 'button',
+                    onClick: function () {
+                      setDialog({ type: 'profileDeleteConfirm', profile: { id: p.id, name: p.name } });
+                    },
+                  },
+                  Icon('trash', 13),
+                  tt('profiles.delete'),
+                ),
+                h('span', { style: { flex: '1' } }),
+                h(
+                  'button',
+                  {
+                    className: 'em-btn primary',
+                    type: 'button',
+                    onClick: function () {
+                      saveProfileDraft(d, function (saved) {
+                        setProfileDraft(profileToDraft(saved));
+                      });
+                    },
+                  },
+                  tt('profiles.save'),
+                ),
+              )
+            : null,
+        );
+      }
+
+      function renderProfileEditor() {
+        var d = dialog.draft;
+        function setDraft(patch) {
+          setDialog(Object.assign({}, dialog, { draft: Object.assign({}, d, patch) }));
+        }
+        function setVarAt(i, patch) {
+          setDraft({
+            vars: (d.vars || []).map(function (v, idx) {
+              return idx === i ? Object.assign({}, v, patch) : v;
+            }),
+          });
+        }
+        var have = {};
+        (d.vars || []).forEach(function (v) {
+          have[String(v.name || '').toUpperCase()] = true;
+        });
+        var body = [
+          h(
+            'div',
+            { className: 'em-fields' },
+            h(
+              'div',
+              { className: 'em-field' },
+              h('span', null, tt('profiles.name')),
+              h('input', {
+                className: 'em-input',
+                value: d.name,
+                onChange: function (e) {
+                  setDraft({ name: e.target.value });
+                },
+              }),
+            ),
+            h(
+              'div',
+              { className: 'em-field' },
+              h('span', null, tt('profiles.tags')),
+              h('input', {
+                className: 'em-input',
+                value: d.tagsText,
+                placeholder: '后端, 云服务',
+                onChange: function (e) {
+                  setDraft({ tagsText: e.target.value });
+                },
+              }),
+            ),
+          ),
+          h(
+            'div',
+            { className: 'em-field' },
+            h('span', null, tt('profiles.purpose')),
+            h('textarea', {
+              className: 'em-textarea',
+              rows: 2,
+              value: d.purpose,
+              onChange: function (e) {
+                setDraft({ purpose: e.target.value });
+              },
+            }),
+          ),
+          h(
+            'div',
+            { className: 'em-field' },
+            h('span', null, tt('profiles.prompt')),
+            h('textarea', {
+              className: 'em-textarea',
+              rows: 3,
+              value: d.prompt,
+              onChange: function (e) {
+                setDraft({ prompt: e.target.value });
+              },
+            }),
+          ),
+          h(
+            'div',
+            { className: 'em-field' },
+            h('span', null, tt('profiles.vars')),
+            h(
+              'select',
+              {
+                className: 'em-select',
+                value: '',
+                onChange: function (e) {
+                  var nm = e.target.value;
+                  if (!nm) return;
+                  setDraft({ vars: (d.vars || []).concat([{ name: nm, required: true, purpose: '', value: '' }]) });
+                },
+              },
+              h('option', { value: '' }, tt('profiles.addExisting')),
+              items
+                .filter(function (it) {
+                  return !have[String(it.name).toUpperCase()];
+                })
+                .map(function (it) {
+                  return h('option', { key: it.name, value: it.name }, it.name);
+                }),
+            ),
+          ),
+          h(
+            'div',
+            null,
+            (d.vars || []).map(function (v, i) {
+              var it = v.name ? findItem(v.name) : null;
+              var rev = isVarRevealed(v.name || '__ed_' + i);
+              var curText = !it ? tt('profiles.absent') : rev ? valueTextOf(it.value) : maskValue(it.value);
+              return h(
+                'div',
+                { key: i, className: 'em-var-wrap' },
+                h(
+                  'div',
+                  { className: 'em-var-grid-edit' },
+                  h('input', {
+                    className: 'em-input mono',
+                    value: v.name,
+                    placeholder: tt('profiles.varName'),
+                    'aria-label': tt('profiles.varName'),
+                    onChange: function (e) {
+                      setVarAt(i, { name: e.target.value });
+                    },
+                  }),
+                  h('input', {
+                    className: 'em-input',
+                    value: v.group || '',
+                    placeholder: tt('profiles.subgroup'),
+                    title: tt('profiles.subgroup'),
+                    'aria-label': tt('profiles.subgroup'),
+                    onChange: function (e) {
+                      setVarAt(i, { group: e.target.value });
+                    },
+                  }),
+                  h('input', {
+                    className: 'em-input',
+                    value: v.purpose,
+                    placeholder: tt('profiles.varPurpose'),
+                    'aria-label': tt('profiles.varPurpose'),
+                    onChange: function (e) {
+                      setVarAt(i, { purpose: e.target.value });
+                    },
+                  }),
+                  h(
+                    'select',
+                    {
+                      className: 'em-select',
+                      value: v.required === true ? '1' : '0',
+                      title: tt('profiles.required'),
+                      'aria-label': tt('profiles.required'),
+                      onChange: function (e) {
+                        setVarAt(i, { required: e.target.value === '1' });
+                      },
+                    },
+                    h('option', { value: '1' }, tt('profiles.required')),
+                    h('option', { value: '0' }, tt('profiles.optional')),
+                  ),
+                  h('input', {
+                    className: 'em-input mono',
+                    type: rev ? 'text' : 'password',
+                    value: v.value || '',
+                    placeholder: tt('profiles.valueHint'),
+                    title: tt('profiles.valueHint'),
+                    'aria-label': tt('profiles.valueHint'),
+                    onChange: function (e) {
+                      setVarAt(i, { value: e.target.value });
+                    },
+                  }),
+                  h(
+                    'button',
+                    {
+                      className: 'em-icon-btn',
+                      type: 'button',
+                      title: rev ? tt('row.hide') : tt('row.reveal'),
+                      'aria-label': rev ? tt('row.hide') : tt('row.reveal'),
+                      'aria-pressed': rev ? 'true' : 'false',
+                      onClick: function () {
+                        toggleVarReveal(v.name || '__ed_' + i);
+                      },
+                    },
+                    Icon(rev ? 'eyeOff' : 'eye', 14),
+                  ),
+                  h(
+                    'button',
+                    {
+                      className: 'em-icon-btn danger',
+                      type: 'button',
+                      title: tt('profiles.removeVar'),
+                      'aria-label': tt('profiles.removeVar'),
+                      onClick: function () {
+                        setDraft({
+                          vars: (d.vars || []).filter(function (_, idx) {
+                            return idx !== i;
+                          }),
+                        });
+                      },
+                    },
+                    Icon('trash', 14),
+                  ),
+                ),
+                h(
+                  'div',
+                  { className: 'em-var-cur' },
+                  h('span', { className: 'em-dot ' + (it ? 'ok' : 'miss') }),
+                  h(
+                    'button',
+                    {
+                      className: 'em-val-btn',
+                      type: 'button',
+                      disabled: !it,
+                      title: !it ? tt('profiles.absent') : rev ? tt('row.copyKV') + ' · ' + valueTextOf(it.value) : tt('toast.showFirst'),
+                      onClick: function () {
+                        if (it) copyOne(it, true);
+                      },
+                    },
+                    curText,
+                  ),
+                ),
+              );
+            }),
+          ),
+          h(
+            'div',
+            { className: 'em-inline', style: { justifyContent: 'space-between', flexWrap: 'wrap' } },
+            h(
+              'button',
+              {
+                className: 'em-btn',
+                type: 'button',
+                onClick: function () {
+                  setDraft({ vars: (d.vars || []).concat([{ name: '', required: true, purpose: '', value: '' }]) });
+                },
+              },
+              Icon('plus', 13),
+              tt('profiles.addVar'),
+            ),
+            h('span', { className: 'em-hint' }, tt('profiles.valueHint')),
+          ),
+        ];
+        var foot = [];
+        if (d.id)
+          foot.push(
+            h(
+              'button',
+              {
+                className: 'em-btn danger',
+                type: 'button',
+                style: { marginInlineEnd: 'auto' },
+                onClick: function () {
+                  setDialog({ type: 'profileDeleteConfirm', profile: { id: d.id, name: d.name } });
+                },
+              },
+              Icon('trash', 13),
+              tt('profiles.delete'),
+            ),
+          );
+        foot.push(
+          h(
+            'button',
+            {
+              className: 'em-btn',
+              type: 'button',
+              onClick: function () {
+                setDialog(null);
+              },
+            },
+            tt('profiles.cancel'),
+          ),
+        );
+        foot.push(h('button', { className: 'em-btn primary', type: 'button', onClick: applyProfileSave }, tt('profiles.save')));
+        return overlay(d.id ? tt('profiles.edit') : tt('profiles.new'), body, foot);
+      }
+
+      function renderProfileDeleteConfirm() {
+        var p = dialog.profile || {};
+        return overlay(
+          tt('profiles.delete'),
+          [
+            h(
+              'div',
+              { className: 'em-warnbox error' },
+              Icon('trash', 14),
+              h('span', null, tt('profiles.deleteConfirm', { name: p.name || '' })),
+            ),
+          ],
+          [
+            h(
+              'button',
+              {
+                className: 'em-btn',
+                type: 'button',
+                onClick: function () {
+                  setDialog(null);
+                },
+              },
+              tt('profiles.cancel'),
+            ),
+            h(
+              'button',
+              {
+                className: 'em-btn danger-solid',
+                type: 'button',
+                onClick: function () {
+                  saveProfiles(
+                    profilesList().filter(function (x) {
+                      return String(x.id) !== String(p.id);
+                    }),
+                    tt('toast.saved'),
+                  ).then(function (ok) {
+                    if (ok) setDialog(null);
+                  });
+                },
+              },
+              tt('profiles.delete'),
+            ),
+          ],
+        );
+      }
+
+      function renderQuickAdd() {
+        var d = dialog.draft;
+        function setDraft(patch) {
+          setDialog(Object.assign({}, dialog, { draft: Object.assign({}, d, patch) }));
+        }
+        var parsed = parseQuickLines(d.text);
+        var parsedNames = parsed.rows.map(function (r) {
+          return r.name;
+        });
+        var body = [
+          h('div', { className: 'em-hint' }, tt('quickadd.hint')),
+          h('textarea', {
+            className: 'em-textarea mono',
+            rows: 7,
+            value: d.text,
+            placeholder: tt('quickadd.placeholder'),
+            onChange: function (e) {
+              setDraft({ text: e.target.value });
+            },
+          }),
+          h(
+            'div',
+            { className: 'em-field' },
+            h('span', null, tt('quickadd.target')),
+            h(
+              'select',
+              {
+                className: 'em-select',
+                value: d.profileId || '',
+                onChange: function (e) {
+                  setDraft({ profileId: e.target.value });
+                },
+              },
+              h('option', { value: '' }, tt('quickadd.none')),
+              profilesList().map(function (p) {
+                return h('option', { key: p.id, value: p.id }, p.name);
+              }),
+            ),
+          ),
+          h(
+            'div',
+            { className: 'em-preview-box' },
+            parsedNames.length
+              ? h('div', { className: 'em-chips' }, renderCollapsedChips(parsedNames, 8, 'qa'))
+              : h('span', { className: 'em-hint' }, '—'),
+          ),
+          h(
+            'div',
+            { className: 'em-slot-msg em-num' + (parsed.invalid ? '' : ' empty'), 'aria-live': 'polite' },
+            parsed.invalid ? tt('quickadd.invalid', { count: parsed.invalid }) : '0',
+          ),
+        ];
+        return overlay(tt('quickadd.title'), body, [
+          h(
+            'button',
+            {
+              className: 'em-btn',
+              type: 'button',
+              onClick: function () {
+                setDialog(null);
+              },
+            },
+            tt('profiles.cancel'),
+          ),
+          h('button', { className: 'em-btn primary', type: 'button', onClick: applyQuickAdd }, tt('quickadd.apply')),
+        ]);
+      }
+
+      function renderProfileInfoDialog() {
+        var d = dialog.draft || {};
+        function setInfoDraft(patch) {
+          setDialog(Object.assign({}, dialog, { draft: Object.assign({}, d, patch) }));
+        }
+        var body = [
+          h(
+            'div',
+            { className: 'em-fields' },
+            h(
+              'div',
+              { className: 'em-field' },
+              h('span', null, tt('profiles.name')),
+              h('input', {
+                className: 'em-input',
+                value: d.name || '',
+                onChange: function (e) {
+                  setInfoDraft({ name: e.target.value });
+                },
+              }),
+            ),
+            h(
+              'div',
+              { className: 'em-field' },
+              h('span', null, tt('profiles.tags')),
+              h('input', {
+                className: 'em-input',
+                value: d.tagsText || '',
+                placeholder: '后端, 云服务',
+                onChange: function (e) {
+                  setInfoDraft({ tagsText: e.target.value });
+                },
+              }),
+            ),
+          ),
+          h(
+            'div',
+            { className: 'em-field' },
+            h('span', null, tt('profiles.purpose')),
+            h('textarea', {
+              className: 'em-textarea',
+              rows: 2,
+              value: d.purpose || '',
+              onChange: function (e) {
+                setInfoDraft({ purpose: e.target.value });
+              },
+            }),
+          ),
+          h(
+            'div',
+            { className: 'em-field' },
+            h('span', null, tt('profiles.prompt')),
+            h('textarea', {
+              className: 'em-textarea',
+              rows: 4,
+              value: d.prompt || '',
+              onChange: function (e) {
+                setInfoDraft({ prompt: e.target.value });
+              },
+            }),
+          ),
+          h('div', { className: 'em-hint' }, tt('profiles.saveHint')),
+        ];
+        return overlay(tt('profiles.editInfo'), body, [
+          h(
+            'button',
+            {
+              className: 'em-btn danger',
+              type: 'button',
+              style: { marginInlineEnd: 'auto' },
+              onClick: function () {
+                setDialog({ type: 'profileDeleteConfirm', profile: { id: dialog.profileId, name: d.name || '' } });
+              },
+            },
+            Icon('trash', 13),
+            tt('profiles.delete'),
+          ),
+          h(
+            'button',
+            {
+              className: 'em-btn',
+              type: 'button',
+              onClick: function () {
+                setDialog(null);
+              },
+            },
+            tt('profiles.cancel'),
+          ),
+          h(
+            'button',
+            {
+              className: 'em-btn primary',
+              type: 'button',
+              onClick: function () {
+                var base =
+                  profileDraft ||
+                  profileToDraft(
+                    profilesList().filter(function (x) {
+                      return String(x.id) === String(dialog.profileId);
+                    })[0],
+                  );
+                var merged = Object.assign({}, base, {
+                  name: d.name,
+                  tagsText: d.tagsText,
+                  purpose: d.purpose,
+                  prompt: d.prompt,
+                });
+                saveProfileDraft(merged, function (saved) {
+                  setProfileDraft(profileToDraft(saved));
+                });
+              },
+            },
+            tt('profiles.save'),
+          ),
+        ]);
+      }
+
+      function renderSubgroupEditDialog() {
+        var origKey = dialog.origKey || '';
+        var sgName = dialog.name != null ? dialog.name : '';
+        var rows = dialog.vars || [];
+        var isView = dialog.mode === 'view' && !dialog.isNew;
+        var p = profilesList().filter(function (x) {
+          return String(x.id) === String(dialog.profileId);
+        })[0];
+        var sgKeys = rows.map(function (v, idx) {
+          return v.name || '__sgd_' + idx;
+        });
+        var allShown = areAllVarsRevealed(sgKeys);
+
+        function updateDialog(patch) {
+          setDialog(Object.assign({}, dialog, patch));
+        }
+        function setRowAt(i, patch) {
+          updateDialog({
+            vars: rows.map(function (v, idx) {
+              return idx === i ? Object.assign({}, v, patch) : v;
+            }),
+          });
+        }
+        function commitSubgroup(overrideName, overrideVars) {
+          var targetName = overrideName != null ? String(overrideName).trim() : String(sgName).trim();
+          var base = profileDraft || profileToDraft(p);
+          var kept = (base.vars || []).filter(function (v) {
+            return (v.group || '') !== origKey;
+          });
+          var edited = (overrideVars || rows).map(function (v) {
+            return Object.assign({}, v, { group: targetName });
+          });
+          var merged = Object.assign({}, base, { vars: kept.concat(edited) });
+          saveProfileDraft(merged, function (saved) {
+            setProfileDraft(profileToDraft(saved));
+          });
+        }
+
+        var topBar = h(
+          'div',
+          { className: 'em-inline', style: { flexWrap: 'wrap', gap: '8px' } },
+          !dialog.isNew
+            ? h(
+                'div',
+                { className: 'em-seg', role: 'group', 'aria-label': tt('profiles.editSubgroup') },
+                h(
+                  'button',
+                  {
+                    type: 'button',
+                    className: 'em-seg-btn' + (isView ? ' on' : ''),
+                    'aria-pressed': isView ? 'true' : 'false',
+                    onClick: function () {
+                      updateDialog({ mode: 'view' });
+                    },
+                  },
+                  tt('profiles.modeView'),
+                ),
+                h(
+                  'button',
+                  {
+                    type: 'button',
+                    className: 'em-seg-btn' + (!isView ? ' on' : ''),
+                    'aria-pressed': !isView ? 'true' : 'false',
+                    onClick: function () {
+                      updateDialog({ mode: 'edit' });
+                    },
+                  },
+                  tt('profiles.modeEdit'),
+                ),
+              )
+            : null,
+          !isView
+            ? h('input', {
+                className: 'em-input',
+                style: { width: '160px', flex: '0 1 180px' },
+                value: sgName,
+                placeholder: '未分组',
+                'aria-label': tt('profiles.subgroup'),
+                onChange: function (e) {
+                  updateDialog({ name: e.target.value });
+                },
+              })
+            : null,
+          !isView
+            ? h(
+                'button',
+                {
+                  className: 'em-btn ghost',
+                  type: 'button',
+                  disabled: !origKey,
+                  onClick: function () {
+                    if (!origKey) return;
+                    commitSubgroup('', rows);
+                  },
+                },
+                tt('profiles.ungroup'),
+              )
+            : null,
+          h(
+            'div',
+            { className: 'em-head-actions' },
+            h(
+              'button',
+              {
+                className: 'em-btn' + (allShown ? ' primary' : ''),
+                type: 'button',
+                'aria-pressed': allShown ? 'true' : 'false',
+                onClick: function () {
+                  toggleManyVarsReveal(sgKeys, allShown);
+                },
+              },
+              Icon(allShown ? 'eyeOff' : 'eye', 13),
+              allShown ? tt('profiles.hideAllVals') : tt('profiles.showAllVals'),
+            ),
+            p
+              ? h(
+                  'button',
+                  {
+                    className: 'em-btn icon',
+                    type: 'button',
+                    title: tt('profiles.copyAgent'),
+                    'aria-label': tt('profiles.copyAgent'),
+                    onClick: function () {
+                      copySubgroup(p, origKey);
+                    },
+                  },
+                  Icon('copy', 14),
+                )
+              : null,
+            p
+              ? h(
+                  'button',
+                  {
+                    className: 'em-btn icon',
+                    type: 'button',
+                    title: tt('profiles.moveSubgroup'),
+                    'aria-label': tt('profiles.moveSubgroup'),
+                    disabled: !!dialog.isNew,
+                    onClick: function () {
+                      var others = profilesList().filter(function (x) {
+                        return String(x.id) !== String(p.id);
+                      });
+                      setDialog({
+                        type: 'subgroupMove',
+                        sourceProfileId: p.id,
+                        origKey: origKey,
+                        targetProfileId: others[0] ? others[0].id : '',
+                        targetGroupName: sgName || origKey,
+                      });
+                    },
+                  },
+                  Icon('move', 14),
+                )
+              : null,
+            p
+              ? h(
+                  'button',
+                  {
+                    className: 'em-btn icon',
+                    type: 'button',
+                    title: tt('profiles.inject'),
+                    'aria-label': tt('profiles.inject'),
+                    onClick: function () {
+                      injectSubgroup(p, origKey);
+                    },
+                  },
+                  Icon('layers', 14),
+                )
+              : null,
+          ),
+        );
+
+        var body;
+        if (isView) {
+          var viewHead = h(
+            'div',
+            { className: 'em-sgview-head' },
+            h('span', null, ''),
+            h('span', null, tt('profiles.colName')),
+            h('span', null, tt('profiles.colReq')),
+            h('span', null, tt('profiles.colPurpose')),
+            h('span', null, tt('profiles.curVal')),
+            h('span', null, ''),
+            h('span', null, ''),
+          );
+          var viewRows = rows.map(function (v, i) {
+            var it = v.name ? findItem(v.name) : null;
+            var rev = isVarRevealed(v.name || '__sgd_' + i);
+            var curText = !it ? tt('profiles.absent') : rev ? valueTextOf(it.value) : maskValue(it.value);
+            return h(
+              'div',
+              { key: v.name || i, className: 'em-sgview-row' },
+              h('span', { className: 'em-dot ' + (it ? 'ok' : 'miss') }),
+              h('span', { className: 'em-sg-name', title: v.name || '' }, v.name || '—'),
+              h('span', { className: 'em-tagplain' }, v.required ? tt('profiles.required') : tt('profiles.optional')),
+              h(
+                'span',
+                {
+                  className: 'em-hint',
+                  style: { overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
+                  title: v.purpose || '',
+                },
+                v.purpose || '—',
+              ),
+              h(
+                'button',
+                {
+                  className: 'em-val-btn',
+                  type: 'button',
+                  disabled: !it,
+                  title: !it ? tt('profiles.absent') : rev ? tt('row.copyKV') + ' · ' + valueTextOf(it.value) : tt('toast.showFirst'),
+                  onClick: function () {
+                    if (it) copyOne(it, true);
+                  },
+                },
+                curText,
+              ),
+              h(
+                'button',
+                {
+                  className: 'em-icon-btn',
+                  type: 'button',
+                  disabled: !it,
+                  title: rev ? tt('row.hide') : tt('row.reveal'),
+                  'aria-label': rev ? tt('row.hide') : tt('row.reveal'),
+                  'aria-pressed': rev ? 'true' : 'false',
+                  onClick: function () {
+                    if (it) toggleVarReveal(v.name || '__sgd_' + i);
+                  },
+                },
+                Icon(rev ? 'eyeOff' : 'eye', 14),
+              ),
+              h(
+                'button',
+                {
+                  className: 'em-icon-btn',
+                  type: 'button',
+                  disabled: !it,
+                  title: tt('row.copyKV'),
+                  'aria-label': tt('row.copyKV'),
+                  onClick: function () {
+                    if (it) copyOne(it, true);
+                  },
+                },
+                Icon('copy', 13),
+              ),
+            );
+          });
+          body = [topBar, h('div', null, viewHead, viewRows)];
+          return overlay(
+            tt('profiles.viewSubgroup') + (origKey ? ' · ' + origKey : ''),
+            body,
+            [
+              h(
+                'button',
+                {
+                  className: 'em-btn',
+                  type: 'button',
+                  onClick: function () {
+                    setDialog(null);
+                  },
+                },
+                tt('common.close'),
+              ),
+              h(
+                'button',
+                {
+                  className: 'em-btn primary',
+                  type: 'button',
+                  onClick: function () {
+                    updateDialog({ mode: 'edit' });
+                  },
+                },
+                Icon('pencil', 13),
+                tt('profiles.modeEdit'),
+              ),
+            ],
+            'wide',
+          );
+        }
+
+        var colHead = h(
+          'div',
+          { className: 'em-var-colhead' },
+          h('span', null, tt('profiles.colName')),
+          h('span', null, tt('profiles.colPurpose')),
+          h('span', null, tt('profiles.colReq')),
+          h('span', null, tt('profiles.colNewValue')),
+          h('span', null, ''),
+          h('span', null, ''),
+        );
+        body = [
+          topBar,
+          h(
+            'div',
+            null,
+            colHead,
+            rows.map(function (v, i) {
+              var it = v.name ? findItem(v.name) : null;
+              var rev = isVarRevealed(v.name || '__sgd_' + i);
+              var curText = !it ? tt('profiles.absent') : rev ? valueTextOf(it.value) : maskValue(it.value);
+              return h(
+                'div',
+                { key: i, className: 'em-var-wrap' },
+                h(
+                  'div',
+                  { className: 'em-var-grid' },
+                  h('input', {
+                    className: 'em-input mono',
+                    value: v.name || '',
+                    placeholder: tt('profiles.varName'),
+                    'aria-label': tt('profiles.varName'),
+                    onChange: function (e) {
+                      setRowAt(i, { name: e.target.value });
+                    },
+                  }),
+                  h('input', {
+                    className: 'em-input',
+                    value: v.purpose || '',
+                    placeholder: tt('profiles.varPurpose'),
+                    'aria-label': tt('profiles.varPurpose'),
+                    onChange: function (e) {
+                      setRowAt(i, { purpose: e.target.value });
+                    },
+                  }),
+                  h(
+                    'select',
+                    {
+                      className: 'em-select',
+                      value: v.required === true ? '1' : '0',
+                      title: tt('profiles.required'),
+                      'aria-label': tt('profiles.required'),
+                      onChange: function (e) {
+                        setRowAt(i, { required: e.target.value === '1' });
+                      },
+                    },
+                    h('option', { value: '1' }, tt('profiles.required')),
+                    h('option', { value: '0' }, tt('profiles.optional')),
+                  ),
+                  h('input', {
+                    className: 'em-input mono',
+                    type: rev ? 'text' : 'password',
+                    value: v.value || '',
+                    placeholder: tt('profiles.valueHint'),
+                    title: tt('profiles.valueHint'),
+                    'aria-label': tt('profiles.valueHint'),
+                    onChange: function (e) {
+                      setRowAt(i, { value: e.target.value });
+                    },
+                  }),
+                  h(
+                    'button',
+                    {
+                      className: 'em-icon-btn',
+                      type: 'button',
+                      title: rev ? tt('row.hide') : tt('row.reveal'),
+                      'aria-label': rev ? tt('row.hide') : tt('row.reveal'),
+                      'aria-pressed': rev ? 'true' : 'false',
+                      onClick: function () {
+                        toggleVarReveal(v.name || '__sgd_' + i);
+                      },
+                    },
+                    Icon(rev ? 'eyeOff' : 'eye', 14),
+                  ),
+                  h(
+                    'button',
+                    {
+                      className: 'em-icon-btn danger',
+                      type: 'button',
+                      title: tt('profiles.removeVar'),
+                      'aria-label': tt('profiles.removeVar'),
+                      onClick: function () {
+                        updateDialog({
+                          vars: rows.filter(function (_, idx) {
+                            return idx !== i;
+                          }),
+                        });
+                      },
+                    },
+                    Icon('trash', 14),
+                  ),
+                ),
+                h(
+                  'div',
+                  { className: 'em-var-cur' },
+                  h('span', { className: 'em-dot ' + (it ? 'ok' : 'miss') }),
+                  h('span', null, tt('profiles.curVal') + ':'),
+                  h(
+                    'button',
+                    {
+                      className: 'em-val-btn',
+                      type: 'button',
+                      disabled: !it,
+                      title: !it ? tt('profiles.absent') : rev ? tt('row.copyKV') + ' · ' + valueTextOf(it.value) : tt('toast.showFirst'),
+                      onClick: function () {
+                        if (it) copyOne(it, true);
+                      },
+                    },
+                    curText,
+                  ),
+                ),
+              );
+            }),
+          ),
+          h(
+            'div',
+            { className: 'em-inline', style: { justifyContent: 'space-between', flexWrap: 'wrap' } },
+            h(
+              'button',
+              {
+                className: 'em-btn',
+                type: 'button',
+                onClick: function () {
+                  updateDialog({ vars: rows.concat([{ name: '', required: true, purpose: '', group: sgName, value: '' }]) });
+                },
+              },
+              Icon('plus', 13),
+              tt('profiles.addVar'),
+            ),
+            h('span', { className: 'em-hint' }, tt('profiles.valueHint')),
+          ),
+        ];
+        return overlay(
+          (dialog.isNew ? tt('profiles.newSubgroup') : tt('profiles.editSubgroup')) + (origKey ? ' · ' + origKey : ''),
+          body,
+          [
+            h(
+              'button',
+              {
+                className: 'em-btn',
+                type: 'button',
+                onClick: function () {
+                  setDialog(null);
+                },
+              },
+              tt('profiles.cancel'),
+            ),
+            h(
+              'button',
+              {
+                className: 'em-btn primary',
+                type: 'button',
+                onClick: function () {
+                  commitSubgroup();
+                },
+              },
+              tt('profiles.save'),
+            ),
+          ],
+          'wide',
+        );
+      }
+
+      function renderSubgroupMoveDialog() {
+        var sourceId = dialog.sourceProfileId;
+        var origKey = dialog.origKey || '';
+        var all = profilesList();
+        var src = all.filter(function (x) {
+          return String(x.id) === String(sourceId);
+        })[0];
+        var others = all.filter(function (x) {
+          return String(x.id) !== String(sourceId);
+        });
+        var targetId = dialog.targetProfileId || (others[0] ? others[0].id : '');
+        var targetGroupName = dialog.targetGroupName != null ? dialog.targetGroupName : origKey;
+        var srcVars = ((profileDraft && String(profileDraft.id) === String(sourceId) ? profileDraft.vars : src && src.vars) || []).filter(
+          function (v) {
+            return (v.group || '') === origKey && String(v.name || '').trim();
+          },
+        );
+
+        function doMove() {
+          if (!src || !targetId || !srcVars.length) return;
+          var targetProfile = others.filter(function (x) {
+            return String(x.id) === String(targetId);
+          })[0];
+          if (!targetProfile) return;
+          var nextGroup = String(targetGroupName || '').trim();
+          var targetHave = {};
+          (targetProfile.vars || []).forEach(function (v) {
+            targetHave[String(v.name || '').toUpperCase()] = true;
+          });
+          var toAppend = [];
+          var skipped = 0;
+          srcVars.forEach(function (v) {
+            var vn = String(v.name || '').trim();
+            var up = vn.toUpperCase();
+            if (!vn) return;
+            if (targetHave[up]) {
+              skipped += 1;
+              return;
+            }
+            targetHave[up] = true;
+            toAppend.push({
+              name: vn,
+              required: v.required === true,
+              purpose: String(v.purpose || ''),
+              group: nextGroup,
+            });
+          });
+          var now = new Date().toISOString();
+          var nextProfiles = all.map(function (item) {
+            if (String(item.id) === String(sourceId)) {
+              var remain = (item.vars || []).filter(function (v) {
+                return (v.group || '') !== origKey;
+              });
+              return Object.assign({}, item, { vars: remain, updatedAt: now });
+            }
+            if (String(item.id) === String(targetId)) {
+              return Object.assign({}, item, { vars: (item.vars || []).concat(toAppend), updatedAt: now });
+            }
+            return item;
+          });
+          var msg = skipped
+            ? tt('profiles.moveSkipped', { count: toAppend.length, skipped: skipped })
+            : tt('profiles.moved', { sg: origKey || tt('group.ungrouped'), target: targetProfile.name, count: toAppend.length });
+          saveProfiles(nextProfiles, msg).then(function (ok) {
+            if (!ok) return;
+            var updatedSrc = nextProfiles.filter(function (x) {
+              return String(x.id) === String(sourceId);
+            })[0];
+            if (updatedSrc && String(selectedProfileId) === String(sourceId)) {
+              setProfileDraft(profileToDraft(updatedSrc));
+            }
+            setDialog(null);
+          });
+        }
+
+        var body = [
+          h(
+            'div',
+            { className: 'em-detail-summary' },
+            h('span', { className: 'em-card-name' }, (src ? src.name + ' / ' : '') + (origKey || tt('group.ungrouped'))),
+            h('span', { className: 'em-card-count em-count' }, tt('card.count', { count: srcVars.length })),
+          ),
+          others.length
+            ? h(
+                'div',
+                { className: 'em-fields' },
+                h(
+                  'div',
+                  { className: 'em-field' },
+                  h('span', null, tt('profiles.moveTarget')),
+                  h(
+                    'select',
+                    {
+                      className: 'em-select',
+                      value: targetId,
+                      onChange: function (e) {
+                        setDialog(Object.assign({}, dialog, { targetProfileId: e.target.value }));
+                      },
+                    },
+                    others.map(function (o) {
+                      return h('option', { key: o.id, value: o.id }, o.name);
+                    }),
+                  ),
+                ),
+                h(
+                  'div',
+                  { className: 'em-field' },
+                  h('span', null, tt('profiles.moveTargetSg')),
+                  h('input', {
+                    className: 'em-input',
+                    value: targetGroupName,
+                    placeholder: tt('group.ungrouped'),
+                    onChange: function (e) {
+                      setDialog(Object.assign({}, dialog, { targetGroupName: e.target.value }));
+                    },
+                  }),
+                ),
+              )
+            : h('div', { className: 'em-warnbox' }, h('span', null, tt('profiles.moveNoTarget'))),
+          h('div', { className: 'em-hint' }, tt('profiles.moveHint')),
+        ];
+        return overlay(tt('profiles.moveSubgroup'), body, [
+          h(
+            'button',
+            {
+              className: 'em-btn',
+              type: 'button',
+              onClick: function () {
+                setDialog(null);
+              },
+            },
+            tt('profiles.cancel'),
+          ),
+          h(
+            'button',
+            {
+              className: 'em-btn primary',
+              type: 'button',
+              disabled: !others.length || !srcVars.length,
+              onClick: doMove,
+            },
+            Icon('move', 13),
+            tt('profiles.moveConfirm'),
+          ),
+        ]);
+      }
+
+      function renderColumnDetail() {
+        var col = dialog.col || { name: '', items: [] };
+        var colItems = col.items || [];
+        var sgKey = dialog.origKey || '';
+        var p = profilesList().filter(function (x) {
+          return String(x.id) === String(dialog.profileId);
+        })[0];
+        var varKeys = colItems.map(function (it) {
+          return it.name;
+        });
+        var allShown = areAllVarsRevealed(varKeys);
+        var body = [
+          h(
+            'div',
+            { className: 'em-inline', style: { flexWrap: 'wrap', gap: '8px' } },
+            h('span', { className: 'em-card-count em-num' }, tt('card.count', { count: colItems.length })),
+            h(
+              'button',
+              {
+                className: 'em-btn' + (allShown ? ' primary' : ''),
+                type: 'button',
+                style: { marginInlineStart: 'auto' },
+                'aria-pressed': allShown ? 'true' : 'false',
+                onClick: function () {
+                  toggleManyVarsReveal(varKeys, allShown);
+                },
+              },
+              Icon(allShown ? 'eyeOff' : 'eye', 13),
+              allShown ? tt('profiles.hideAllVals') : tt('profiles.showAllVals'),
+            ),
+          ),
+          colItems.length
+            ? h(
+                'div',
+                null,
+                colItems.map(function (it) {
+                  var rev = isVarRevealed(it.name);
+                  return h(
+                    'div',
+                    {
+                      key: it.name,
+                      className: 'em-sgview-row',
+                      style: { gridTemplateColumns: '8px minmax(140px,1.2fr) minmax(140px,1.6fr) 28px 28px' },
+                    },
+                    h('span', { className: 'em-dot ' + (it.missing ? 'miss' : 'ok') }),
+                    h('span', { className: 'em-sg-name', title: it.name }, it.name),
+                    h(
+                      'button',
+                      {
+                        className: 'em-val-btn',
+                        type: 'button',
+                        disabled: !!it.missing,
+                        title: it.missing
+                          ? tt('profiles.absent')
+                          : rev
+                            ? tt('row.copyKV') + ' · ' + valueTextOf(it.value)
+                            : tt('toast.showFirst'),
+                        onClick: function () {
+                          if (!it.missing) copyOne(it, true);
+                        },
+                      },
+                      it.missing ? tt('profiles.absent') : rev ? valueTextOf(it.value) : maskValue(it.value),
+                    ),
+                    h(
+                      'button',
+                      {
+                        className: 'em-icon-btn',
+                        type: 'button',
+                        disabled: !!it.missing,
+                        title: rev ? tt('row.hide') : tt('row.reveal'),
+                        'aria-label': rev ? tt('row.hide') : tt('row.reveal'),
+                        onClick: function () {
+                          if (!it.missing) toggleVarReveal(it.name);
+                        },
+                      },
+                      Icon(rev ? 'eyeOff' : 'eye', 14),
+                    ),
+                    h(
+                      'button',
+                      {
+                        className: 'em-icon-btn',
+                        type: 'button',
+                        disabled: !!it.missing,
+                        title: tt('row.copyKV'),
+                        'aria-label': tt('row.copyKV'),
+                        onClick: function () {
+                          if (!it.missing) copyOne(it, true);
+                        },
+                      },
+                      Icon('copy', 13),
+                    ),
+                  );
+                }),
+              )
+            : h('div', { className: 'em-empty' }, tt('empty.title')),
+        ];
+        return overlay(
+          col.name || tt('group.ungrouped'),
+          body,
+          [
+            p
+              ? h(
+                  'button',
+                  {
+                    className: 'em-btn',
+                    type: 'button',
+                    style: { marginInlineEnd: 'auto' },
+                    onClick: function () {
+                      copySubgroup(p, sgKey);
+                    },
+                  },
+                  Icon('copy', 13),
+                  tt('profiles.copyAgent'),
+                )
+              : null,
+            h(
+              'button',
+              {
+                className: 'em-btn',
+                type: 'button',
+                onClick: function () {
+                  setDialog(null);
+                },
+              },
+              tt('common.close'),
+            ),
+          ],
+          'wide',
+        );
+      }
+
       function renderDialog() {
         if (dialog.type === 'meta') return renderMetaDialog();
         if (dialog.type === 'value') return renderValueDialog();
@@ -2895,10 +6610,18 @@
         if (dialog.type === 'importPick') return renderImportPick();
         if (dialog.type === 'import') return renderImportDialog();
         if (dialog.type === 'backups') return renderBackups();
-        if (dialog.type === 'bulkMeta') return renderBulkMetaDialog();
         if (dialog.type === 'columnDetail') return renderColumnDetail();
         if (dialog.type === 'groupEdit' || dialog.type === 'tagEdit') return renderGroupTagEdit();
         if (dialog.type === 'manage') return renderManageDialog();
+        if (dialog.type === 'copyConfirm') return renderCopyConfirmDialog();
+        if (dialog.type === 'valueConfirm') return renderValueConfirm();
+        if (dialog.type === 'deleteConfirm') return renderDeleteConfirm();
+        if (dialog.type === 'profileEdit') return renderProfileEditor();
+        if (dialog.type === 'profileInfo') return renderProfileInfoDialog();
+        if (dialog.type === 'subgroupEdit') return renderSubgroupEditDialog();
+        if (dialog.type === 'subgroupMove') return renderSubgroupMoveDialog();
+        if (dialog.type === 'profileDeleteConfirm') return renderProfileDeleteConfirm();
+        if (dialog.type === 'quickAdd') return renderQuickAdd();
         return null;
       }
 
@@ -2937,171 +6660,7 @@
         }
       }
 
-      function openBulkMeta(list) {
-        var common = null;
-        (list || selectedItems).forEach(function (it) {
-          var e = entryOf(it.name);
-          var ts = e && e.tags ? e.tags.slice() : [];
-          if (common === null) common = ts;
-          else
-            common = common.filter(function (t) {
-              return ts.indexOf(t) !== -1;
-            });
-        });
-        setDialog({ type: 'bulkMeta', targetItems: list || null, draft: { groupChange: false, group: null, tags: common || [], tagMode: 'replace' } });
-      }
-
-      function bulkMetaApply() {
-        if (!dialog || dialog.type !== 'bulkMeta') return;
-        var d = dialog.draft;
-        var next = JSON.parse(JSON.stringify(meta));
-        next.entries = next.entries || {};
-        (dialog.targetItems || selectedItems).forEach(function (it) {
-          var cur = next.entries[it.name] || { group: null, tags: [], note: '', pinned: false, order: 0 };
-          if (d.groupChange) cur.group = d.group === undefined ? null : d.group;
-          if (d.tagMode === 'append') {
-            var set = {};
-            (cur.tags || []).forEach(function (t) {
-              set[t] = true;
-            });
-            (d.tags || []).forEach(function (t) {
-              set[t] = true;
-            });
-            cur.tags = Object.keys(set);
-          } else {
-            cur.tags = (d.tags || []).slice();
-          }
-          next.entries[it.name] = cur;
-        });
-        saveMeta(next, tt('toast.saved')).then(function (ok) {
-          if (ok) setDialog(null);
-        });
-      }
-
-      function addBulkTag(name) {
-        var id = 't' + Date.now().toString(36);
-        var next = JSON.parse(JSON.stringify(meta));
-        next.tags = (next.tags || []).concat([{ id: id, name: name, color: null }]);
-        saveMeta(next).then(function () {
-          setDialog(function (cur) {
-            return cur && cur.type === 'bulkMeta'
-              ? Object.assign({}, cur, { draft: Object.assign({}, cur.draft, { tags: cur.draft.tags.concat([id]) }) })
-              : cur;
-          });
-        });
-      }
-
-      function renderBulkMetaDialog() {
-        var d = dialog.draft;
-        var groups = meta.groups || [];
-        var tags = meta.tags || [];
-        function setDraft(patch) {
-          setDialog(Object.assign({}, dialog, { draft: Object.assign({}, d, patch) }));
-        }
-        var groupValue = d.groupChange ? d.group || '' : '__keep__';
-        var body = [
-          h(
-            'div',
-            { className: 'em-field' },
-            h('span', null, tt('bulk.group')),
-            h(
-              'select',
-              {
-                className: 'em-select',
-                value: groupValue,
-                onChange: function (e) {
-                  var v = e.target.value;
-                  if (v === '__keep__') setDraft({ groupChange: false });
-                  else if (v === '') setDraft({ groupChange: true, group: null });
-                  else setDraft({ groupChange: true, group: v });
-                },
-              },
-              h('option', { value: '__keep__' }, tt('bulk.keepGroup')),
-              h('option', { value: '' }, tt('bulk.noGroup')),
-              groups.map(function (g) {
-                return h('option', { key: g.id, value: g.id }, g.name || g.id);
-              }),
-            ),
-          ),
-          h(
-            'div',
-            { className: 'em-field' },
-            h('span', null, tt('bulk.tagMode')),
-            h(
-              'select',
-              {
-                className: 'em-select',
-                value: d.tagMode || 'replace',
-                onChange: function (e) {
-                  setDraft({ tagMode: e.target.value });
-                },
-              },
-              h('option', { value: 'replace' }, tt('bulk.tagReplace')),
-              h('option', { value: 'append' }, tt('bulk.tagAppend')),
-            ),
-          ),
-          h(
-            'div',
-            { className: 'em-field' },
-            h('span', null, tt('bulk.tags')),
-            h(
-              'div',
-              { className: 'em-chips' },
-              tags.map(function (t) {
-                var on = d.tags.indexOf(t.id) !== -1;
-                return h(
-                  'button',
-                  {
-                    key: t.id,
-                    className: 'em-chip' + (on ? ' on' : ''),
-                    onClick: function () {
-                      setDraft({
-                        tags: on
-                          ? d.tags.filter(function (x) {
-                              return x !== t.id;
-                            })
-                          : d.tags.concat([t.id]),
-                      });
-                    },
-                  },
-                  t.name || t.id,
-                );
-              }),
-            ),
-            h(
-              'div',
-              { className: 'em-inline' },
-              h('input', {
-                className: 'em-input',
-                placeholder: tt('bulk.newTag'),
-                onKeyDown: function (e) {
-                  if (e.key === 'Enter' && e.target.value.trim()) {
-                    addBulkTag(e.target.value.trim());
-                    e.target.value = '';
-                  }
-                },
-              }),
-              h('span', { className: 'em-hint' }, '⏎'),
-            ),
-            h('div', { className: 'em-hint' }, tt('bulk.tagsHint')),
-          ),
-        ];
-        return overlay(tt('bulk.title'), body, [
-          h(
-            'button',
-            {
-              className: 'em-btn',
-              onClick: function () {
-                setDialog(null);
-              },
-            },
-            tt('bulk.cancel'),
-          ),
-          h('button', { className: 'em-btn primary', onClick: bulkMetaApply }, tt('bulk.apply', { count: dialog.targetItems ? dialog.targetItems.length : selectedCount() })),
-        ]);
-      }
-
-      function overlay(title, body, foot) {
+      function overlay(title, body, foot, extraClass) {
         return h(
           'div',
           {
@@ -3113,7 +6672,12 @@
           },
           h(
             'div',
-            { className: 'em-dialog', role: 'dialog', 'aria-modal': 'true', 'aria-label': typeof title === 'string' ? title : undefined },
+            {
+              className: 'em-dialog' + (extraClass ? ' ' + extraClass : ''),
+              role: 'dialog',
+              'aria-modal': 'true',
+              'aria-label': typeof title === 'string' ? title : undefined,
+            },
             h(
               'div',
               { className: 'em-dialog-head' },
@@ -3122,6 +6686,9 @@
                 'button',
                 {
                   className: 'em-icon-btn',
+                  type: 'button',
+                  title: tt('common.close'),
+                  'aria-label': tt('common.close'),
                   onClick: function () {
                     setDialog(null);
                   },
@@ -3129,7 +6696,7 @@
                 Icon('close', 16),
               ),
             ),
-            h('div', { className: 'em-dialog-body' }, body),
+            h('div', { className: 'em-dialog-body em-cq' }, body),
             foot ? h('div', { className: 'em-dialog-foot' }, foot) : null,
           ),
         );
@@ -3329,7 +6896,7 @@
               h('option', { value: 'machine' }, tt('edit.scope.machine')),
             ),
           ),
-          h('div', { className: 'em-warn' }, tt('edit.warn')),
+          h('div', { className: 'em-warnbox' }, Icon('lock', 14), h('span', null, tt('edit.backupHint'))),
           !d.isNew && dialog.item && dialog.item.protected ? h('div', { className: 'em-warn' }, tt('edit.warnProtected')) : null,
         ];
         var foot = [
@@ -3362,6 +6929,71 @@
         return overlay(d.isNew ? tt('edit.title.new') : tt('edit.title.edit'), body, foot);
       }
 
+      /* 覆盖已有变量的确认框：旧值 → 新值对比（旧值默认打码可展开），受保护变量红字告警，明示备份恢复。 */
+      function renderValueConfirm() {
+        var body = [
+          h('div', { className: 'em-statline' }, h('span', { className: 'em-stat mono' }, dialog.name)),
+          renderMaskedValue(tt('edit.oldValue'), dialog.oldValue, dialog.reveal, function () {
+            setDialog(Object.assign({}, dialog, { reveal: !dialog.reveal }));
+          }),
+          h(
+            'div',
+            { className: 'em-field' },
+            h('span', null, tt('edit.newValue')),
+            h('div', { className: 'em-input mono', style: { whiteSpace: 'pre-wrap', wordBreak: 'break-all' } }, valueTextOf(dialog.value)),
+          ),
+          dialog.protected ? h('div', { className: 'em-warn' }, tt('edit.warnProtected')) : null,
+          h('div', { className: 'em-warnbox' }, Icon('lock', 14), h('span', null, tt('edit.alreadyBacked'))),
+        ];
+        return overlay(tt('edit.overwriteTitle'), body, [
+          h(
+            'button',
+            {
+              className: 'em-btn',
+              onClick: function () {
+                setDialog(null);
+              },
+            },
+            tt('edit.cancel'),
+          ),
+          h('button', { className: 'em-btn primary', onClick: commitValueSave }, tt('edit.confirmWrite')),
+        ]);
+      }
+
+      /* 删除确认框：展示旧值预览（默认打码可展开），明示备份恢复。 */
+      function renderDeleteConfirm() {
+        var item = dialog.item || {};
+        var body = [
+          h('div', { className: 'em-statline' }, h('span', { className: 'em-stat mono' }, item.name || '')),
+          renderMaskedValue(tt('edit.oldValue'), item.value, dialog.reveal, function () {
+            setDialog(Object.assign({}, dialog, { reveal: !dialog.reveal }));
+          }),
+          item.protected ? h('div', { className: 'em-warn' }, tt('edit.warnProtected')) : null,
+          h('div', { className: 'em-warnbox' }, Icon('lock', 14), h('span', null, tt('edit.alreadyBacked'))),
+        ];
+        return overlay(tt('edit.deleteTitle'), body, [
+          h(
+            'button',
+            {
+              className: 'em-btn',
+              onClick: function () {
+                setDialog(null);
+              },
+            },
+            tt('edit.cancel'),
+          ),
+          h(
+            'button',
+            {
+              className: 'em-btn danger',
+              onClick: commitDelete,
+            },
+            Icon('trash', 14),
+            tt('edit.delete'),
+          ),
+        ]);
+      }
+
       function renderExportDialog() {
         var scopeState = dialog.exportSelected === true;
         var withState = dialog.exportWithValues === true;
@@ -3378,48 +7010,65 @@
         var body = [
           h(
             'div',
-            { className: 'em-field' },
-            h('span', null, tt('export.scope')),
+            { className: 'em-fields' },
             h(
-              'select',
-              {
-                className: 'em-select',
-                value: scopeState ? 'selected' : 'all',
-                onChange: function (e) {
-                  setDialog(Object.assign({}, dialog, { exportSelected: e.target.value === 'selected' }));
+              'div',
+              { className: 'em-field' },
+              h('span', null, tt('export.scope')),
+              h(
+                'select',
+                {
+                  className: 'em-select',
+                  value: scopeState ? 'selected' : 'all',
+                  onChange: function (e) {
+                    setDialog(Object.assign({}, dialog, { exportSelected: e.target.value === 'selected' }));
+                  },
                 },
-              },
-              h('option', { value: 'all' }, tt('export.scope.all') + ' (' + filtered.length + ')'),
-              h('option', { value: 'selected', disabled: selectedCount() === 0 }, tt('export.scope.selected', { count: selectedCount() })),
+                h('option', { value: 'all' }, tt('export.scope.all') + ' (' + filtered.length + ')'),
+                h(
+                  'option',
+                  { value: 'selected', disabled: selectedCount() === 0 },
+                  tt('export.scope.selected', { count: selectedCount() }),
+                ),
+              ),
+            ),
+            h(
+              'div',
+              { className: 'em-field' },
+              h('span', null, tt('format.label')),
+              h(
+                'select',
+                {
+                  className: 'em-select',
+                  value: dialog.exportFormat || 'json',
+                  onChange: function (e) {
+                    setDialog(Object.assign({}, dialog, { exportFormat: e.target.value }));
+                  },
+                },
+                ['json', 'dotenv', 'export', 'ps', 'kv', 'colon', 'name'].map(function (f) {
+                  return h('option', { key: f, value: f }, fmtLabels[f]);
+                }),
+              ),
             ),
           ),
           h(
             'div',
-            { className: 'em-field' },
-            h('span', null, tt('format.label')),
-            h(
-              'select',
-              {
-                className: 'em-select',
-                value: dialog.exportFormat || 'json',
-                onChange: function (e) {
-                  setDialog(Object.assign({}, dialog, { exportFormat: e.target.value }));
-                },
+            { className: 'em-baseline', style: { justifyContent: 'space-between' } },
+            h(Checkbox, {
+              checked: withState,
+              label: tt('export.includeValues'),
+              onChange: function (v) {
+                setDialog(Object.assign({}, dialog, { exportWithValues: v }));
               },
-              ['json', 'dotenv', 'export', 'ps', 'kv', 'colon', 'name'].map(function (f) {
-                return h('option', { key: f, value: f }, fmtLabels[f]);
-              }),
-            ),
+            }),
+            h('span', { className: 'em-hint em-num' }, tt('export.count', { count: count })),
           ),
-          h('div', { className: 'em-statline' }, h('span', { className: 'em-stat' }, tt('export.count', { count: count }))),
-          h(Checkbox, {
-            checked: withState,
-            label: tt('export.includeValues'),
-            onChange: function (v) {
-              setDialog(Object.assign({}, dialog, { exportWithValues: v }));
-            },
-          }),
-          withState ? h('div', { className: 'em-warnbox' }, Icon('lock', 14), h('span', null, tt('export.warnValues'))) : null,
+          h(
+            'div',
+            { className: 'em-slot-warn' + (withState ? '' : ' empty'), role: withState ? 'alert' : undefined },
+            Icon('lock', 14),
+            h('span', null, tt('export.warnValues')),
+          ),
         ];
         return overlay(tt('export.title'), body, [
           h(
@@ -3482,23 +7131,43 @@
         var g = p.meta && p.meta.groups ? p.meta.groups.length : 0;
         var tg = p.meta && p.meta.tags ? p.meta.tags.length : 0;
         var dry = dialog.dryResult;
-        var dryText = '';
+        var dryRows = null;
         if (dry) {
           var c = dry.changes || {};
-          function ln(k) {
+          dryRows = ['groups', 'tags', 'entries'].map(function (k) {
             var x = c[k] || {};
-            return k + ' +' + (x.added || 0) + ' ~' + (x.updated || 0) + ' -' + (x.removed || 0);
-          }
-          dryText = tt('import.dryTitle') + '  ' + ln('groups') + ' · ' + ln('tags') + ' · ' + ln('entries');
-          if (dry.willWrite && dry.willWrite.length) dryText += '\n' + tt('import.dryWillWrite', { count: dry.willWrite.length });
+            return h(
+              'div',
+              { key: k, className: 'em-dry-row' },
+              h('span', { className: 'em-hint' }, k),
+              h('span', { style: { color: 'var(--dsw-alias-state-success-primary)' } }, '+' + (x.added || 0)),
+              h('span', { style: { color: 'var(--dsw-alias-state-warn-primary)' } }, '~' + (x.updated || 0)),
+              h('span', { style: { color: 'var(--dsw-alias-state-error-primary)' } }, '-' + (x.removed || 0)),
+            );
+          });
         }
         var body = [
           h(
             'div',
-            { className: 'em-statline' },
-            h('span', { className: 'em-stat' }, tt('import.statVars', { count: vars.length })),
-            h('span', { className: 'em-stat' }, tt('import.statGroups', { count: g })),
-            h('span', { className: 'em-stat' }, tt('import.statTags', { count: tg })),
+            { className: 'em-summary-grid' },
+            h(
+              'div',
+              { className: 'em-summary-cell' },
+              h('span', { className: 'em-summary-label' }, tt('view.vars')),
+              h('span', { className: 'em-summary-val' }, String(vars.length)),
+            ),
+            h(
+              'div',
+              { className: 'em-summary-cell' },
+              h('span', { className: 'em-summary-label' }, tt('view.groups')),
+              h('span', { className: 'em-summary-val' }, String(g)),
+            ),
+            h(
+              'div',
+              { className: 'em-summary-cell' },
+              h('span', { className: 'em-summary-label' }, tt('view.tags')),
+              h('span', { className: 'em-summary-val' }, String(tg)),
+            ),
           ),
           h(
             'div',
@@ -3524,76 +7193,171 @@
               setDialog(Object.assign({}, dialog, { writeValues: v, dryResult: null }));
             },
           }),
-          dialog.writeValues === true
-            ? h('div', { className: 'em-warnbox' }, Icon('lock', 14), h('span', null, tt('import.writeWarn')))
-            : null,
-          dry ? h('div', { className: 'em-hint', style: { whiteSpace: 'pre-wrap' } }, dryText) : null,
+          h(
+            'div',
+            {
+              className: 'em-slot-warn' + (dialog.writeValues === true ? '' : ' empty'),
+              role: dialog.writeValues === true ? 'alert' : undefined,
+            },
+            Icon('lock', 14),
+            h('span', null, tt('import.writeWarn')),
+          ),
+          h(
+            'div',
+            { className: 'em-reveal' + (dry ? ' open' : ''), 'aria-live': 'polite' },
+            h(
+              'div',
+              null,
+              dry
+                ? h(
+                    'div',
+                    { className: 'em-dry-box' },
+                    h('span', { className: 'em-hint', style: { fontWeight: 600 } }, tt('import.dryTitle')),
+                    dryRows,
+                    dry.willWrite && dry.willWrite.length
+                      ? h('span', { className: 'em-hint em-num' }, tt('import.dryWillWrite', { count: dry.willWrite.length }))
+                      : null,
+                  )
+                : null,
+            ),
+          ),
         ];
         return overlay(tt('import.title'), body, [
           h(
             'button',
             {
+              className: 'em-btn ghost',
+              type: 'button',
+              style: { marginInlineEnd: 'auto' },
+              onClick: doImportPreview,
+            },
+            tt('import.previewBtn'),
+          ),
+          h(
+            'button',
+            {
               className: 'em-btn',
+              type: 'button',
               onClick: function () {
                 setDialog(null);
               },
             },
             tt('import.cancel'),
           ),
-          h('button', { className: 'em-btn', onClick: doImportPreview }, tt('import.previewBtn')),
-          h('button', { className: 'em-btn primary', onClick: doImport }, Icon('check', 14), tt('import.confirm')),
+          h('button', { className: 'em-btn primary', type: 'button', onClick: doImport }, Icon('check', 14), tt('import.confirm')),
+        ]);
+      }
+
+      /* 批量「复制 Key 和 Value」含明文前的轻量确认框。 */
+      function renderCopyConfirmDialog() {
+        var list = dialog.list || [];
+        var body = [
+          h(
+            'div',
+            { className: 'em-warnbox' },
+            Icon('lock', 14),
+            h(
+              'div',
+              { style: { display: 'flex', flexDirection: 'column', gap: '4px' } },
+              h('strong', { className: 'em-num' }, tt('batch.selected', { count: list.length })),
+              h('span', null, tt('export.warnValues')),
+            ),
+          ),
+        ];
+        return overlay(tt('batch.copyKV'), body, [
+          h(
+            'button',
+            {
+              className: 'em-btn',
+              type: 'button',
+              onClick: function () {
+                setDialog(null);
+              },
+            },
+            tt('edit.cancel'),
+          ),
+          h(
+            'button',
+            {
+              className: 'em-btn primary',
+              type: 'button',
+              onClick: function () {
+                var l = list;
+                setDialog(null);
+                doCopy(l, true, true);
+              },
+            },
+            tt('common.confirm'),
+          ),
         ]);
       }
 
       function renderBackups() {
         var list = dialog.items;
         var body;
-        if (list === null) body = [h('div', { className: 'em-empty' }, tt('loading'))];
-        else if (!list.length) body = [h('div', { className: 'em-empty' }, tt('backups.empty'))];
-        else
-          body = list.map(function (b) {
-            return h(
+        if (list === null) {
+          body = [
+            h(
               'div',
-              { key: b.backupId, className: 'em-list-line' },
-              h(
-                'span',
-                null,
-                (b.existed ? '↺ ' : '− ') +
-                  b.name +
-                  '  ·  ' +
-                  b.scope +
-                  (b.kind ? ' · ' + b.kind : '') +
-                  (b.op ? ' · ' + b.op : '') +
-                  (b.origin ? ' · ' + b.origin : ''),
-              ),
-              h(
-                'span',
-                { style: { display: 'flex', gap: 8, alignItems: 'center' } },
-                h('span', { className: 'em-hint' }, b.ts ? String(b.ts).slice(0, 19).replace('T', ' ') : ''),
-                h(
-                  'button',
-                  {
-                    className: 'em-btn',
-                    onClick: function () {
-                      callApi('restoreBackup', { backupId: b.backupId }).then(function (r) {
-                        if (r && r.ok) {
-                          showToast(tt('toast.saved'));
-                          setDialog(null);
-                          load();
-                        } else showToast(tt('toast.writeFailed', { msg: (r && r.message) || '' }), true);
-                      });
+              { 'aria-busy': 'true', 'aria-label': tt('loading') },
+              [0, 1, 2, 3].map(function (idx) {
+                return h(
+                  'div',
+                  { key: 'bsk:' + idx, className: 'em-backup-row' },
+                  h('span', { className: 'em-skel', style: { height: '16px', width: '65%' } }),
+                  h('span', { className: 'em-skel', style: { height: '14px', width: '124px' } }),
+                  h('span', { className: 'em-skel', style: { height: '26px', width: '52px' } }),
+                );
+              }),
+            ),
+          ];
+        } else if (!list.length) body = [h('div', { className: 'em-empty' }, tt('backups.empty'))];
+        else
+          body = [
+            h(
+              'div',
+              null,
+              list.map(function (b) {
+                var metaBits = [b.scope, b.kind, b.op, b.origin].filter(Boolean);
+                return h(
+                  'div',
+                  { key: b.backupId, className: 'em-backup-row' },
+                  h(
+                    'div',
+                    { className: 'em-backup-meta' },
+                    h('span', { className: 'em-backup-name' }, (b.existed ? '↺ ' : '− ') + b.name),
+                    metaBits.map(function (bit, idx) {
+                      return h('span', { key: idx, className: 'em-tagplain' }, bit);
+                    }),
+                  ),
+                  h('span', { className: 'em-backup-ts' }, b.ts ? String(b.ts).slice(0, 19).replace('T', ' ') : ''),
+                  h(
+                    'button',
+                    {
+                      className: 'em-btn',
+                      type: 'button',
+                      onClick: function () {
+                        callApi('restoreBackup', { backupId: b.backupId }).then(function (r) {
+                          if (r && r.ok) {
+                            showToast(tt('toast.saved'));
+                            setDialog(null);
+                            load();
+                          } else showToast(tt('toast.writeFailed', { msg: (r && r.message) || '' }), true);
+                        });
+                      },
                     },
-                  },
-                  tt('backups.restore'),
-                ),
-              ),
-            );
-          });
+                    tt('backups.restore'),
+                  ),
+                );
+              }),
+            ),
+          ];
         return overlay(tt('backups.title'), body, [
           h(
             'button',
             {
               className: 'em-btn',
+              type: 'button',
               onClick: function () {
                 setDialog(null);
               },

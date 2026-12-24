@@ -49,12 +49,30 @@
 - **规避**：属设计边界而非 bug；提示用户重启 DSH 或新开终端才生效（见 D-005）。
 - **验证**：重启 DSH 后新值可见。
 
+### 1b. 面板编辑值后列表仍显示旧值 / 刷新读不到新值（1.3.2 修复）
+
+- **症状**：Windows 面板里编辑一个「`process.env` 里已存在」的变量（如 `TEMP`/`ComSpec`）保存后，列表仍显示启动时的旧值；点刷新也一样。macOS 登录 shell 降级时，从配置文件删除的变量刷新后仍残留。
+- **根因**：`buildItems` 把 `process.env` 启动快照当「进程」来源且值优先级最高，Windows 无登录 shell 环境时**无条件覆盖**刚写入注册表的新值；编辑链路（写后 `load()`）与刷新链路（`force` 重读）最后都被快照盖回。**读取显示层**问题，非 D-005 的运行进程边界。
+- **规避**：合并口径改为「权威存储值优先，进程快照只作补充」——注册表 / 配置存在的键以它为准，`process.env` 仅补注册表 / 配置里没有的键。展开型变量显示存储原始值（取舍，见 CHANGELOG）。
+- **验证**：`npm test` 含「编辑 process.env 已存在变量后显示注册表新值」回归用例；实机：重启 DSH → 编辑 `ComSpec`/`TEMP` 为新值 → 保存后列表即新值，刷新仍新值。（面板点击为 A 档，待重启后补验）
+
+
 ### 2. 崩溃后误点 sanitizeProfile 导致配置还原
 
 - **症状**：插件崩溃后，点崩溃对话框第 3 个按钮，所有插件配置被还原。
 - **根因**：该按钮触发 `sanitizeProfile`，会重置 profile。
 - **规避**：崩溃恢复正解是 home 层写 `disabled: true` 后点「重启」，不要点第 3 个按钮（见 D-006）。
 - **验证**：崩溃恢复后原有插件配置保留。
+
+### 3. macOS 点刷新读不到最新环境变量（1.3.1 修复）
+
+- **症状**：macOS 上在 `~/.zshrc` / `~/.zprofile` 增删改 `export`，或 `launchctl setenv` 后，面板点刷新仍显示旧值 / 已删除变量不消失。
+- **根因**：三处叠加：
+  1. `readUnixEnv` 只解析 `/etc/environment` 与 `~/.profile`，macOS 默认 zsh 的配置文件完全没读；
+  2. `buildItems` 让 `process.env` 启动快照优先，覆盖刚读到的新值，并让已删除变量残留；
+  3. `list` 走 10s TTL 缓存，刷新也可能命中旧缓存。
+- **规避**：macOS 解析 zsh/bash 配置文件 + `/etc/*`；用**干净环境**执行登录 shell（预置 HOME/USER/PATH/TMPDIR/LANG/TERM，`zsh -ilc`，4s 超时降级）取实际生效环境作为进程来源；命令带 NUL 哨兵隔离 `.zshrc` 输出、立即关闭 stdin 防止 `read` 阻塞；读 `launchctl print gui/<uid>`；刷新传 `force:true` 绕缓存。**不要**用继承 `process.env` 的子 shell 取环境——它会把快照旧值带回来。降级时面板会显示提示。
+- **验证**：`~/.zshrc` 加 `export ZZ_TEST=1` → 刷新出现；改成 2 → 刷新变 2；删掉 → 刷新消失（实机验证待补）。
 
 ## 四、环境与平台（待补）
 

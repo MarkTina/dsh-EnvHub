@@ -17,6 +17,7 @@ export default [
         clearTimeout: 'readonly',
         requestAnimationFrame: 'readonly',
         cancelAnimationFrame: 'readonly',
+        IntersectionObserver: 'readonly',
         URL: 'readonly',
         Blob: 'readonly',
         FileReader: 'readonly',
