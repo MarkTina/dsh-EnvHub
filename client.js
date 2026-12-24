@@ -82,7 +82,7 @@
       'change.banner': '本次刷新：新增 {added} · 更新 {updated} · 移除 {removed}',
       'change.added': '新增',
       'change.updated': '更新',
-      'board.hint': '看板按当前筛选结果展示；点击卡片可编辑组织信息。',
+      'board.hint': '看板按当前筛选结果展示；点击卡片翻面查看全部变量，正反面按钮可打开详情或编辑。',
       'board.copyKey': '复制本列 Key',
       'board.copyKV': '复制本列 Key 和 Value',
       'board.select': '选择本列',
@@ -100,6 +100,14 @@
       'card.copyTag': '复制本标签',
       'card.addGroup': '新建组',
       'card.renameGroup': '重命名组',
+      'card.detail': '详情',
+      'card.edit': '编辑',
+      'card.flip': '翻面',
+      'card.unflip': '翻回正面',
+      'card.allVars': '全部变量',
+      'card.moreVars': '还有 {count} 个…',
+      'card.sensitiveCount': '疑似敏感 {count}',
+      'card.emptyCount': '空值 {count}',
       'row.copyName': '复制名称',
       'row.copyValue': '复制值',
       'row.edit': '编辑',
@@ -275,7 +283,7 @@
       'change.banner': 'This refresh: {added} added · {updated} updated · {removed} removed',
       'change.added': 'added',
       'change.updated': 'updated',
-      'board.hint': 'Board shows current filtered results; click a card to edit its organization.',
+      'board.hint': 'Board shows current filtered results; click a card to flip it and see all variables; buttons on both faces open details or edit.',
       'board.copyKey': 'Copy column Keys',
       'board.copyKV': 'Copy column Keys + Values',
       'board.select': 'Select column',
@@ -293,6 +301,14 @@
       'card.copyTag': 'Copy tag',
       'card.addGroup': 'New group',
       'card.renameGroup': 'Rename group',
+      'card.detail': 'Details',
+      'card.edit': 'Edit',
+      'card.flip': 'Flip',
+      'card.unflip': 'Flip back',
+      'card.allVars': 'All variables',
+      'card.moreVars': '{count} more…',
+      'card.sensitiveCount': '{count} sensitive',
+      'card.emptyCount': '{count} empty',
       'row.copyName': 'Copy name',
       'row.copyValue': 'Copy value',
       'row.edit': 'Edit',
@@ -797,6 +813,172 @@
       return h('div', { key: it.name }, row, menu);
     });
 
+    /* 全息分组卡：正面概要、背面全部变量；倾斜/光泽/摇摆/翻面见指导 Standard（Prism）。 */
+    function HoloGroupCard(props) {
+      var col = props.col || { name: '', items: [] };
+      var items = col.items || [];
+      var cardRef = useRef(null);
+      var shadowRef = useRef(null);
+      var wrapRef = useRef(null);
+      var flipState = useState(false);
+      var flipped = flipState[0];
+      var setFlipped = flipState[1];
+      var phys = useRef(null);
+      if (!phys.current)
+        phys.current = { rx: 0, ry: 0, vx: 0, vy: 0, lx: 34, ly: 22, vlx: 0, vly: 0, on: 0, turn: 0, vturn: 0, fx: null, fy: null, hover: false, flipTarget: 0, last: 0, visible: true, raf: 0 };
+      var reduced = useRef(typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      function toggleFlip() {
+        var p = phys.current;
+        var next = p.flipTarget === 0 ? 180 : 0;
+        p.flipTarget = next;
+        if (reduced.current) p.turn = next;
+        setFlipped(next === 180);
+      }
+      useEffect(function () {
+        var p = phys.current;
+        var reducedMotion = reduced.current;
+        function tick(ts) {
+          p.raf = requestAnimationFrame(tick);
+          if (!p.visible || !cardRef.current) { p.last = ts; return; }
+          var dt = p.last ? Math.min(0.05, (ts - p.last) / 1000) : 0.016;
+          p.last = ts;
+          var t = ts / 1000;
+          if (reducedMotion) {
+            p.rx = 0; p.ry = 0; p.turn = p.flipTarget;
+            if (p.hover && p.fx != null) { p.lx = p.fx * 100; p.ly = p.fy * 100; }
+          } else if (p.hover && p.fx != null) {
+            var tx = -(p.fy * 2 - 1) * 12;
+            var ty = (p.fx * 2 - 1) * 12;
+            p.vx += (140 * (tx - p.rx) - 15 * p.vx) * dt; p.rx += p.vx * dt;
+            p.vy += (140 * (ty - p.ry) - 15 * p.vy) * dt; p.ry += p.vy * dt;
+            var tlx = p.fx * 100, tly = p.fy * 100;
+            p.vlx += (160 * (tlx - p.lx) - 25.3 * p.vlx) * dt; p.lx += p.vlx * dt;
+            p.vly += (160 * (tly - p.ly) - 25.3 * p.vly) * dt; p.ly += p.vly * dt;
+          } else {
+            p.rx = 2.2 * Math.sin(0.9 * t + 0.6) + 0.8 * Math.sin(2.3 * t);
+            p.ry = 3.2 * Math.sin(0.7 * t) + 0.9 * Math.sin(1.9 * t + 1.2);
+            p.vx = 0; p.vy = 0; p.vlx = 0; p.vly = 0;
+            p.lx = Math.max(0, Math.min(100, 34 + p.ry * 3));
+            p.ly = Math.max(0, Math.min(100, 22 - p.rx * 3));
+          }
+          if (!reducedMotion) {
+            p.on += ((p.hover ? 1 : 0) - p.on) * (1 - Math.exp(-7 * dt));
+            var vacc = 70 * (p.flipTarget - p.turn) - 11 * p.vturn;
+            p.vturn += vacc * dt; p.turn += p.vturn * dt;
+            if (Math.abs(p.flipTarget - p.turn) < 0.01 && Math.abs(p.vturn) < 0.01) { p.turn = p.flipTarget; p.vturn = 0; }
+          } else { p.on = p.hover ? 1 : 0; }
+          var rad = (p.turn * Math.PI) / 180;
+          var edgeAmt = Math.abs(Math.sin(rad));
+          cardRef.current.style.transform = 'translateZ(' + edgeAmt * 40 + 'px) rotateX(' + p.rx + 'deg) rotateY(' + (p.turn + p.ry) + 'deg)';
+          cardRef.current.style.setProperty('--lx', p.lx + '%');
+          cardRef.current.style.setProperty('--ly', p.ly + '%');
+          cardRef.current.style.setProperty('--em-on', String(p.on));
+          if (wrapRef.current) wrapRef.current.style.setProperty('--em-on', String(p.on));
+          cardRef.current.style.setProperty('--em-edge', edgeAmt > 0.02 ? '1' : '0');
+          var sealDeg = (Math.atan2(p.ly - 50, p.lx - 50) * 180) / Math.PI * 1.5 + (p.ry + p.turn) * 6;
+          cardRef.current.style.setProperty('--seal-a', sealDeg + 'deg');
+          if (shadowRef.current)
+            shadowRef.current.style.transform = 'translateX(calc(-50% + ' + -p.ry * 1.8 + 'px)) translateY(' + (p.rx * 1.2 + edgeAmt * 14) + 'px) scaleX(' + (1 - edgeAmt * 0.45) + ')';
+        }
+        p.raf = requestAnimationFrame(tick);
+        var io = null;
+        if (typeof IntersectionObserver !== 'undefined' && wrapRef.current) {
+          io = new IntersectionObserver(function (es) { p.visible = es[0].isIntersecting; p.last = 0; }, { threshold: 0.01 });
+          io.observe(wrapRef.current);
+        }
+        return function () { cancelAnimationFrame(p.raf); if (io) io.disconnect(); };
+      }, []);
+      function onMove(e) {
+        var p = phys.current;
+        var r = e.currentTarget.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        p.fx = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+        p.fy = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+        p.hover = true;
+      }
+      function act(fn) {
+        return function (e) { e.stopPropagation(); if (fn) fn(); };
+      }
+      var srcCount = {};
+      var sensitiveN = 0;
+      var emptyN = 0;
+      items.forEach(function (it) {
+        (it.sources || []).forEach(function (s) { srcCount[s] = (srcCount[s] || 0) + 1; });
+        if (it.sensitive) sensitiveN += 1;
+        if (!it.value) emptyN += 1;
+      });
+      function valueText(it) { return props.showValues ? (it.value === '' ? '∅' : it.value) : '••••••'; }
+      function faceBtns(backFace) {
+        return h('div', { className: 'em-holo-btns em-holo-d2' },
+          h('button', { className: 'em-holo-btn', onClick: act(function () { props.onDetail(col); }) }, tt('card.detail')),
+          h('button', { className: 'em-holo-btn primary', onClick: act(function () { props.onEdit(col); }) }, tt('card.edit')),
+          h('button', { className: 'em-holo-btn', 'aria-pressed': backFace ? undefined : flipped, onClick: act(toggleFlip), title: backFace ? tt('card.unflip') : tt('card.flip') }, backFace ? tt('card.unflip') : tt('card.flip')),
+        );
+      }
+      function iconRow() {
+        return h('span', { style: { display: 'flex', gap: 4, marginLeft: 'auto', flex: 'none' } },
+          h('button', { className: 'em-holo-iconbtn', title: tt('board.copyKey'), disabled: !items.length, onClick: act(function () { props.onCopy(col, false); }) }, Icon('copy', 12)),
+          h('button', { className: 'em-holo-iconbtn', title: tt('board.copyKV'), disabled: !items.length, onClick: act(function () { props.onCopy(col, true); }) }, Icon('copy', 12)),
+          h('button', { className: 'em-holo-iconbtn', title: props.allOn ? tt('board.unselect') : tt('board.select'), disabled: !items.length, onClick: act(function () { props.onSelect(col); }) }, Icon(props.allOn ? 'check' : 'plus', 12)),
+        );
+      }
+      var frontPrint = h('div', { className: 'em-holo-print' },
+        h('div', { style: { display: 'flex', alignItems: 'center', gap: 6, transform: 'translateZ(8px)' } },
+          col.color ? h('span', { className: 'em-dot', style: { background: col.color } }) : null,
+          h('span', { style: { fontSize: 11, letterSpacing: '.08em', opacity: 0.85 } }, props.dim === 'tag' ? tt('view.dimTag') : tt('view.dimGroup')),
+          sensitiveN ? h('span', { className: 'em-tag' }, tt('card.sensitiveCount', { count: sensitiveN })) : null,
+          iconRow(),
+        ),
+        h('div', { className: 'em-holo-window em-holo-d1', style: { marginTop: 16 } },
+          h('div', { title: col.name, style: { fontSize: 19, fontWeight: 700, lineHeight: 1.3, wordBreak: 'break-word', textShadow: '0 1px 8px rgba(0,0,0,.35)' } }, col.name),
+          h('div', { style: { marginTop: 6, fontSize: 13, opacity: 0.92 } }, tt('card.count', { count: items.length })),
+        ),
+        h('div', { className: 'em-holo-seal em-holo-d2', 'aria-hidden': true }),
+        h('div', { style: { display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 14, transform: 'translateZ(8px)' } },
+          Object.keys(srcCount).map(function (s) { return h('span', { key: s, className: 'em-badge ' + s, title: s }, tt('src.' + s) + ' ' + srcCount[s]); }),
+          emptyN ? h('span', { className: 'em-tag' }, tt('card.emptyCount', { count: emptyN })) : null,
+        ),
+        h('div', { style: { marginTop: 12, fontFamily: 'ui-monospace,Menlo,Consolas,monospace', fontSize: 11.5, lineHeight: 1.7, opacity: 0.88, transform: 'translateZ(6px)', wordBreak: 'break-all' } },
+          items.slice(0, 4).map(function (it) { return h('div', { key: it.name, title: it.name }, it.name); }),
+          items.length > 4 ? h('div', null, tt('card.moreVars', { count: items.length - 4 })) : null,
+          !items.length ? h('div', { style: { fontFamily: 'inherit' } }, tt('empty.title')) : null,
+        ),
+        faceBtns(false),
+      );
+      var backPrint = h('div', { className: 'em-holo-print' },
+        h('div', { style: { display: 'flex', alignItems: 'center', gap: 6, transform: 'translateZ(8px)' } },
+          h('span', { style: { fontSize: 11, letterSpacing: '.08em', opacity: 0.85 } }, tt('card.allVars')),
+          h('span', { title: col.name, style: { fontWeight: 600, fontSize: 13, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' } }, col.name),
+          h('span', { style: { opacity: 0.8, fontSize: 12 } }, items.length),
+          iconRow(),
+        ),
+        h('div', { className: 'em-holo-rowlist' },
+          items.length ? items.map(function (it) {
+            return h('button', { key: it.name, className: 'em-holo-kv', title: tt('row.editMeta'), onClick: act(function () { props.onOpenItem(it); }) }, h('b', null, it.name), h('span', null, ' = ' + valueText(it)));
+          }) : h('div', { style: { opacity: 0.85, fontSize: 12 } }, tt('empty.title')),
+        ),
+        faceBtns(true),
+      );
+      function face(cls, print) {
+        return h('div', { className: 'em-holo-face ' + cls }, h('div', { className: 'em-holo-foil', 'aria-hidden': true }), print, h('div', { className: 'em-holo-glare', 'aria-hidden': true }), h('div', { className: 'em-holo-rim', 'aria-hidden': true }));
+      }
+      var edges = [];
+      for (var ei = 0; ei < 10; ei++) edges.push(h('div', { key: ei, className: 'em-holo-edge', style: { transform: 'translateZ(' + (-4.5 + ei) + 'px)' } }));
+      return h('div', {
+        ref: wrapRef,
+        className: 'em-holo-wrap',
+        role: 'group',
+        'aria-label': col.name + ' · ' + items.length,
+        onPointerMove: onMove,
+        onPointerLeave: function () { phys.current.hover = false; phys.current.fx = null; phys.current.fy = null; },
+        onClick: function (e) { if (!(e.target.closest && e.target.closest('button'))) toggleFlip(); },
+      },
+        h('div', { className: 'em-holo-glow', 'aria-hidden': true }),
+        h('div', { ref: shadowRef, className: 'em-holo-shadow', 'aria-hidden': true }),
+        h('div', { ref: cardRef, className: 'em-holo-card' }, edges, face('em-holo-front', frontPrint), face('em-holo-back', backPrint)),
+      );
+    }
+
     var CSS =
       '' +
       '.em-root{display:flex;flex-direction:column;min-height:0;background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);font-size:13px;}' +
@@ -869,18 +1051,37 @@
       '.em-seg{display:inline-flex;border:1px solid var(--dsw-alias-border-l1);border-radius:8px;overflow:hidden;}' +
       '.em-seg-btn{border:0;background:transparent;color:var(--dsw-alias-label-secondary);font-size:12px;padding:4px 12px;cursor:pointer;}' +
       '.em-seg-btn.on{background:var(--dsw-alias-brand-primary);color:#fff;}' +
-      '.em-board{display:flex;gap:12px;align-items:flex-start;padding-bottom:8px;}' +
-      '.em-kcol{flex:0 0 264px;max-width:264px;border:1px solid var(--dsw-alias-border-l1);border-radius:12px;background:var(--dsw-alias-bg-layer-1);display:flex;flex-direction:column;}' +
-      '.em-kcol-head{display:flex;align-items:center;gap:6px;padding:8px 12px;border-bottom:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-layer-2);border-radius:12px 12px 0 0;}' +
-      '.em-kcol-name{font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}' +
-      '.em-kcol-count{color:var(--dsw-alias-label-secondary);font-size:12px;margin-left:auto;}' +
-      '.em-kcol-actions{display:flex;gap:2px;align-items:center;flex:none;}' +
-      '.em-kcol-body{display:flex;flex-direction:column;gap:8px;padding:8px;}' +
-      '.em-kcol-empty{color:var(--dsw-alias-label-secondary);font-size:12px;padding:14px;text-align:center;}' +
-      '.em-kcard{border:1px solid var(--dsw-alias-border-l1);border-radius:10px;background:var(--dsw-alias-bg-base);padding:8px 10px;cursor:pointer;}' +
-      '.em-kcard:hover{background:var(--dsw-alias-bg-layer-2);}' +
-      '.em-kcard-top{display:flex;align-items:center;gap:6px;}' +
-      '.em-kcard-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;}' +
+      '.em-board{display:flex;flex-wrap:wrap;gap:22px 16px;align-items:flex-start;padding:10px 2px 22px;}' +
+      /* 全息分组卡（Prism / Standard）：倾斜·光泽·反光·边缘厚度 */
+      '.em-holo-wrap{position:relative;flex:0 0 268px;width:268px;perspective:1600px;}' +
+      '.em-holo-glow{position:absolute;left:50%;top:46%;width:340px;height:340px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,hsl(228 85% 64%/.3),transparent);opacity:calc(.13 + var(--em-on,0)*.4);pointer-events:none;}' +
+      '.em-holo-shadow{position:absolute;left:50%;bottom:-24px;width:84%;height:46px;border-radius:50%;background:rgba(0,0,0,.6);filter:blur(22px);pointer-events:none;}' +
+      '.em-holo-card{position:relative;width:100%;height:348px;transform-style:preserve-3d;--lx:34%;--ly:22%;--em-on:0;--em-edge:0;--seal-a:0deg;}' +
+      '.em-holo-edge{position:absolute;inset:0;border-radius:18px;background:rgb(26 42 138);opacity:var(--em-edge);pointer-events:none;}' +
+      '.em-holo-face{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform-style:preserve-3d;color:rgb(244 244 246);background:radial-gradient(60% 40% at 50% 0%,rgb(90 150 255/.55),transparent),linear-gradient(170deg,rgb(13 35 168),rgb(8 18 102) 55%,rgb(22 15 92));box-shadow:inset 0 0 0 1px rgb(170 200 255/.18);}' +
+      '.em-holo-front{transform:translateZ(5px);touch-action:none;}' +
+      '.em-holo-back{transform:rotateY(180deg) translateZ(5px);background:radial-gradient(60% 40% at 50% 0%,rgb(90 150 255/.45),transparent),linear-gradient(170deg,rgb(20 28 130),rgb(8 18 102) 55%,rgb(26 15 92));}' +
+      '.em-holo-foil{position:absolute;inset:0;border-radius:18px;overflow:hidden;pointer-events:none;background:radial-gradient(at var(--lx) var(--ly),rgb(170 220 255/.9),transparent 60%);opacity:calc(.15 + var(--em-on)*.45);}' +
+      '.em-holo-glare{position:absolute;inset:0;border-radius:18px;overflow:hidden;pointer-events:none;background:radial-gradient(at var(--lx) var(--ly),rgb(255 255 255/.6),rgb(255 255 255/.14) 28%,rgb(0 0 0/.3) 95%);mix-blend-mode:overlay;opacity:calc(.25 + var(--em-on)*.45);}' +
+      '.em-holo-rim{position:absolute;inset:0;border-radius:18px;padding:1.5px;background:radial-gradient(at var(--lx) var(--ly),rgb(170 220 255/.9),rgb(255 255 255/.05) 42%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;opacity:calc(.6 + var(--em-on)*.4);pointer-events:none;}' +
+      '.em-holo-print{position:absolute;inset:0;border-radius:18px;transform-style:preserve-3d;display:flex;flex-direction:column;padding:16px 18px;box-sizing:border-box;}' +
+      '.em-holo-window{border-radius:14px;padding:12px 14px;background:radial-gradient(46% 50% at var(--lx) var(--ly),rgb(255 175 235/.55),rgb(255 175 235/.4) 18%,rgb(255 175 235/.22) 38%,rgb(255 175 235/.09) 60%,rgb(255 175 235/.02) 82%,transparent),radial-gradient(54% 56% at calc(100% - var(--lx)) 74%,rgb(125 225 255/.45),rgb(125 225 255/.32) 18%,rgb(125 225 255/.17) 38%,rgb(125 225 255/.07) 60%,rgb(125 225 255/.015) 82%,transparent),radial-gradient(70% 55% at 30% 100%,rgb(150 255 210/.3),transparent 75%),linear-gradient(170deg,rgb(59 98 230),rgb(42 63 191) 55%,rgb(58 47 168));box-shadow:inset 0 0 0 1px rgb(170 200 255/.28);}' +
+      '.em-holo-d1{transform:translateZ(10px);}' +
+      '.em-holo-d2{transform:translateZ(18px);}' +
+      '.em-holo-seal{position:absolute;right:18px;top:54px;width:44px;height:44px;border-radius:50%;background:conic-gradient(from var(--seal-a),rgb(255 154 200),rgb(255 224 138),rgb(164 255 207),rgb(143 220 255),rgb(183 155 255),rgb(255 154 200),rgb(255 224 138),rgb(164 255 207),rgb(143 220 255),rgb(183 155 255),rgb(255 154 200));box-shadow:inset 0 0 0 1px rgb(255 255 255/.6);pointer-events:none;}' +
+      '.em-holo-seal::after{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,rgb(255 255 255/.35) 0 1px,transparent 1px 3.5px);}' +
+      '.em-holo-btns{display:flex;gap:8px;margin-top:auto;}' +
+      '.em-holo-btn{flex:1;border:1px solid rgb(255 255 255/.35);background:rgb(255 255 255/.12);color:#fff;border-radius:10px;padding:7px 8px;font-size:12.5px;cursor:pointer;white-space:nowrap;}' +
+      '.em-holo-btn:hover{background:rgb(255 255 255/.24);}' +
+      '.em-holo-btn.primary{background:rgb(255 255 255/.88);color:rgb(13 35 168);font-weight:600;}' +
+      '.em-holo-iconbtn{border:1px solid rgb(255 255 255/.3);background:rgb(255 255 255/.1);color:#fff;border-radius:8px;padding:4px 6px;cursor:pointer;line-height:0;}' +
+      '.em-holo-iconbtn:disabled{opacity:.45;cursor:not-allowed;}' +
+      '.em-holo-rowlist{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:5px;margin-top:10px;padding-right:2px;}' +
+      '.em-holo-kv{display:block;width:100%;text-align:left;border:1px solid rgb(255 255 255/.14);background:rgb(0 0 0/.18);border-radius:9px;padding:6px 9px;color:inherit;cursor:pointer;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;line-height:1.45;word-break:break-all;box-sizing:border-box;}' +
+      '.em-holo-kv:hover{background:rgb(255 255 255/.12);}' +
+      '.em-holo-kv b{color:#fff;}' +
+      '.em-holo-kv span{color:rgb(244 244 246/.85);}' +
+      '@media (prefers-reduced-motion:reduce){.em-holo-foil,.em-holo-glare{opacity:.3;}}' +
       '.em-icon-btn{border:0;background:transparent;color:var(--dsw-alias-label-secondary);padding:3px;border-radius:6px;cursor:pointer;line-height:0;}' +
       '.em-icon-btn:hover{background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);}' +
       '.em-batch{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 16px;border-top:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-layer-2);}' +
@@ -2695,6 +2896,7 @@
         if (dialog.type === 'import') return renderImportDialog();
         if (dialog.type === 'backups') return renderBackups();
         if (dialog.type === 'bulkMeta') return renderBulkMetaDialog();
+        if (dialog.type === 'columnDetail') return renderColumnDetail();
         if (dialog.type === 'groupEdit' || dialog.type === 'tagEdit') return renderGroupTagEdit();
         if (dialog.type === 'manage') return renderManageDialog();
         return null;
@@ -2735,9 +2937,9 @@
         }
       }
 
-      function openBulkMeta() {
+      function openBulkMeta(list) {
         var common = null;
-        selectedItems.forEach(function (it) {
+        (list || selectedItems).forEach(function (it) {
           var e = entryOf(it.name);
           var ts = e && e.tags ? e.tags.slice() : [];
           if (common === null) common = ts;
@@ -2746,7 +2948,7 @@
               return ts.indexOf(t) !== -1;
             });
         });
-        setDialog({ type: 'bulkMeta', draft: { groupChange: false, group: null, tags: common || [], tagMode: 'replace' } });
+        setDialog({ type: 'bulkMeta', targetItems: list || null, draft: { groupChange: false, group: null, tags: common || [], tagMode: 'replace' } });
       }
 
       function bulkMetaApply() {
@@ -2754,7 +2956,7 @@
         var d = dialog.draft;
         var next = JSON.parse(JSON.stringify(meta));
         next.entries = next.entries || {};
-        selectedItems.forEach(function (it) {
+        (dialog.targetItems || selectedItems).forEach(function (it) {
           var cur = next.entries[it.name] || { group: null, tags: [], note: '', pinned: false, order: 0 };
           if (d.groupChange) cur.group = d.group === undefined ? null : d.group;
           if (d.tagMode === 'append') {
@@ -2895,7 +3097,7 @@
             },
             tt('bulk.cancel'),
           ),
-          h('button', { className: 'em-btn primary', onClick: bulkMetaApply }, tt('bulk.apply', { count: selectedCount() })),
+          h('button', { className: 'em-btn primary', onClick: bulkMetaApply }, tt('bulk.apply', { count: dialog.targetItems ? dialog.targetItems.length : selectedCount() })),
         ]);
       }
 
