@@ -1178,6 +1178,28 @@
       '.em-seg-btn{border:0;background:transparent;color:var(--dsw-alias-label-secondary);font-size:12px;padding:4px 12px;border-radius:6px;cursor:pointer;white-space:nowrap;transition:background .15s ease-out,color .15s ease-out;}' +
       '.em-seg-btn.on{background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);box-shadow:0 1px 2px rgba(0,0,0,.08);}' +
       '.em-board{display:flex;gap:12px;align-items:flex-start;padding-bottom:8px;}' +
+      '.em-book{position:relative;perspective:1100px;perspective-origin:30% 50%;transform-style:preserve-3d;display:flex;flex-direction:column;}' +
+      '.em-book:hover,.em-book:focus-within,.em-book:active{z-index:2;}' +
+      '.em-book-cover{position:relative;flex:1 1 auto;display:flex;flex-direction:column;cursor:pointer;border:1px solid var(--dsw-alias-border-l1);border-radius:12px;background:var(--dsw-alias-bg-base);padding:14px;gap:10px;transition:border-color .15s ease-out,background .15s ease-out,transform 420ms cubic-bezier(0.3,1.2,0.5,1);}' +
+      '.em-book-cover:hover{border-color:var(--dsw-alias-brand-primary);background:var(--dsw-alias-bg-layer-1);}' +
+      '.em-book-layer{transform-origin:0 50%;backface-visibility:hidden;transform:translateZ(var(--em-z,0px)) rotateY(0deg);transition:transform 420ms cubic-bezier(0.3,1.2,0.5,1);transition-delay:var(--em-d-rest,0ms);}' +
+      '.em-book:hover .em-book-layer,.em-book:focus-within .em-book-layer,.em-book:active .em-book-layer{transform:translateZ(var(--em-z,0px)) rotateY(var(--em-angle,0deg));transition-delay:var(--em-d-open,0ms);}' +
+      '.em-book-back{position:absolute;inset:6px;border-radius:6px;background:var(--dsw-alias-bg-layer-2);border:1px solid var(--dsw-alias-border-l1);pointer-events:none;}' +
+      '.em-book-page{position:absolute;inset-block:8px;inset-inline-start:4px;inset-inline-end:8px;border-radius:4px;background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l1);overflow:hidden;pointer-events:none;}' +
+      '.em-book-pcontent{padding:12px 14px 12px 18px;}' +
+      '.em-book-phead{height:9px;width:52%;border-radius:3px;background:var(--dsw-alias-label-secondary);opacity:.65;margin-bottom:14px;}' +
+      '.em-book-pline{height:6px;border-radius:3px;background:var(--dsw-alias-border-l2);opacity:.55;margin-bottom:9px;}' +
+      '.em-book-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(0,0,0,.06) 55%,transparent 85%);opacity:0;transition:opacity 420ms ease;transition-delay:var(--em-d-rest,0ms);}' +
+      '.em-book:hover .em-book-shade,.em-book:focus-within .em-book-shade,.em-book:active .em-book-shade{opacity:var(--em-shade-open,0);transition-delay:var(--em-d-open,0ms);}' +
+      '.em-book-shadow{position:absolute;border-radius:12px;background:#23272e;pointer-events:none;transform-origin:50% 0;transition:opacity 420ms ease,transform 420ms cubic-bezier(0.3,1.2,0.5,1);}' +
+      '.em-book-sh-rc{inset-inline:4px;top:4px;bottom:0;filter:blur(4px);opacity:.09;transform:translateY(2px);}' +
+      '.em-book-sh-ra{inset:0;filter:blur(14px);opacity:.05;transform:translateY(6px);}' +
+      '.em-book-sh-oc{inset-inline:4px;top:4px;bottom:0;filter:blur(12px);opacity:0;transform:translateY(14px) scaleX(1.03);}' +
+      '.em-book-sh-oa{inset:0;filter:blur(32px);opacity:0;transform:translateY(18px) scaleX(1.03);}' +
+      '.em-book:hover .em-book-sh-rc,.em-book:focus-within .em-book-sh-rc,.em-book:active .em-book-sh-rc,.em-book:hover .em-book-sh-ra,.em-book:focus-within .em-book-sh-ra,.em-book:active .em-book-sh-ra{opacity:0;}' +
+      '.em-book:hover .em-book-sh-oc,.em-book:focus-within .em-book-sh-oc,.em-book:active .em-book-sh-oc{opacity:.1;}' +
+      '.em-book:hover .em-book-sh-oa,.em-book:focus-within .em-book-sh-oa,.em-book:active .em-book-sh-oa{opacity:.05;}' +
+      '@media (prefers-reduced-motion:reduce){.em-book:hover .em-book-layer,.em-book:focus-within .em-book-layer,.em-book:active .em-book-layer{transform:translateZ(var(--em-z,0px)) rotateY(0deg) translateY(-2px);}.em-book:hover .em-book-shade,.em-book:focus-within .em-book-shade,.em-book:active .em-book-shade{opacity:0;}}' +
       '.em-kcol{flex:0 0 264px;max-width:264px;border-radius:12px;background:var(--dsw-alias-bg-layer-1);display:flex;flex-direction:column;overflow:hidden;}' +
       '.em-kcol-head{display:flex;align-items:baseline;gap:6px;padding:8px 12px;border-block-end:1px solid var(--dsw-alias-border-l1);}' +
       '.em-kcol-name{font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}' +
@@ -3363,102 +3385,143 @@
           var subLabels = subOrder.map(function (sg) {
             return sg + ' ×' + subGroups[sg].length;
           });
+          var bookPages = [];
+          for (var bn = 1; bn <= 4; bn++) {
+            var bAng = 24 * Math.pow(0.7, bn);
+            var bGap = 24 * Math.pow(0.7, bn - 1) - bAng;
+            var bWidths = bn === 1 ? [92, 78, 85, 64, 80] : [88, 95, 70, 90, 76, 84];
+            var bLines = bWidths.map(function (w, idx) {
+              return h('div', { key: idx, className: 'em-book-pline', style: { width: w + '%' } });
+            });
+            if (bn === 1) bLines.unshift(h('div', { key: 'hd', className: 'em-book-phead' }));
+            bookPages.push(
+              h(
+                'div',
+                {
+                  key: 'bp' + bn,
+                  'aria-hidden': true,
+                  className: 'em-book-page em-book-layer',
+                  style: {
+                    '--em-angle': -bAng + 'deg',
+                    '--em-z': (5 - bn) * 0.6 + 'px',
+                    '--em-d-open': 28 * bn + 'ms',
+                    '--em-d-rest': 28 * (4 - bn) + 'ms',
+                    '--em-shade-open': String(Math.min(1, bGap / 6) * Math.max(0, 1 - bGap / 30)),
+                  },
+                },
+                h('div', { className: 'em-book-pcontent' }, bLines),
+                h('div', { className: 'em-book-shade' }),
+              ),
+            );
+          }
+          var bookLayers = [
+            h('div', { key: 'sh-rc', 'aria-hidden': true, className: 'em-book-shadow em-book-sh-rc' }),
+            h('div', { key: 'sh-ra', 'aria-hidden': true, className: 'em-book-shadow em-book-sh-ra' }),
+            h('div', { key: 'sh-oc', 'aria-hidden': true, className: 'em-book-shadow em-book-sh-oc' }),
+            h('div', { key: 'sh-oa', 'aria-hidden': true, className: 'em-book-shadow em-book-sh-oa' }),
+            h('div', { key: 'back', 'aria-hidden': true, className: 'em-book-back' }),
+          ].concat(bookPages);
           return h(
             'div',
-            {
-              key: p.id,
-              className: 'em-pcard',
-              role: 'button',
-              tabIndex: 0,
-              'aria-label': p.name + ' · ' + tt('profiles.open'),
-              title: tt('profiles.open'),
-              onClick: function () {
-                openProfileDetail(p);
-              },
-              onKeyDown: function (e) {
-                if (e && (e.key === 'Enter' || e.key === ' ')) {
-                  e.preventDefault();
+            { key: p.id, className: 'em-book' },
+            bookLayers,
+            h(
+              'div',
+              {
+                className: 'em-book-cover em-book-layer',
+                role: 'button',
+                tabIndex: 0,
+                'aria-label': p.name + ' · ' + tt('profiles.open'),
+                title: tt('profiles.open'),
+                style: { '--em-angle': '-24deg', '--em-z': '3px', '--em-d-open': '0ms', '--em-d-rest': '112ms' },
+                onClick: function () {
                   openProfileDetail(p);
-                }
+                },
+                onKeyDown: function (e) {
+                  if (e && (e.key === 'Enter' || e.key === ' ')) {
+                    e.preventDefault();
+                    openProfileDetail(p);
+                  }
+                },
               },
-            },
-            h(
-              'div',
-              { className: 'em-pcard-top' },
-              h('span', { className: 'em-pcard-name', title: p.name }, p.name),
               h(
-                'span',
-                { className: 'em-pcard-status' },
+                'div',
+                { className: 'em-pcard-top' },
+                h('span', { className: 'em-pcard-name', title: p.name }, p.name),
                 h(
-                  'div',
-                  { className: 'em-track', role: 'progressbar', 'aria-valuenow': pct, 'aria-valuemin': 0, 'aria-valuemax': 100 },
-                  h('div', {
-                    className: 'em-track-fill',
-                    style: { width: pct + '%' },
-                  }),
+                  'span',
+                  { className: 'em-pcard-status' },
+                  h(
+                    'div',
+                    { className: 'em-track', role: 'progressbar', 'aria-valuenow': pct, 'aria-valuemin': 0, 'aria-valuemax': 100 },
+                    h('div', {
+                      className: 'em-track-fill',
+                      style: { width: pct + '%' },
+                    }),
+                  ),
+                  h('span', { className: 'em-hint em-count' }, presentCount + '/' + totalVars),
                 ),
-                h('span', { className: 'em-hint em-count' }, presentCount + '/' + totalVars),
               ),
-            ),
-            h(
-              'div',
-              { className: 'em-pcard-body' },
-              h('div', { className: 'em-chips' }, renderCollapsedChips(tagLabels, 3, 'ptag:' + p.id)),
-              h('div', { className: 'em-pcard-purpose', title: p.purpose || '' }, p.purpose || ''),
-            ),
-            h(
-              'div',
-              { className: 'em-pcard-meta' },
-              h('div', { className: 'em-chips' }, renderCollapsedChips(subLabels, 2, 'psub:' + p.id)),
               h(
-                'span',
-                { className: 'em-hint em-num', style: { visibility: missing ? 'visible' : 'hidden' } },
-                missing ? tt('profiles.missing', { count: missing }) : '0',
+                'div',
+                { className: 'em-pcard-body' },
+                h('div', { className: 'em-chips' }, renderCollapsedChips(tagLabels, 3, 'ptag:' + p.id)),
+                h('div', { className: 'em-pcard-purpose', title: p.purpose || '' }, p.purpose || ''),
               ),
-            ),
-            h(
-              'div',
-              { className: 'em-pcard-foot' },
               h(
-                'button',
-                {
-                  className: 'em-btn primary',
-                  type: 'button',
-                  onClick: function (e) {
-                    e.stopPropagation();
-                    copyProfileAgent(p);
+                'div',
+                { className: 'em-pcard-meta' },
+                h('div', { className: 'em-chips' }, renderCollapsedChips(subLabels, 2, 'psub:' + p.id)),
+                h(
+                  'span',
+                  { className: 'em-hint em-num', style: { visibility: missing ? 'visible' : 'hidden' } },
+                  missing ? tt('profiles.missing', { count: missing }) : '0',
+                ),
+              ),
+              h(
+                'div',
+                { className: 'em-pcard-foot' },
+                h(
+                  'button',
+                  {
+                    className: 'em-btn primary',
+                    type: 'button',
+                    onClick: function (e) {
+                      e.stopPropagation();
+                      copyProfileAgent(p);
+                    },
                   },
-                },
-                Icon('copy', 13),
-                tt('profiles.copyAgent'),
-              ),
-              h(
-                'button',
-                {
-                  className: 'em-btn icon',
-                  type: 'button',
-                  title: tt('profiles.copyEnv'),
-                  'aria-label': tt('profiles.copyEnv'),
-                  onClick: function (e) {
-                    e.stopPropagation();
-                    copyProfileEnv(p);
+                  Icon('copy', 13),
+                  tt('profiles.copyAgent'),
+                ),
+                h(
+                  'button',
+                  {
+                    className: 'em-btn icon',
+                    type: 'button',
+                    title: tt('profiles.copyEnv'),
+                    'aria-label': tt('profiles.copyEnv'),
+                    onClick: function (e) {
+                      e.stopPropagation();
+                      copyProfileEnv(p);
+                    },
                   },
-                },
-                Icon('download', 14),
-              ),
-              h(
-                'button',
-                {
-                  className: 'em-btn icon',
-                  type: 'button',
-                  title: tt('profiles.inject'),
-                  'aria-label': tt('profiles.inject'),
-                  onClick: function (e) {
-                    e.stopPropagation();
-                    injectProfile(p);
+                  Icon('download', 14),
+                ),
+                h(
+                  'button',
+                  {
+                    className: 'em-btn icon',
+                    type: 'button',
+                    title: tt('profiles.inject'),
+                    'aria-label': tt('profiles.inject'),
+                    onClick: function (e) {
+                      e.stopPropagation();
+                      injectProfile(p);
+                    },
                   },
-                },
-                Icon('layers', 14),
+                  Icon('layers', 14),
+                ),
               ),
             ),
           );
