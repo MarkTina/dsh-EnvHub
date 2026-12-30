@@ -11,6 +11,9 @@ importers:
       eslint:
         specifier: ^9.13.0
         version: 9.39.5
+      kubai-icons:
+        specifier: ^0.33.1
+        version: 0.33.1
       prettier:
         specifier: ^3.3.3
         version: 3.9.7
@@ -262,6 +265,9 @@ packages:
 
   keyv@4.5.4:
     resolution: {integrity: sha512-oxVHkHR/EJf2CNXnWxRLW6mg7JyCCUcG0DtEGmL2ctUo1PNTin1PUil+r/+4r5MpVgC/fn1kjsx7mjSujKqIpw==}
+
+  kubai-icons@0.33.1:
+    resolution: {integrity: sha512-KJollGlSRpUJacsCAbFLsPdsIf8p+gySQWO6/PRIx8HRDd8N4rc3F0sEk4FeUjiDXc636/pkR/wo9ZtbilfAww==}
 
   levn@0.4.1:
     resolution: {integrity: sha512-+bT2uH4E5LGE7h/n3evcS/sQlJXCpIp6ym8OWJ5eV6+67Dsql/LaaT7qJBAt2rzfoa/5QBGBhxDix1dMt2kQKQ==}
@@ -609,6 +615,8 @@ snapshots:
   keyv@4.5.4:
     dependencies:
       json-buffer: 3.0.1
+
+  kubai-icons@0.33.1: {}
 
   levn@0.4.1:
     dependencies:

@@ -282,6 +282,24 @@ function normalizeState(raw) {
       });
     });
   }
+  if (raw.uiPrefs && typeof raw.uiPrefs === 'object') {
+    const up = raw.uiPrefs;
+    const theme = up.profileCoverTheme === 'glass' ? 'glass' : up.profileCoverTheme === 'book' ? 'book' : undefined;
+    const defCover = typeof up.glassDefaultCover === 'string' && up.glassDefaultCover ? up.glassDefaultCover.slice(0, 32) : undefined;
+    let presets;
+    if (up.glassProfilePresets && typeof up.glassProfilePresets === 'object') {
+      presets = {};
+      for (const [k, v] of Object.entries(up.glassProfilePresets)) {
+        if (k && typeof v === 'string' && v.length <= 32) presets[String(k)] = v;
+      }
+    }
+    if (theme !== undefined || defCover !== undefined || presets !== undefined) {
+      out.uiPrefs = {};
+      if (theme !== undefined) out.uiPrefs.profileCoverTheme = theme;
+      if (defCover !== undefined) out.uiPrefs.glassDefaultCover = defCover;
+      if (presets !== undefined) out.uiPrefs.glassProfilePresets = presets;
+    }
+  }
   out.updatedAt = typeof raw.updatedAt === 'string' ? raw.updatedAt : null;
   return out;
 }
@@ -774,17 +792,17 @@ async function readUnixEnvInner() {
   const machine = {};
   const home = process.env.HOME || os.homedir();
 
-  for (const file of isMac ? MAC_MACHINE_ENV_FILES : LINUX_MACHINE_ENV_FILES) {
-    mergeEnvText(machine, await readTextFile(file));
-  }
-  for (const file of await listShellProfileFiles('/etc/profile.d')) {
-    mergeEnvText(machine, await readTextFile(file));
-  }
-  if (home) {
-    for (const name of isMac ? MAC_USER_ENV_FILES : LINUX_USER_ENV_FILES) {
-      mergeEnvText(user, await readTextFile(path.join(home, name)));
-    }
-  }
+  const machineFiles = isMac ? MAC_MACHINE_ENV_FILES : LINUX_MACHINE_ENV_FILES;
+  const userFiles = home ? (isMac ? MAC_USER_ENV_FILES : LINUX_USER_ENV_FILES).map((name) => path.join(home, name)) : [];
+  const [machineTexts, profileFiles, userTexts] = await Promise.all([
+    Promise.all(machineFiles.map((file) => readTextFile(file))),
+    listShellProfileFiles('/etc/profile.d'),
+    Promise.all(userFiles.map((file) => readTextFile(file))),
+  ]);
+  for (const text of machineTexts) mergeEnvText(machine, text);
+  const profileTexts = await Promise.all(profileFiles.map((file) => readTextFile(file)));
+  for (const text of profileTexts) mergeEnvText(machine, text);
+  for (const text of userTexts) mergeEnvText(user, text);
 
   let shellEnv = null;
   let launchctl = null;
@@ -1074,6 +1092,7 @@ function mergeMeta(base, incoming, mode) {
       tags: incoming.tags || [],
       entries: incoming.entries || {},
       profiles: incoming.profiles || [],
+      uiPrefs: incoming.uiPrefs || base.uiPrefs,
     });
   }
   const out = normalizeState({
@@ -1082,6 +1101,7 @@ function mergeMeta(base, incoming, mode) {
     tags: base.tags || [],
     entries: { ...(base.entries || {}) },
     profiles: base.profiles || [],
+    uiPrefs: base.uiPrefs,
   });
   const groupById = new Map(out.groups.map((g) => [g.id, g]));
   for (const g of incoming.groups || []) {
@@ -1289,23 +1309,36 @@ async function doImportApply({ payload, mergeMode, writeValues, dryRun }) {
 
 async function listBackups() {
   try {
-    const files = (await fs.readdir(backupsDir())).filter((f) => f.endsWith('.json'));
+    const files = (await fs.readdir(backupsDir()))
+      .filter((f) => f.endsWith('.json'))
+      .sort()
+      .reverse()
+      .slice(0, 100);
     const items = [];
-    for (const f of files) {
-      try {
-        const raw = JSON.parse(await fs.readFile(path.join(backupsDir(), f), 'utf8'));
-        items.push({
-          backupId: raw.backupId || f.replace(/\.json$/, ''),
-          name: raw.name,
-          scope: raw.scope,
-          existed: raw.existed === true,
-          kind: raw.kind || null,
-          op: raw.op || null,
-          origin: raw.origin || null,
-          ts: raw.ts || null,
-        });
-      } catch (ignored) {
-        /* skip broken */
+    const batchSize = 16;
+    for (let i = 0; i < files.length; i += batchSize) {
+      const batch = files.slice(i, i + batchSize);
+      const parsed = await Promise.all(
+        batch.map(async (f) => {
+          try {
+            const raw = JSON.parse(await fs.readFile(path.join(backupsDir(), f), 'utf8'));
+            return {
+              backupId: raw.backupId || f.replace(/\.json$/, ''),
+              name: raw.name,
+              scope: raw.scope,
+              existed: raw.existed === true,
+              kind: raw.kind || null,
+              op: raw.op || null,
+              origin: raw.origin || null,
+              ts: raw.ts || null,
+            };
+          } catch (ignored) {
+            return null;
+          }
+        }),
+      );
+      for (const item of parsed) {
+        if (item) items.push(item);
       }
     }
     items.sort((a, b) => String(b.ts).localeCompare(String(a.ts)));
